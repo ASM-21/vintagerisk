@@ -1,0 +1,163 @@
+vintagerisk
+Copyright 2026 Andrew Morrissey
+
+This product includes software developed by the vintagerisk contributors,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+==============================================================================
+THIRD-PARTY DATA
+==============================================================================
+
+No upstream data is redistributed in this repository. Every file listed below
+is fetched at runtime from a pinned git commit and verified against a recorded
+sha256 (see src/vintagerisk/sources.py). The GitHub repositories named are
+MIRRORS; the originating publisher is named under 'Source' in each block, and
+that publisher's terms govern use of the data.
+
+TWO SOURCES CARRY RESTRICTIONS THE REST DO NOT, and both are excluded from
+scripts/export_data.py:
+  - S&P CoreLogic Case-Shiller: copyrighted.
+  - Jorda-Schularick-Taylor Macrohistory: CC BY-NC-SA 4.0, non-commercial
+    and share-alike. Anything derived from it inherits those terms.
+
+------------------------------------------------------------------------------
+Source:   US Census Bureau ACS 5-year metro median gross rent and median household income (vintage ~2019)
+Mirror:   github.com/Asyed723/Zoning-and-Rent-Burdens
+Commit:   fa44ad7fd85064b1df6d6a658f74dbe90c1ab9ab
+Terms:    US Government work; public domain
+Files:    1 (76,471 bytes)
+            acs_burden  <-  data/burden_clean.csv
+
+------------------------------------------------------------------------------
+Source:   Wharton Residential Land Use Regulatory Index (WRLURI 2018), Gyourko/Hartley/Krimmel
+Mirror:   github.com/Asyed723/Zoning-and-Rent-Burdens
+Commit:   fa44ad7fd85064b1df6d6a658f74dbe90c1ab9ab
+Terms:    Academic dataset, free for research use with citation to Gyourko, Hartley & Krimmel (2021)
+Files:    1 (6,731,396 bytes)
+            wrluri  <-  data/wrluri.dta
+
+------------------------------------------------------------------------------
+Source:   S&P CoreLogic Case-Shiller via FRED
+Mirror:   github.com/Corrnado/Case-Shiller
+Commit:   b8738a4d68544cc61a9285fddd244e5bc49b07f2
+Terms:    S&P Dow Jones Indices; copyrighted, citation required, not redistributed
+Files:    16 (135,119 bytes)
+            cs_ATXRNSA  <-  Data Set/ATXRNSA.csv
+            cs_BOXRNSA  <-  Data Set/BOXRNSA.csv
+            cs_CHXRNSA  <-  Data Set/CHXRNSA.csv
+            cs_DAXRNSA  <-  Data Set/DAXRNSA.csv
+            ... and 12 more
+
+------------------------------------------------------------------------------
+Source:   Jorda-Schularick-Taylor Macrohistory Database R4 (17 countries, 1870-2016)
+Mirror:   github.com/Herold1989/MacroHistoryProjects
+Commit:   fa5527146dc602f4bb87a83890b65a898faeebf9
+Terms:    CC BY-NC-SA 4.0: NON-COMMERCIAL and ShareAlike, unlike every other source here. Not redistributed and excluded from exports; cite Jorda, Schularick & Taylor (2017).
+Files:    1 (1,191,256 bytes)
+            jst_r4  <-  JSTdatasetR4.xlsx
+
+------------------------------------------------------------------------------
+Source:   US Census Bureau Building Permits Survey + Population Estimates
+Mirror:   github.com/OsiristheeDev/Major-Metros-Housing-Analysis
+Commit:   9637c7f1774500f758a5a371d82ed671e2bb043e
+Terms:    US Government work; public domain
+Files:    14 (1,767,181 bytes)
+            permits_2013  <-  housing_data/housing_2013.txt
+            permits_2014  <-  housing_data/housing_2014.txt
+            permits_2015  <-  housing_data/housing_2015.txt
+            permits_2016  <-  housing_data/housing_2016.txt
+            ... and 10 more
+
+------------------------------------------------------------------------------
+Source:   Freddie Mac PMMS via FRED (MORTGAGE30US)
+Mirror:   github.com/Samineni-Jayaprakash/US-HOME-PRICES-DATA-SCIENCE
+Commit:   8a68a9653c413531bc580ba57f0d96e589ed5b2f
+Terms:    Freddie Mac / FRED; citation required
+Files:    1 (7,428 bytes)
+            mortgage30us  <-  data/MORTGAGE30US.csv
+
+------------------------------------------------------------------------------
+Source:   US BLS CPI-U via datasets.io
+Mirror:   github.com/datasets/cpi-us
+Commit:   5e5716716d0bbb12f543ef7524b75c456425321f
+Terms:    Public domain / ODC-PDDL
+Files:    1 (29,378 bytes)
+            cpi_us  <-  data/cpiai.csv
+
+------------------------------------------------------------------------------
+Source:   Robert Shiller long-run US market data
+Mirror:   github.com/datasets/s-and-p-500
+Commit:   6dd5b39e29b08ee94e1ba708634563f35c834889
+Terms:    Public domain / ODC-PDDL via datasets.io
+Files:    1 (123,749 bytes)
+            shiller  <-  data/data.csv
+
+------------------------------------------------------------------------------
+Source:   US HUD Fair Market Rents (40th percentile), county level
+Mirror:   github.com/dwdii/HudFmrDataAnalyzer
+Commit:   dee5c05f9b03a9c6e59c34eded7ccc2886eb0a5b
+Terms:    US Government work; public domain
+Files:    11 (6,979,936 bytes)
+            fmr_2005  <-  Project/Data/2005-FMR.csv
+            fmr_2006  <-  Project/Data/2006-FMR.csv
+            fmr_2007  <-  Project/Data/2007-FMR.csv
+            fmr_2008  <-  Project/Data/2008-FMR.csv
+            ... and 7 more
+
+------------------------------------------------------------------------------
+Source:   US BLS Quarterly Census of Employment and Wages, county annual averages
+Mirror:   github.com/jiaz-usafacts/wages
+Commit:   7dc823ae5c6d292ec25b7c7df048e926df75c731
+Terms:    US Government work; public domain
+Files:    22 (18,025,771 bytes)
+            qcew_2000  <-  annual_wages/annual2000.csv
+            qcew_2001  <-  annual_wages/annual2001.csv
+            qcew_2002  <-  annual_wages/annual2002.csv
+            qcew_2003  <-  annual_wages/annual2003.csv
+            ... and 18 more
+
+------------------------------------------------------------------------------
+Source:   Zillow Research (ZHVI / ZORI by home type)
+Mirror:   github.com/msp99000/zestimate
+Commit:   563eae5c9474460f3f6b0a0269f5e8b20f7a97ff
+Terms:    Zillow public research data; free to use with attribution to Zillow
+Files:    3 (6,804,615 bytes)
+            zhvi_condo  <-  data/zhvi_condo.csv
+            zhvi_sfr  <-  data/zhvi_single_family.csv
+            zori_sfr  <-  data/zori_single_family.csv
+
+------------------------------------------------------------------------------
+Source:   Zillow Research (ZHVI / ZORI, metro level)
+Mirror:   github.com/txrunn/zillow_market_analysis
+Commit:   05150e9b914bd02b35204740e1f5264a40b014c9
+Terms:    Zillow public research data; free to use with attribution to Zillow
+Files:    2 (4,904,068 bytes)
+            zhvi_metro  <-  data/Metro_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv
+            zori_metro  <-  data/Metro_zori_uc_sfrcondomfr_sm_month.csv
+
+------------------------------------------------------------------------------
+
+Attribution requested by specific publishers:
+
+  Zillow Research: ZHVI and ZORI are provided free of charge by Zillow for
+  research use, with attribution to Zillow.
+
+  S&P CoreLogic Case-Shiller Home Price Indices are copyrighted by S&P Dow
+  Jones Indices LLC, used here only as an independent validation comparison.
+
+  Freddie Mac Primary Mortgage Market Survey (MORTGAGE30US), via FRED,
+  Federal Reserve Bank of St. Louis.
+
+  US Census Bureau (Building Permits Survey, Population Estimates, American
+  Community Survey), US Bureau of Labor Statistics (QCEW, CPI-U), and US
+  Department of Housing and Urban Development (Fair Market Rents) products
+  are works of the US Government, in the public domain.
+
+  Wharton Residential Land Use Regulatory Index: Gyourko, J., Hartley, J.
+  and Krimmel, J. (2021), Journal of Urban Economics.
+
+  Jorda, O., Schularick, M. and Taylor, A. M. (2017), 'Macrofinancial
+  History and the New Business Cycle Facts', NBER Macroeconomics Annual.
+  Database at macrohistory.net/data, CC BY-NC-SA 4.0.
+
+  Robert J. Shiller, long-run US market data, via the datasets.io project.

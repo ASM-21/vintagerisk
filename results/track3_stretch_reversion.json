@@ -1,0 +1,258 @@
+{
+  "n_observations": 103529,
+  "n_metros": 376,
+  "horizons": [
+    {
+      "horizon_years": 3,
+      "n_observations": 45249,
+      "n_metros": 376,
+      "n_months": 143,
+      "start_dates": "2009-12 to 2021-10",
+      "beta_per_sigma": 0.037724036097342845,
+      "beta_ci_low": 0.019894372004565265,
+      "beta_ci_high": 0.06054083574508975,
+      "block_bootstrap_se": 0.010366203585240756,
+      "naive_se": 0.001431615243917539,
+      "se_understatement_factor": 7.240914504985426,
+      "r_squared": 0.015114014801133826,
+      "measure": "stretch",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    },
+    {
+      "horizon_years": 5,
+      "n_observations": 36246,
+      "n_metros": 373,
+      "n_months": 119,
+      "start_dates": "2009-12 to 2019-10",
+      "beta_per_sigma": 0.005641007314673145,
+      "beta_ci_low": -0.014013943102904835,
+      "beta_ci_high": 0.02646117983743979,
+      "block_bootstrap_se": 0.010308577274088638,
+      "naive_se": 0.001351313705486381,
+      "se_understatement_factor": 7.628559698784564,
+      "r_squared": 0.0004805693648617051,
+      "measure": "stretch",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    },
+    {
+      "horizon_years": 10,
+      "n_observations": 16404,
+      "n_metros": 302,
+      "n_months": 59,
+      "start_dates": "2009-12 to 2014-10",
+      "beta_per_sigma": -0.06049862064944144,
+      "beta_ci_low": -0.07327686218109945,
+      "beta_ci_high": -0.047043201770044826,
+      "block_bootstrap_se": 0.006824311531637901,
+      "naive_se": 0.0014536543814710734,
+      "se_understatement_factor": 4.694590143725783,
+      "r_squared": 0.09551531907752632,
+      "measure": "stretch",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    }
+  ],
+  "horizons_sigma_measure": [
+    {
+      "horizon_years": 3,
+      "n_observations": 45249,
+      "n_metros": 376,
+      "n_months": 143,
+      "start_dates": "2009-12 to 2021-10",
+      "beta_per_sigma": 0.011131838050216003,
+      "beta_ci_low": 0.010576092914699456,
+      "beta_ci_high": 0.012592626483030991,
+      "block_bootstrap_se": 0.0005079903157112119,
+      "naive_se": 0.0001563917396705486,
+      "se_understatement_factor": 3.2481914759777792,
+      "r_squared": 0.10069822149821231,
+      "measure": "stretch_sigma",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    },
+    {
+      "horizon_years": 5,
+      "n_observations": 36246,
+      "n_metros": 373,
+      "n_months": 119,
+      "start_dates": "2009-12 to 2019-10",
+      "beta_per_sigma": 0.009572244065248356,
+      "beta_ci_low": 0.008993140489057905,
+      "beta_ci_high": 0.0108176717471118,
+      "block_bootstrap_se": 0.00046183246703051893,
+      "naive_se": 0.00014982688527063695,
+      "se_understatement_factor": 3.0824405526170864,
+      "r_squared": 0.10121978414335404,
+      "measure": "stretch_sigma",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    },
+    {
+      "horizon_years": 10,
+      "n_observations": 16404,
+      "n_metros": 302,
+      "n_months": 59,
+      "start_dates": "2009-12 to 2014-10",
+      "beta_per_sigma": 0.007235765881885456,
+      "beta_ci_low": 0.0069096990618429,
+      "beta_ci_high": 0.008905547141231946,
+      "block_bootstrap_se": 0.0004985016775652522,
+      "naive_se": 0.00022191858662981448,
+      "se_understatement_factor": 2.246326840558019,
+      "r_squared": 0.0608709559152673,
+      "measure": "stretch_sigma",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    }
+  ],
+  "decile_table_5y": [
+    {
+      "decile": 1,
+      "n": 3625,
+      "mean_stretch": -0.31271509681869974,
+      "mean_fwd_real_cagr": 0.039055552634554284,
+      "mean_fwd_excess_vs_year": 0.016135555158634206,
+      "share_negative": 0.18124137931034484
+    },
+    {
+      "decile": 2,
+      "n": 3625,
+      "mean_stretch": -0.16544537998396647,
+      "mean_fwd_real_cagr": 0.02065019950668715,
+      "mean_fwd_excess_vs_year": -0.006867923562328396,
+      "share_negative": 0.24441379310344827
+    },
+    {
+      "decile": 3,
+      "n": 3624,
+      "mean_stretch": -0.1045428612609244,
+      "mean_fwd_real_cagr": 0.020527460425064096,
+      "mean_fwd_excess_vs_year": -0.010749574392132708,
+      "share_negative": 0.19481236203090507
+    },
+    {
+      "decile": 4,
+      "n": 3625,
+      "mean_stretch": -0.06666875862545812,
+      "mean_fwd_real_cagr": 0.02145321759575999,
+      "mean_fwd_excess_vs_year": -0.00960294055087705,
+      "share_negative": 0.21241379310344827
+    },
+    {
+      "decile": 5,
+      "n": 3624,
+      "mean_stretch": -0.032959108380788665,
+      "mean_fwd_real_cagr": 0.02790786340674333,
+      "mean_fwd_excess_vs_year": -0.008026468816901286,
+      "share_negative": 0.13134657836644592
+    },
+    {
+      "decile": 6,
+      "n": 3625,
+      "mean_stretch": 0.002154572574202117,
+      "mean_fwd_real_cagr": 0.03558343750771911,
+      "mean_fwd_excess_vs_year": -0.0059475985805637135,
+      "share_negative": 0.08358620689655172
+    },
+    {
+      "decile": 7,
+      "n": 3624,
+      "mean_stretch": 0.04020294899872612,
+      "mean_fwd_real_cagr": 0.04370872233661649,
+      "mean_fwd_excess_vs_year": 0.0003795176420746193,
+      "share_negative": 0.03145695364238411
+    },
+    {
+      "decile": 8,
+      "n": 3625,
+      "mean_stretch": 0.08114319778736925,
+      "mean_fwd_real_cagr": 0.05116529651142858,
+      "mean_fwd_excess_vs_year": 0.007128014638312637,
+      "share_negative": 0.012689655172413793
+    },
+    {
+      "decile": 9,
+      "n": 3624,
+      "mean_stretch": 0.13078899968024013,
+      "mean_fwd_real_cagr": 0.05100230087388378,
+      "mean_fwd_excess_vs_year": 0.006808477383153815,
+      "share_negative": 0.004966887417218543
+    },
+    {
+      "decile": 10,
+      "n": 3625,
+      "mean_stretch": 0.22784195407483895,
+      "mean_fwd_real_cagr": 0.055346645145508584,
+      "mean_fwd_excess_vs_year": 0.010739744377680622,
+      "share_negative": 0.010206896551724139
+    }
+  ],
+  "sigma_scaling_artifact": {
+    "stretch": {
+      "corr_magnitude_with_history": -0.21062325042830846,
+      "tail_year_concentration_tvd": 0.2342515416683315,
+      "tail_year_iqr": [
+        2011.0,
+        2018.0
+      ],
+      "dispersion_ratio_early_over_late": 1.4855291313487524,
+      "beta": 0.005641007314673145
+    },
+    "stretch_sigma": {
+      "corr_magnitude_with_history": -0.3816836418272835,
+      "tail_year_concentration_tvd": 0.259349487315604,
+      "tail_year_iqr": [
+        2011.0,
+        2017.0
+      ],
+      "dispersion_ratio_early_over_late": 1.5146005304241201,
+      "beta": 0.009572244065248356
+    },
+    "contamination_ratio": 1.8121629072342145,
+    "note": "corr_magnitude_with_history is the discriminating statistic: further from zero means the measure is more a report of sample age than of stretch. dispersion_ratio_early_over_late is reported but does NOT separate the two."
+  },
+  "year_absorption_sensitivity": {
+    "rows": [
+      {
+        "horizon_years": 3,
+        "se_once_off": 0.010138144347027922,
+        "se_reabsorbed": 0.010366203585240756,
+        "se_ratio": 1.0224951658219081,
+        "verdict_unchanged": true
+      },
+      {
+        "horizon_years": 5,
+        "se_once_off": 0.01011770734676056,
+        "se_reabsorbed": 0.010308577274088638,
+        "se_ratio": 1.018864938546497,
+        "verdict_unchanged": true
+      },
+      {
+        "horizon_years": 10,
+        "se_once_off": 0.006679147097892717,
+        "se_reabsorbed": 0.006824311531637901,
+        "se_ratio": 1.0217339776497785,
+        "verdict_unchanged": true
+      }
+    ],
+    "max_se_inflation": 1.0224951658219081,
+    "all_verdicts_unchanged": true
+  },
+  "price_to_rent_3y": {
+    "horizon_years": 3,
+    "n_observations": 8528,
+    "n_metros": 188,
+    "beta_per_full_percentile": -0.004074233423290829,
+    "beta_ci_low": -0.007780815469496901,
+    "beta_ci_high": 0.0001387548787420446,
+    "note": "expanding-window percentile on a <10y rent history; suggestive only"
+  }
+}

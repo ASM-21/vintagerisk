@@ -1,0 +1,200 @@
+{
+  "denominator": "QCEW average annual pay per covered worker (not household income)",
+  "n_metros": 275,
+  "years": "2000-2021",
+  "price_to_wage_median": 4.013963042197663,
+  "price_to_wage_p10_p90": [
+    2.872147731930932,
+    6.7963550933048005
+  ],
+  "headline_expanding_window": [
+    {
+      "horizon_years": 3,
+      "metro_fixed_effects": false,
+      "measure": "ptw_exp",
+      "n_observations": 3401,
+      "n_metros": 273,
+      "years": "2005-2018",
+      "beta_per_log_point": -0.152867113327989,
+      "beta_ci_low": -0.1695486367303784,
+      "beta_ci_high": -0.13513239586500228,
+      "block_bootstrap_se": 0.008809656578336088,
+      "n_bootstrap_draws": 2000,
+      "r_squared": 0.12864971968763617
+    },
+    {
+      "horizon_years": 5,
+      "metro_fixed_effects": false,
+      "measure": "ptw_exp",
+      "n_observations": 2855,
+      "n_metros": 271,
+      "years": "2005-2016",
+      "beta_per_log_point": -0.2172050554304009,
+      "beta_ci_low": -0.23067684591207135,
+      "beta_ci_high": -0.202917605645877,
+      "block_bootstrap_se": 0.007123868348419251,
+      "n_bootstrap_draws": 2000,
+      "r_squared": 0.37477406842854044
+    }
+  ],
+  "excluding_pandemic": [
+    {
+      "horizon_years": 3,
+      "metro_fixed_effects": false,
+      "measure": "ptw_exp",
+      "n_observations": 3401,
+      "n_metros": 273,
+      "years": "2005-2018",
+      "beta_per_log_point": -0.152867113327989,
+      "beta_ci_low": -0.1695486367303784,
+      "beta_ci_high": -0.13513239586500228,
+      "block_bootstrap_se": 0.008809656578336088,
+      "n_bootstrap_draws": 2000,
+      "r_squared": 0.12864971968763617
+    },
+    {
+      "horizon_years": 5,
+      "metro_fixed_effects": false,
+      "measure": "ptw_exp",
+      "n_observations": 2855,
+      "n_metros": 271,
+      "years": "2005-2016",
+      "beta_per_log_point": -0.2172050554304009,
+      "beta_ci_low": -0.23067684591207135,
+      "beta_ci_high": -0.202917605645877,
+      "block_bootstrap_se": 0.007123868348419251,
+      "n_bootstrap_draws": 2000,
+      "r_squared": 0.37477406842854044
+    }
+  ],
+  "lookahead_check": {
+    "rows": [
+      {
+        "horizon_years": 3,
+        "beta_full_sample_fe": -0.2367488293360915,
+        "r2_full_sample_fe": 0.33626664707121057,
+        "beta_expanding_window": -0.152867113327989,
+        "r2_expanding_window": 0.12864971968763617,
+        "beta_inflation": 1.5487230980029523,
+        "n_expanding": 3401
+      },
+      {
+        "horizon_years": 5,
+        "beta_full_sample_fe": -0.24880846861459158,
+        "r2_full_sample_fe": 0.5899808674501932,
+        "beta_expanding_window": -0.2172050554304009,
+        "r2_expanding_window": 0.37477406842854044,
+        "beta_inflation": 1.145500357353871,
+        "n_expanding": 2855
+      }
+    ],
+    "median_beta_inflation": 1.3471117276784117,
+    "verdict": "full-sample metro fixed effects inflate the coefficient by 14-54% and roughly double the R-squared, by letting years after t define what counted as normal at t"
+  },
+  "denominator_check": {
+    "rows": [
+      {
+        "horizon_years": 3,
+        "beta_price_to_wage": -0.152867113327989,
+        "r2_price_to_wage": 0.12864971968763617,
+        "beta_price_only": -0.132923435761963,
+        "r2_price_only": 0.10900655890307187,
+        "r2_gain_from_wages": 0.019643160784564295
+      },
+      {
+        "horizon_years": 5,
+        "beta_price_to_wage": -0.2172050554304009,
+        "r2_price_to_wage": 0.37477406842854044,
+        "beta_price_only": -0.20136826913732342,
+        "r2_price_only": 0.35026397230285433,
+        "r2_gain_from_wages": 0.02451009612568611
+      }
+    ],
+    "max_r2_gain_from_wages": 0.02451009612568611,
+    "verdict": "the wage denominator adds essentially nothing; this is price-level reversion, not price-to-income reversion"
+  },
+  "denominator_invariance": {
+    "baseline_beta": -0.2172050554304009,
+    "metro_level_rescaled_beta": -0.21720505543040092,
+    "level_rescale_shift": 2.7755575615628914e-17,
+    "metro_growth_drift_beta": -0.18401930564633462,
+    "growth_drift_shift": 0.03318574978406627,
+    "verdict": "the result is exactly invariant to metro-specific level differences in the denominator, and sensitive to metro-specific growth differences; only a growth-rate objection can overturn the null"
+  },
+  "lagged_regressor": {
+    "rows": [
+      {
+        "horizon_years": 3,
+        "beta_contemporaneous": -0.2367488293360915,
+        "ci_contemporaneous": [
+          -0.25151651811158277,
+          -0.22133606443321202
+        ],
+        "r2_contemporaneous": 0.33626664707121057,
+        "beta_lagged": -0.2886315605332831,
+        "ci_lagged": [
+          -0.30384788882073765,
+          -0.2718006289428533
+        ],
+        "r2_lagged": 0.5017313253391976,
+        "attenuation": -0.21914672753687925,
+        "survives": true
+      },
+      {
+        "horizon_years": 5,
+        "beta_contemporaneous": -0.24880846861459158,
+        "ci_contemporaneous": [
+          -0.25995822940911373,
+          -0.23655515718795925
+        ],
+        "r2_contemporaneous": 0.5899808674501932,
+        "beta_lagged": -0.23462593795863002,
+        "ci_lagged": [
+          -0.24428666996469037,
+          -0.22411007457160842
+        ],
+        "r2_lagged": 0.5777380564901042,
+        "attenuation": 0.05700180036046332,
+        "survives": true
+      }
+    ],
+    "max_attenuation": 0.05700180036046332,
+    "all_survive_lagging": true
+  },
+  "pandemic_composition": {
+    "rows": [
+      {
+        "year": 2018,
+        "median_wage_growth": 0.030591642682400666,
+        "median_emp_growth": 0.011118491493833593,
+        "corr_wage_vs_emp": 0.30957821522444584,
+        "n_metros": 375
+      },
+      {
+        "year": 2019,
+        "median_wage_growth": 0.029964328180737132,
+        "median_emp_growth": 0.009609784507862651,
+        "corr_wage_vs_emp": 0.17920985719229404,
+        "n_metros": 375
+      },
+      {
+        "year": 2020,
+        "median_wage_growth": 0.0717285743708389,
+        "median_emp_growth": -0.05264940582122968,
+        "corr_wage_vs_emp": -0.10495212243879992,
+        "n_metros": 375
+      },
+      {
+        "year": 2021,
+        "median_wage_growth": 0.044109583861148494,
+        "median_emp_growth": 0.026449080633865973,
+        "corr_wage_vs_emp": 0.17176635782601232,
+        "n_metros": 375
+      }
+    ],
+    "pandemic_corr": -0.10495212243879992,
+    "normal_year_corr": 0.24439403620836994,
+    "verdict": "2020 average pay rose while employment fell, and the two move together across metros far more negatively than in normal years: a composition effect, not a raise"
+  },
+  "caveat": "price-to-WAGE, not price-to-income; the denominator is a mean per worker and very likely grows faster than the median household's income"
+}

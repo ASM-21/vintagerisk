@@ -1,0 +1,377 @@
+{
+  "levels": [
+    {
+      "cohort": "2015-06",
+      "mortgage_rate": 0.039825,
+      "months_held": 113,
+      "n_metros": 185,
+      "owner_win_rate": 0.9837837837837838,
+      "median_advantage_pct": 0.7355244580043275,
+      "benchmark_6040_cagr": 0.09821337506295724,
+      "median_unlevered_cagr": 0.10899313532918731,
+      "housing_minus_benchmark": 0.010779760266230065,
+      "share_beating_6040_unlevered": 0.7243243243243244
+    },
+    {
+      "cohort": "2017-06",
+      "mortgage_rate": 0.03904,
+      "months_held": 89,
+      "n_metros": 188,
+      "owner_win_rate": 0.973404255319149,
+      "median_advantage_pct": 0.5459700656694553,
+      "benchmark_6040_cagr": 0.10875961479702134,
+      "median_unlevered_cagr": 0.11186380905405202,
+      "housing_minus_benchmark": 0.003104194257030679,
+      "share_beating_6040_unlevered": 0.574468085106383
+    },
+    {
+      "cohort": "2019-06",
+      "mortgage_rate": 0.038025,
+      "months_held": 65,
+      "n_metros": 188,
+      "owner_win_rate": 0.9680851063829787,
+      "median_advantage_pct": 0.3818343646107132,
+      "benchmark_6040_cagr": 0.12076206097026199,
+      "median_unlevered_cagr": 0.1165043660659334,
+      "housing_minus_benchmark": -0.0042576949043285905,
+      "share_beating_6040_unlevered": 0.4308510638297872
+    },
+    {
+      "cohort": "2021-06",
+      "mortgage_rate": 0.029750000000000002,
+      "months_held": 41,
+      "n_metros": 191,
+      "owner_win_rate": 0.8324607329842932,
+      "median_advantage_pct": 0.1412607908127733,
+      "benchmark_6040_cagr": 0.09786126783979543,
+      "median_unlevered_cagr": 0.10113477457621567,
+      "housing_minus_benchmark": 0.0032735067364202397,
+      "share_beating_6040_unlevered": 0.5392670157068062
+    },
+    {
+      "cohort": "2022-06",
+      "mortgage_rate": 0.055220000000000005,
+      "months_held": 29,
+      "n_metros": 194,
+      "owner_win_rate": 0.14948453608247422,
+      "median_advantage_pct": -0.07627463109534008,
+      "benchmark_6040_cagr": 0.16390736487568014,
+      "median_unlevered_cagr": 0.06268975270646093,
+      "housing_minus_benchmark": -0.1012176121692192,
+      "share_beating_6040_unlevered": 0.005154639175257732
+    }
+  ],
+  "ranks": [
+    {
+      "cohort": "2015-06",
+      "rho_multiple_vs_outcome": -0.6072988135400479,
+      "n_metros": 185,
+      "rho_vs_2015_ordering": 1.0,
+      "n_shared": 185
+    },
+    {
+      "cohort": "2017-06",
+      "rho_multiple_vs_outcome": -0.6571887297794681,
+      "n_metros": 188,
+      "rho_vs_2015_ordering": 0.9154467230203556,
+      "n_shared": 185
+    },
+    {
+      "cohort": "2019-06",
+      "rho_multiple_vs_outcome": -0.6669953603620686,
+      "n_metros": 188,
+      "rho_vs_2015_ordering": 0.8010234638565635,
+      "n_shared": 185
+    },
+    {
+      "cohort": "2021-06",
+      "rho_multiple_vs_outcome": -0.7036769771286856,
+      "n_metros": 191,
+      "rho_vs_2015_ordering": 0.6448694135931163,
+      "n_shared": 185
+    },
+    {
+      "cohort": "2022-06",
+      "rho_multiple_vs_outcome": -0.6920710185599881,
+      "n_metros": 194,
+      "rho_vs_2015_ordering": 0.2711307380311588,
+      "n_shared": 185
+    }
+  ],
+  "level_spreads": {
+    "owner_win_rate": {
+      "min": 0.14948453608247422,
+      "max": 0.9837837837837838,
+      "range": 0.8342992477013096,
+      "sign_flips": false,
+      "max_over_min_abs": 6.581174277726002,
+      "verdict": "REGIME: magnitude varies more than 2x"
+    },
+    "median_advantage_pct": {
+      "min": -0.07627463109534008,
+      "max": 0.7355244580043275,
+      "range": 0.8117990890996676,
+      "sign_flips": true,
+      "max_over_min_abs": 9.64310737976501,
+      "verdict": "REGIME: sign flips across windows"
+    },
+    "housing_minus_benchmark": {
+      "min": -0.1012176121692192,
+      "max": 0.010779760266230065,
+      "range": 0.11199737243544927,
+      "sign_flips": true,
+      "max_over_min_abs": 32.6067261866656,
+      "verdict": "REGIME: sign flips across windows"
+    },
+    "share_beating_6040_unlevered": {
+      "min": 0.005154639175257732,
+      "max": 0.7243243243243244,
+      "range": 0.7191696851490667,
+      "sign_flips": false,
+      "max_over_min_abs": 140.51891891891893,
+      "verdict": "REGIME: magnitude varies more than 2x"
+    }
+  },
+  "rank_spreads": {
+    "rho_multiple_vs_outcome": {
+      "min": -0.7036769771286856,
+      "max": -0.6072988135400479,
+      "range": 0.09637816358863771,
+      "sign_flips": false,
+      "max_over_min_abs": 1.1586997396336625,
+      "verdict": "stable across windows"
+    },
+    "rho_vs_2015_ordering": {
+      "min": 0.2711307380311588,
+      "max": 1.0,
+      "range": 0.7288692619688413,
+      "sign_flips": false,
+      "max_over_min_abs": 3.6882575810533087,
+      "verdict": "REGIME: magnitude varies more than 2x"
+    }
+  },
+  "era_splits": {
+    "track3_stretch_3y": {
+      "full": {
+        "beta": 0.037724036097342845,
+        "ci": [
+          0.022361339021608577,
+          0.05825037136560512
+        ],
+        "n": 45249
+      },
+      "2010-2014": {
+        "beta": -0.05128734611871354,
+        "ci": [
+          -0.08227924525856511,
+          -0.01471822047588711
+        ],
+        "n": 17012
+      },
+      "2015-2021": {
+        "beta": 0.10464312430791121,
+        "ci": [
+          0.09818183775014569,
+          0.1174218614146169
+        ],
+        "n": 28237
+      }
+    },
+    "track3_stretch_3y_balanced": {
+      "full": {
+        "beta": 0.019453619230415938,
+        "n": 36997
+      },
+      "2010-2014": {
+        "beta": -0.056347010742075154,
+        "n": 15759
+      },
+      "2015-2021": {
+        "beta": 0.08796259702838805,
+        "n": 21238
+      }
+    },
+    "track3_spread": {
+      "min": -0.05128734611871354,
+      "max": 0.10464312430791121,
+      "range": 0.15593047042662475,
+      "sign_flips": true,
+      "max_over_min_abs": 2.7739111487935917
+    },
+    "track4_permit_elasticity": {
+      "full": {
+        "beta": 0.7426280332019121,
+        "ci": [
+          0.443099067935264,
+          1.1971345351513298
+        ],
+        "n": 2369
+      },
+      "2015-2019": {
+        "beta": 0.23479518098174296,
+        "ci": [
+          -0.6696262824328536,
+          1.0375536759555275
+        ],
+        "n": 1268
+      },
+      "2020-2023": {
+        "beta": 0.4783362490984332,
+        "ci": [
+          0.16885983834864451,
+          0.7970099517004512
+        ],
+        "n": 1101
+      }
+    },
+    "track4_spread": {
+      "min": 0.23479518098174296,
+      "max": 0.7426280332019121,
+      "range": 0.5078328522201692,
+      "sign_flips": false,
+      "max_over_min_abs": 3.1628759589391096
+    },
+    "track5_note": "not split: the 3-year forward window already ends in 2020"
+  },
+  "composition_robustness": {
+    "rows": [
+      {
+        "finding": "track 3: stretch predicts growth, 3y",
+        "full": 0.037724036097342845,
+        "balanced": 0.019453619230415938,
+        "survives": false
+      },
+      {
+        "finding": "track 3: stretch predicts growth, 10y",
+        "full": -0.06049862064944144,
+        "balanced": -0.06385217682821054,
+        "survives": true
+      },
+      {
+        "finding": "track 4: permit elasticity",
+        "full": 0.7426280332019121,
+        "balanced": 0.8589652354200912,
+        "survives": true
+      },
+      {
+        "finding": "track 5: permits vs rent growth (null)",
+        "full": -0.004685363054954535,
+        "balanced": -0.007153638448286744,
+        "survives": false
+      },
+      {
+        "finding": "track 10: price-to-wage reversion, 5y",
+        "full": -0.2172050554304009,
+        "balanced": -0.23186872406056042,
+        "survives": true
+      }
+    ],
+    "n_fragile": 2,
+    "fragile": [
+      "track 3: stretch predicts growth, 3y",
+      "track 5: permits vs rent growth (null)"
+    ],
+    "conclusion": "Two of five findings change verdict when the metro set is held fixed, and they change in opposite directions: track 3's three-year momentum disappears and track 5's null becomes a detectable effect. Both fragile findings sit at a three-to-five year horizon; every ten-year or decade-cohort result is unmoved."
+  },
+  "mean_level_range": 0.6193163485963733,
+  "rule_stability_range": 0.09637816358863771,
+  "metro_identity_rho_2022_vs_2015": 0.2711307380311588,
+  "track4_full_window_exceeds_both_subperiods": true,
+  "rule_across_all_regimes": [
+    {
+      "cohort": "2006-06",
+      "era": "crash",
+      "rho": -0.9152227941939779,
+      "win_rate": 0.07647058823529412,
+      "win_below_15x": 0.5714285714285714,
+      "win_at_or_above_15x": 0.006711409395973154,
+      "discrimination_gap": 0.5647171620325983
+    },
+    {
+      "cohort": "2007-06",
+      "era": "crash",
+      "rho": -0.8987402372970366,
+      "win_rate": 0.07647058823529412,
+      "win_below_15x": 0.5454545454545454,
+      "win_at_or_above_15x": 0.006756756756756757,
+      "discrimination_gap": 0.5386977886977886
+    },
+    {
+      "cohort": "2008-06",
+      "era": "crash",
+      "rho": -0.7886114520551293,
+      "win_rate": 0.1411764705882353,
+      "win_below_15x": 0.4473684210526316,
+      "win_at_or_above_15x": 0.05303030303030303,
+      "discrimination_gap": 0.39433811802232854
+    },
+    {
+      "cohort": "2009-06",
+      "era": "crash",
+      "rho": -0.7246499471791209,
+      "win_rate": 0.48823529411764705,
+      "win_below_15x": 0.7848101265822784,
+      "win_at_or_above_15x": 0.23076923076923078,
+      "discrimination_gap": 0.5540408958130476
+    },
+    {
+      "cohort": "2010-06",
+      "era": "crash",
+      "rho": -0.7102216034342732,
+      "win_rate": 0.7176470588235294,
+      "win_below_15x": 0.9318181818181818,
+      "win_at_or_above_15x": 0.4878048780487805,
+      "discrimination_gap": 0.4440133037694013
+    },
+    {
+      "cohort": "2015-06",
+      "era": "boom",
+      "rho": -0.6072988135400479,
+      "win_rate": 0.9837837837837838,
+      "win_below_15x": 1.0,
+      "win_at_or_above_15x": 0.9642857142857143,
+      "discrimination_gap": 0.0357142857142857
+    },
+    {
+      "cohort": "2017-06",
+      "era": "boom",
+      "rho": -0.6571887297794681,
+      "win_rate": 0.973404255319149,
+      "win_below_15x": 0.9893617021276596,
+      "win_at_or_above_15x": 0.9574468085106383,
+      "discrimination_gap": 0.03191489361702127
+    },
+    {
+      "cohort": "2019-06",
+      "era": "boom",
+      "rho": -0.6669953603620686,
+      "win_rate": 0.9680851063829787,
+      "win_below_15x": 0.9883720930232558,
+      "win_at_or_above_15x": 0.9509803921568627,
+      "discrimination_gap": 0.037391700866393096
+    },
+    {
+      "cohort": "2021-06",
+      "era": "boom",
+      "rho": -0.7036769771286856,
+      "win_rate": 0.8324607329842932,
+      "win_below_15x": 0.96875,
+      "win_at_or_above_15x": 0.7637795275590551,
+      "discrimination_gap": 0.2049704724409449
+    },
+    {
+      "cohort": "2022-06",
+      "era": "boom",
+      "rho": -0.6920710185599881,
+      "win_rate": 0.14948453608247422,
+      "win_below_15x": 0.4074074074074074,
+      "win_at_or_above_15x": 0.05,
+      "discrimination_gap": 0.3574074074074074
+    }
+  ],
+  "discrimination_gap_crash_mean": 0.4991614536670329,
+  "discrimination_gap_boom_mean": 0.13347975200921047,
+  "rho_crash_mean": -0.8074892068319075,
+  "rho_boom_mean": -0.6654461798740516,
+  "conclusion": "Every level statistic is regime-dependent and two of four flip sign. The RULE is stable: the price-to-rent multiple's rank correlation with outcomes stays within 0.10 across all five cohorts. But metro IDENTITY is not stable: the 2022 cohort's ordering correlates only 0.27 with the 2015 cohort's. So the panel supports 'cheap relative to rent tends to do better' as a durable rule, and does NOT support 'these particular metros are the good ones' as a durable answer. Adding the 2006-2010 crash cohorts sharpens this: the rule's win-rate gap averages 50% in falling markets against 13% in rising ones, so it discriminates precisely when the decision is costly."
+}

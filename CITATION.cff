@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: "vintagerisk: what survives when US housing folk wisdom is tested against public data"
+message: "If you use this software or these findings, please cite it as below."
+type: software
+authors:
+  - given-names: Andrew
+    family-names: Morrissey
+    orcid: "https://orcid.org/0009-0004-8758-2687"
+repository-code: "https://github.com/ASM-21/vintagerisk"
+url: "https://github.com/ASM-21/vintagerisk"
+abstract: >-
+  Eleven tracks testing common claims about US housing against a 217,800-row
+  metro-month panel covering 906 metros from 2000 to 2024, assembled at runtime
+  from 74 hash-pinned public sources (Zillow Research, S&P Case-Shiller, Freddie
+  Mac, US Census, BLS QCEW, HUD, and the Jorda-Schularick-Taylor Macrohistory
+  Database). The organising result is that the purchase vintage dominates
+  everything else measured: a 2006 buyer beat renting in 8 percent of metros and
+  a 2015 buyer in 98 percent, and the price-to-rent multiple separated winners
+  from losers by 56 points in a falling market and 4 points in a rising one.
+  Findings are stress-tested on three axes that each overturned a headline:
+  regime (the calendar window), composition (which metros entered the panel
+  when), and specification (analyst choices that were never forced). A dedicated
+  falsification track plus coverage, lever, and out-of-sample audits are run in
+  CI. No finding demonstrates out-of-sample skill at ordering metros, and the
+  one result surviving all three axes on US data, ten-year mean reversion,
+  replicates internationally across 16 countries from 1870 to 2015 only before
+  1950.
+keywords:
+  - housing economics
+  - metropolitan statistical areas
+  - price-to-rent ratio
+  - mean reversion
+  - rent versus buy
+  - housing affordability
+  - reproducible research
+  - falsification
+  - specification curve
+  - out-of-sample validation
+license: Apache-2.0
+version: 1.0.0
+date-released: "2026-10-16"

@@ -1,0 +1,74 @@
+{
+  "window": "2015-06-30 to 2024-10",
+  "years": 9.416666666666666,
+  "mortgage_rate_at_entry": 0.039825,
+  "benchmark_6040_cagr": 0.09821337506295724,
+  "benchmark_6040_vol": 0.08379412004034721,
+  "median_unlevered_cagr": 0.10899313532918731,
+  "median_levered_equity_cagr": 0.18838009567838965,
+  "share_metros_beating_6040_levered_or_underwater": 0.9837837837837838,
+  "median_unlevered_vol": 0.01833238342337416,
+  "share_metros_beating_6040_unlevered": 0.7243243243243244,
+  "share_metros_beating_6040_levered": 0.9837837837837838,
+  "spread_p10_p90_levered": [
+    0.15296187123656618,
+    0.21740300432472956
+  ],
+  "n_metros": 185,
+  "n_underwater_at_exit": 0,
+  "top5": [
+    {
+      "metro": "Boise City, ID",
+      "levered_equity_cagr": 0.2424931481642405,
+      "unlevered_cagr": 0.12846158690604703
+    },
+    {
+      "metro": "Port St. Lucie, FL",
+      "levered_equity_cagr": 0.2403455089878792,
+      "unlevered_cagr": 0.15465280287124794
+    },
+    {
+      "metro": "Ocala, FL",
+      "levered_equity_cagr": 0.2329248040251075,
+      "unlevered_cagr": 0.14922590470793318
+    },
+    {
+      "metro": "Spokane, WA",
+      "levered_equity_cagr": 0.23283451064406968,
+      "unlevered_cagr": 0.1190297866097183
+    },
+    {
+      "metro": "Tampa, FL",
+      "levered_equity_cagr": 0.23214983198639083,
+      "unlevered_cagr": 0.1447421985372257
+    }
+  ],
+  "bottom5": [
+    {
+      "metro": "Anchorage, AK",
+      "levered_equity_cagr": 0.11579337761124742,
+      "unlevered_cagr": 0.05904414128780622
+    },
+    {
+      "metro": "Peoria, IL",
+      "levered_equity_cagr": 0.11393385314333004,
+      "unlevered_cagr": 0.08682882651039359
+    },
+    {
+      "metro": "New Orleans, LA",
+      "levered_equity_cagr": 0.08341108499663119,
+      "unlevered_cagr": 0.06037434902341987
+    },
+    {
+      "metro": "Shreveport, LA",
+      "levered_equity_cagr": 0.07537803893480777,
+      "unlevered_cagr": 0.07244046308177166
+    },
+    {
+      "metro": "Lafayette, LA",
+      "levered_equity_cagr": 0.04012398142032425,
+      "unlevered_cagr": 0.04814639528114695
+    }
+  ],
+  "volatility_caveat": "ZHVI is a smoothed model output, not transaction prices, so the median measured housing volatility of 1.8% is a lower bound and the implied risk-adjusted advantage is an upper bound"
+}

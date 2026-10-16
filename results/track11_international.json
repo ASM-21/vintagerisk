@@ -1,0 +1,136 @@
+{
+  "n_countries": 16,
+  "years": "1870-2016",
+  "reversion_country_blocked": [
+    {
+      "horizon_years": 5,
+      "block": "country",
+      "beta": -0.023282378652615822,
+      "ci_low": -0.06547786374928849,
+      "ci_high": 0.0030460569662840906,
+      "n_observations": 1493,
+      "n_countries": 16,
+      "n_blocks": 16,
+      "years": "1889-2011",
+      "r_squared": 0.015188659669994895
+    },
+    {
+      "horizon_years": 10,
+      "block": "country",
+      "beta": -0.021228400349113993,
+      "ci_low": -0.04738255261323638,
+      "ci_high": -0.0024634471687844106,
+      "n_observations": 1413,
+      "n_countries": 16,
+      "n_blocks": 16,
+      "years": "1889-2006",
+      "r_squared": 0.027218518900987105
+    }
+  ],
+  "reversion_year_blocked": [
+    {
+      "horizon_years": 5,
+      "block": "year",
+      "beta": -0.023282378652615822,
+      "ci_low": -0.059308916318415755,
+      "ci_high": 0.004826565214633416,
+      "n_observations": 1493,
+      "n_countries": 16,
+      "n_blocks": 123,
+      "years": "1889-2011",
+      "r_squared": 0.015188659669994895
+    },
+    {
+      "horizon_years": 10,
+      "block": "year",
+      "beta": -0.021228400349113993,
+      "ci_low": -0.03854208017003588,
+      "ci_high": -0.004646368485578152,
+      "n_observations": 1413,
+      "n_countries": 16,
+      "n_blocks": 118,
+      "years": "1889-2006",
+      "r_squared": 0.027218518900987105
+    }
+  ],
+  "era_split_10y": {
+    "pre_1950": {
+      "horizon_years": 10,
+      "block": "country",
+      "beta": -0.07747991087389769,
+      "ci_low": -0.1119665675424711,
+      "ci_high": -0.04457772107540141,
+      "n_observations": 598,
+      "n_countries": 14,
+      "n_blocks": 14,
+      "years": "1889-1949",
+      "r_squared": 0.2201352822098089
+    },
+    "post_1950": {
+      "horizon_years": 10,
+      "block": "country",
+      "beta": 0.01173719998186619,
+      "ci_low": -0.0226953885287759,
+      "ci_high": 0.04015045686660163,
+      "n_observations": 815,
+      "n_countries": 16,
+      "n_blocks": 16,
+      "years": "1950-2006",
+      "r_squared": 0.013403655233584558
+    },
+    "post_1970": {
+      "horizon_years": 10,
+      "block": "country",
+      "beta": 0.001672108100472875,
+      "ci_low": -0.025206848638314343,
+      "ci_high": 0.021561001328946897,
+      "n_observations": 553,
+      "n_countries": 16,
+      "n_blocks": 16,
+      "years": "1970-2006",
+      "r_squared": 0.0003755227205900999
+    }
+  },
+  "price_to_rent_history": {
+    "n_observations": 1841,
+    "n_countries": 16,
+    "years": "1870-2015",
+    "median": 20.275013108285236,
+    "p10_p90": [
+      12.252952621753568,
+      32.29999895917255
+    ],
+    "median_by_decade": {
+      "1870": 13.776963438928323,
+      "1880": 15.082800944449694,
+      "1890": 17.51724858906563,
+      "1900": 19.789634686612743,
+      "1910": 22.437014646326016,
+      "1920": 20.389074897779118,
+      "1930": 16.519439439727734,
+      "1940": 19.24281502916658,
+      "1950": 19.37581133840702,
+      "1960": 19.3854074748895,
+      "1970": 20.520217232352582,
+      "1980": 22.5215015229609,
+      "1990": 20.890507300966423,
+      "2000": 25.997515913091284,
+      "2010": 28.297363250321137
+    },
+    "median_pre_1950": 18.203927799374547,
+    "median_since_2000": 27.31753713634166,
+    "share_below_15x_pre_1950": 0.30684596577017115,
+    "share_below_15x_since_2000": 0.00390625,
+    "cheapest_countries": {
+      "Denmark": 13.4,
+      "Sweden": 14.4,
+      "Norway": 14.9
+    },
+    "dearest_countries": {
+      "UK": 27.0,
+      "Portugal": 27.5,
+      "Italy": 30.2
+    }
+  },
+  "caveat": "annual national indices, not monthly metro ones; wartime years are interpolated in several countries and index methodology differs across eras, so this tests direction rather than magnitude"
+}

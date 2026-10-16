@@ -1,0 +1,196 @@
+{
+  "start": "2015-06-30",
+  "mortgage_rate_at_purchase": 0.039825,
+  "heuristic": {
+    "n_metros": 185,
+    "threshold": 15.0,
+    "spearman_rho": -0.6072988135400479,
+    "p_value": 4.9810706288898884e-20,
+    "n_below_threshold": 101,
+    "n_at_or_above": 84,
+    "win_rate_below": 1.0,
+    "win_rate_at_or_above": 0.9642857142857143,
+    "median_advantage_below": 0.89682668525504,
+    "median_advantage_at_or_above": 0.5839875302014834,
+    "overall_win_rate": 0.9837837837837838,
+    "median_breakeven_month": 20.5,
+    "never_broke_even": 1
+  },
+  "sensitivity": [
+    {
+      "variant": "base",
+      "overall_win_rate": 0.9837837837837838,
+      "spearman_rho": -0.6072988135400479,
+      "win_rate_below_15x": 1.0,
+      "win_rate_at_or_above_15x": 0.9642857142857143,
+      "median_advantage_pct": 0.7355244580043275
+    },
+    {
+      "variant": "down_10pct",
+      "overall_win_rate": 0.9945945945945946,
+      "spearman_rho": -0.6059247185474395,
+      "win_rate_below_15x": 1.0,
+      "win_rate_at_or_above_15x": 0.9880952380952381,
+      "median_advantage_pct": 0.7693277604967785
+    },
+    {
+      "variant": "down_100pct_cash",
+      "overall_win_rate": 0.9243243243243243,
+      "spearman_rho": -0.6124597248019408,
+      "win_rate_below_15x": 0.9801980198019802,
+      "win_rate_at_or_above_15x": 0.8571428571428571,
+      "median_advantage_pct": 0.4650980380647217
+    },
+    {
+      "variant": "invest_return_5pct",
+      "overall_win_rate": 0.9945945945945946,
+      "spearman_rho": -0.567857548993594,
+      "win_rate_below_15x": 1.0,
+      "win_rate_at_or_above_15x": 0.9880952380952381,
+      "median_advantage_pct": 0.8008951309901423
+    },
+    {
+      "variant": "invest_return_9pct",
+      "overall_win_rate": 0.9621621621621622,
+      "spearman_rho": -0.6432261855123006,
+      "win_rate_below_15x": 0.9900990099009901,
+      "win_rate_at_or_above_15x": 0.9285714285714286,
+      "median_advantage_pct": 0.6599553292568262
+    },
+    {
+      "variant": "maintenance_2pct",
+      "overall_win_rate": 0.9621621621621622,
+      "spearman_rho": -0.6376066108183921,
+      "win_rate_below_15x": 0.9900990099009901,
+      "win_rate_at_or_above_15x": 0.9285714285714286,
+      "median_advantage_pct": 0.5649125049404627
+    },
+    {
+      "variant": "sell_cost_3pct",
+      "overall_win_rate": 0.9945945945945946,
+      "spearman_rho": -0.5935142716348888,
+      "win_rate_below_15x": 1.0,
+      "win_rate_at_or_above_15x": 0.9880952380952381,
+      "median_advantage_pct": 0.7890184780210265
+    },
+    {
+      "variant": "interest_deduction_24pct",
+      "overall_win_rate": 0.9945945945945946,
+      "spearman_rho": -0.6050130775937228,
+      "win_rate_below_15x": 1.0,
+      "win_rate_at_or_above_15x": 0.9880952380952381,
+      "median_advantage_pct": 0.8277549405356849
+    }
+  ],
+  "start_grid": [
+    {
+      "start": "2015-06-30",
+      "mortgage_rate": 0.039825,
+      "months_held": 113,
+      "n_metros": 194,
+      "overall_win_rate": 0.979381443298969,
+      "median_advantage_pct": 0.7257142675850369,
+      "spearman_rho": -0.6112847357759488,
+      "win_rate_below_15x": 1.0,
+      "win_rate_at_or_above_15x": 0.9550561797752809
+    },
+    {
+      "start": "2017-06-30",
+      "mortgage_rate": 0.03904,
+      "months_held": 89,
+      "n_metros": 194,
+      "overall_win_rate": 0.9690721649484536,
+      "median_advantage_pct": 0.5432753813792245,
+      "spearman_rho": -0.663611000398565,
+      "win_rate_below_15x": 0.9894736842105263,
+      "win_rate_at_or_above_15x": 0.9494949494949495
+    },
+    {
+      "start": "2019-06-30",
+      "mortgage_rate": 0.038025,
+      "months_held": 65,
+      "n_metros": 194,
+      "overall_win_rate": 0.9639175257731959,
+      "median_advantage_pct": 0.37810103729721145,
+      "spearman_rho": -0.6713949369897235,
+      "win_rate_below_15x": 0.9885057471264368,
+      "win_rate_at_or_above_15x": 0.9439252336448598
+    },
+    {
+      "start": "2021-06-30",
+      "mortgage_rate": 0.029750000000000002,
+      "months_held": 41,
+      "n_metros": 194,
+      "overall_win_rate": 0.8298969072164949,
+      "median_advantage_pct": 0.13994980436222876,
+      "spearman_rho": -0.7068121771930328,
+      "win_rate_below_15x": 0.96875,
+      "win_rate_at_or_above_15x": 0.7615384615384615
+    },
+    {
+      "start": "2022-06-30",
+      "mortgage_rate": 0.055220000000000005,
+      "months_held": 29,
+      "n_metros": 194,
+      "overall_win_rate": 0.14948453608247422,
+      "median_advantage_pct": -0.07627463109534008,
+      "spearman_rho": -0.6920710185599881,
+      "win_rate_below_15x": 0.4074074074074074,
+      "win_rate_at_or_above_15x": 0.05
+    }
+  ],
+  "best_metros": [
+    {
+      "metro": "Port St. Lucie, FL",
+      "price_to_rent_at_purchase": 11.513481653153425,
+      "final_advantage_pct_of_price": 1.68832621795061
+    },
+    {
+      "metro": "Flint, MI",
+      "price_to_rent_at_purchase": 9.806262137998088,
+      "final_advantage_pct_of_price": 1.658723949652911
+    },
+    {
+      "metro": "Lakeland, FL",
+      "price_to_rent_at_purchase": 10.69659579044019,
+      "final_advantage_pct_of_price": 1.5949543100759622
+    },
+    {
+      "metro": "Ocala, FL",
+      "price_to_rent_at_purchase": 11.703233988961154,
+      "final_advantage_pct_of_price": 1.5406777082855394
+    },
+    {
+      "metro": "Tampa, FL",
+      "price_to_rent_at_purchase": 12.073736950092906,
+      "final_advantage_pct_of_price": 1.468560329702616
+    }
+  ],
+  "worst_metros": [
+    {
+      "metro": "Lafayette, LA",
+      "price_to_rent_at_purchase": 15.567732498333848,
+      "final_advantage_pct_of_price": -0.10481644710880954
+    },
+    {
+      "metro": "Urban Honolulu, HI",
+      "price_to_rent_at_purchase": 23.877831414938495,
+      "final_advantage_pct_of_price": -0.018525789721171127
+    },
+    {
+      "metro": "Anchorage, AK",
+      "price_to_rent_at_purchase": 17.700452777160205,
+      "final_advantage_pct_of_price": -0.0050546372276415764
+    },
+    {
+      "metro": "Fargo, ND",
+      "price_to_rent_at_purchase": 18.975830791820723,
+      "final_advantage_pct_of_price": 0.0013088646836727463
+    },
+    {
+      "metro": "San Francisco, CA",
+      "price_to_rent_at_purchase": 23.94210700985317,
+      "final_advantage_pct_of_price": 0.033770993219918694
+    }
+  ]
+}

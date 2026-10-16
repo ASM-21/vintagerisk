@@ -1,0 +1,124 @@
+{
+  "hold_months": 120,
+  "crash_cohorts": [
+    {
+      "cohort": "2006-06",
+      "mortgage_rate": 0.06682,
+      "n_metros": 170,
+      "median_multiple_at_purchase": 19.752361309730077,
+      "median_price_drawdown": -0.16029869942167613,
+      "owner_win_rate": 0.07647058823529412,
+      "median_advantage_pct": -0.5405834023316529,
+      "rho_multiple_vs_outcome": -0.9152227941939779,
+      "win_rate_below_15x": 0.5714285714285714,
+      "win_rate_at_or_above_15x": 0.006711409395973154,
+      "metros_ever_underwater": 67
+    },
+    {
+      "cohort": "2007-06",
+      "mortgage_rate": 0.066575,
+      "n_metros": 170,
+      "median_multiple_at_purchase": 19.445927212213192,
+      "median_price_drawdown": -0.18150550414252792,
+      "owner_win_rate": 0.07647058823529412,
+      "median_advantage_pct": -0.5123316697082676,
+      "rho_multiple_vs_outcome": -0.8987402372970366,
+      "win_rate_below_15x": 0.5454545454545454,
+      "win_rate_at_or_above_15x": 0.006756756756756757,
+      "metros_ever_underwater": 79
+    },
+    {
+      "cohort": "2008-06",
+      "mortgage_rate": 0.0632,
+      "n_metros": 170,
+      "median_multiple_at_purchase": 17.640087292371035,
+      "median_price_drawdown": -0.16254060452965668,
+      "owner_win_rate": 0.1411764705882353,
+      "median_advantage_pct": -0.3284756959901998,
+      "rho_multiple_vs_outcome": -0.7886114520551293,
+      "win_rate_below_15x": 0.4473684210526316,
+      "win_rate_at_or_above_15x": 0.05303030303030303,
+      "metros_ever_underwater": 70
+    },
+    {
+      "cohort": "2009-06",
+      "mortgage_rate": 0.0542,
+      "n_metros": 170,
+      "median_multiple_at_purchase": 15.569528090502597,
+      "median_price_drawdown": -0.10351302819882213,
+      "owner_win_rate": 0.48823529411764705,
+      "median_advantage_pct": -0.017010257608154455,
+      "rho_multiple_vs_outcome": -0.7246499471791209,
+      "win_rate_below_15x": 0.7848101265822784,
+      "win_rate_at_or_above_15x": 0.23076923076923078,
+      "metros_ever_underwater": 26
+    },
+    {
+      "cohort": "2010-06",
+      "mortgage_rate": 0.047375,
+      "n_metros": 170,
+      "median_multiple_at_purchase": 14.825648789083633,
+      "median_price_drawdown": -0.08716019049440538,
+      "owner_win_rate": 0.7176470588235294,
+      "median_advantage_pct": 0.18396287351439705,
+      "rho_multiple_vs_outcome": -0.7102216034342732,
+      "win_rate_below_15x": 0.9318181818181818,
+      "win_rate_at_or_above_15x": 0.4878048780487805,
+      "metros_ever_underwater": 8
+    }
+  ],
+  "rule_protection_2006": {
+    "cohort": "2006-06",
+    "n_below_15x": 21,
+    "n_at_or_above_15x": 149,
+    "win_rate_below": 0.5714285714285714,
+    "win_rate_at_or_above": 0.006711409395973154,
+    "median_drawdown_below": -0.020236430993832433,
+    "median_drawdown_at_or_above": -0.19659718430384276,
+    "median_advantage_below": 0.06194234944096464,
+    "median_advantage_at_or_above": -0.6268732254884705,
+    "drawdown_rho": -0.7163842429671421
+  },
+  "assumption_stress_2006": [
+    {
+      "fmr_growth_bias": -0.02,
+      "owner_win_rate": 0.06470588235294118,
+      "rho_multiple_vs_outcome": -0.9078168794767987,
+      "median_advantage_pct": -0.5962931872427573
+    },
+    {
+      "fmr_growth_bias": -0.01,
+      "owner_win_rate": 0.07058823529411765,
+      "rho_multiple_vs_outcome": -0.9105965400797504,
+      "median_advantage_pct": -0.568448489209181
+    },
+    {
+      "fmr_growth_bias": 0.0,
+      "owner_win_rate": 0.07647058823529412,
+      "rho_multiple_vs_outcome": -0.9152227941939779,
+      "median_advantage_pct": -0.5405834023316529
+    },
+    {
+      "fmr_growth_bias": 0.01,
+      "owner_win_rate": 0.07647058823529412,
+      "rho_multiple_vs_outcome": -0.9185153974389508,
+      "median_advantage_pct": -0.5090389063557217
+    },
+    {
+      "fmr_growth_bias": 0.02,
+      "owner_win_rate": 0.08235294117647059,
+      "rho_multiple_vs_outcome": -0.921492907346682,
+      "median_advantage_pct": -0.4752795426628388
+    }
+  ],
+  "win_rate_range": [
+    0.07647058823529412,
+    0.7176470588235294
+  ],
+  "rho_range": [
+    -0.9152227941939779,
+    -0.7102216034342732
+  ],
+  "stress_flips_conclusion": false,
+  "caveat": "pre-2015 rents are FMR growth anchored to 2015 ZORI levels; FMR growth cannot be validated against market rent growth with reachable data"
+}

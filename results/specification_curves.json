@@ -1,0 +1,558 @@
+{
+  "track3_reversion_10y": {
+    "n_specifications": 36,
+    "median_beta": -0.021531883796798962,
+    "min_beta": -0.06919937022597719,
+    "max_beta": 0.010477670218562862,
+    "share_same_sign": 0.5,
+    "share_significant": 1.0,
+    "share_significant_and_same_sign": 0.5,
+    "share_significant_opposite_sign": 0.5,
+    "conditional_on_justified_measure": {
+      "restricted_to": "measure=stretch",
+      "n_specifications": 18,
+      "median_beta": -0.05050244911086341,
+      "min_beta": -0.06919937022597719,
+      "max_beta": -0.04379311086132814,
+      "share_same_sign": 1.0,
+      "share_significant": 1.0,
+      "share_significant_and_same_sign": 1.0,
+      "share_significant_opposite_sign": 0.0
+    },
+    "influence": {
+      "by_choice": {
+        "min_size_rank": {
+          "spread": 0.005022188026081436,
+          "sample_size_spread": 26699.66666666667,
+          "inert": false,
+          "by_value": {
+            "200": -0.021913722999638525,
+            "400": -0.024704419085470154,
+            "900": -0.02693591102571996
+          }
+        },
+        "min_history_months": {
+          "spread": 0.00434766190292258,
+          "sample_size_spread": 19506.666666666664,
+          "inert": false,
+          "by_value": {
+            "60": -0.023041308063989335,
+            "90": -0.023123775079927394,
+            "120": -0.027388969966911914
+          }
+        },
+        "measure": {
+          "spread": 0.056646430744256154,
+          "sample_size_spread": 0.0,
+          "inert": false,
+          "by_value": {
+            "stretch": -0.052841233075737626,
+            "stretch_sigma": 0.0038051976685185315
+          }
+        },
+        "balanced_panel": {
+          "spread": 0.0004420231694456239,
+          "sample_size_spread": 3204.0,
+          "inert": false,
+          "by_value": {
+            "False": -0.024297006118886737,
+            "True": -0.02473902928833236
+          }
+        }
+      },
+      "most_influential": "measure",
+      "inert_choices": []
+    },
+    "specifications": [
+      {
+        "min_size_rank": 200,
+        "min_history_months": 60,
+        "measure": "stretch",
+        "balanced_panel": false,
+        "beta": -0.048298692571923665,
+        "ci": [
+          -0.05625756625344703,
+          -0.03959213731705256
+        ],
+        "n": 21155
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 60,
+        "measure": "stretch",
+        "balanced_panel": true,
+        "beta": -0.04379311086132814,
+        "ci": [
+          -0.05099901186146644,
+          -0.034848435833449654
+        ],
+        "n": 19025
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 60,
+        "measure": "stretch_sigma",
+        "balanced_panel": false,
+        "beta": 0.0016624062467239145,
+        "ci": [
+          0.0013024265757665503,
+          0.002557861724837527
+        ],
+        "n": 21155
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 60,
+        "measure": "stretch_sigma",
+        "balanced_panel": true,
+        "beta": 0.0019296841502141838,
+        "ci": [
+          0.0015149456499571432,
+          0.0029580406093158264
+        ],
+        "n": 19025
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 90,
+        "measure": "stretch",
+        "balanced_panel": false,
+        "beta": -0.04823839244601477,
+        "ci": [
+          -0.056085635795519596,
+          -0.038102187976031605
+        ],
+        "n": 15450
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 90,
+        "measure": "stretch",
+        "balanced_panel": true,
+        "beta": -0.04383477971566218,
+        "ci": [
+          -0.05156112200367426,
+          -0.03360291613593191
+        ],
+        "n": 14225
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 90,
+        "measure": "stretch_sigma",
+        "balanced_panel": false,
+        "beta": 0.004313946794079269,
+        "ci": [
+          0.003736567803254331,
+          0.005978937825128364
+        ],
+        "n": 15450
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 90,
+        "measure": "stretch_sigma",
+        "balanced_panel": true,
+        "beta": 0.004564426489220706,
+        "ci": [
+          0.003966939100341596,
+          0.006257021252190243
+        ],
+        "n": 14225
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 120,
+        "measure": "stretch",
+        "balanced_panel": false,
+        "beta": -0.055957270160050455,
+        "ci": [
+          -0.06843308504323886,
+          -0.04040347671358671
+        ],
+        "n": 9926
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 120,
+        "measure": "stretch",
+        "balanced_panel": true,
+        "beta": -0.0562609609036113,
+        "ci": [
+          -0.06761057625633102,
+          -0.04182436419592062
+        ],
+        "n": 9425
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 120,
+        "measure": "stretch_sigma",
+        "balanced_panel": false,
+        "beta": 0.010470396764127275,
+        "ci": [
+          0.009931844207707822,
+          0.013096532633526087
+        ],
+        "n": 9926
+      },
+      {
+        "min_size_rank": 200,
+        "min_history_months": 120,
+        "measure": "stretch_sigma",
+        "balanced_panel": true,
+        "beta": 0.010477670218562862,
+        "ci": [
+          0.0099920912734662,
+          0.012816199081710323
+        ],
+        "n": 9425
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 60,
+        "measure": "stretch",
+        "balanced_panel": false,
+        "beta": -0.046966778486348636,
+        "ci": [
+          -0.053891547690409276,
+          -0.03881532955321722
+        ],
+        "n": 36246
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 60,
+        "measure": "stretch",
+        "balanced_panel": true,
+        "beta": -0.04883316221538217,
+        "ci": [
+          -0.05556591843235679,
+          -0.040418988214217
+        ],
+        "n": 30781
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 60,
+        "measure": "stretch_sigma",
+        "balanced_panel": false,
+        "beta": 0.0010106247367739115,
+        "ci": [
+          0.0008413493525776536,
+          0.0015252784921320713
+        ],
+        "n": 36246
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 60,
+        "measure": "stretch_sigma",
+        "balanced_panel": true,
+        "beta": 0.0012544567094844856,
+        "ci": [
+          0.0009932718222720274,
+          0.0020124888779839622
+        ],
+        "n": 30781
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 90,
+        "measure": "stretch",
+        "balanced_panel": false,
+        "beta": -0.04912198066426843,
+        "ci": [
+          -0.05642313733365742,
+          -0.03959235174163666
+        ],
+        "n": 25881
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 90,
+        "measure": "stretch",
+        "balanced_panel": true,
+        "beta": -0.04966841039687461,
+        "ci": [
+          -0.05706860386429127,
+          -0.039421609811707614
+        ],
+        "n": 23011
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 90,
+        "measure": "stretch_sigma",
+        "balanced_panel": false,
+        "beta": 0.0027785704260700488,
+        "ci": [
+          0.0024373503402203623,
+          0.003945746116429462
+        ],
+        "n": 25881
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 90,
+        "measure": "stretch_sigma",
+        "balanced_panel": true,
+        "beta": 0.002896709744628874,
+        "ci": [
+          0.002484900668438606,
+          0.004217731173239026
+        ],
+        "n": 23011
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 120,
+        "measure": "stretch",
+        "balanced_panel": false,
+        "beta": -0.06049862064944144,
+        "ci": [
+          -0.07268210884969756,
+          -0.04576035867264494
+        ],
+        "n": 16404
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 120,
+        "measure": "stretch",
+        "balanced_panel": true,
+        "beta": -0.06385217682821054,
+        "ci": [
+          -0.07471643898925803,
+          -0.05084986841408652
+        ],
+        "n": 15241
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 120,
+        "measure": "stretch_sigma",
+        "balanced_panel": false,
+        "beta": 0.007235765881885456,
+        "ci": [
+          0.006943003552416632,
+          0.008923368534185832
+        ],
+        "n": 16404
+      },
+      {
+        "min_size_rank": 400,
+        "min_history_months": 120,
+        "measure": "stretch_sigma",
+        "balanced_panel": true,
+        "beta": 0.00731197271604119,
+        "ci": [
+          0.007079293374669127,
+          0.008754776400337944
+        ],
+        "n": 15241
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 60,
+        "measure": "stretch",
+        "balanced_panel": false,
+        "beta": -0.04438692567827194,
+        "ci": [
+          -0.050916911324978734,
+          -0.03677229056917847
+        ],
+        "n": 61866
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 60,
+        "measure": "stretch",
+        "balanced_panel": true,
+        "beta": -0.05160449563454053,
+        "ci": [
+          -0.05759426454256314,
+          -0.043465181227179905
+        ],
+        "n": 52157
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 60,
+        "measure": "stretch_sigma",
+        "balanced_panel": false,
+        "beta": 0.0007293432677302166,
+        "ci": [
+          0.0006400390737354215,
+          0.0010993076405960926
+        ],
+        "n": 61866
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 60,
+        "measure": "stretch_sigma",
+        "balanced_panel": true,
+        "beta": 0.0008009535689963681,
+        "ci": [
+          0.0006720350608547621,
+          0.001298836605664067
+        ],
+        "n": 52157
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 90,
+        "measure": "stretch",
+        "balanced_panel": false,
+        "beta": -0.05133648782485221,
+        "ci": [
+          -0.058530669905741795,
+          -0.04262820403529157
+        ],
+        "n": 43200
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 90,
+        "measure": "stretch",
+        "balanced_panel": true,
+        "beta": -0.05318362434967941,
+        "ci": [
+          -0.06032726185921029,
+          -0.0439482206098425
+        ],
+        "n": 38987
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 90,
+        "measure": "stretch_sigma",
+        "balanced_panel": false,
+        "beta": 0.0015837347685915266,
+        "ci": [
+          0.0015189531569520026,
+          0.00219071838091615
+        ],
+        "n": 43200
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 90,
+        "measure": "stretch_sigma",
+        "balanced_panel": true,
+        "beta": 0.001760986215632442,
+        "ci": [
+          0.0016890946350531831,
+          0.0025253836103648545
+        ],
+        "n": 38987
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 120,
+        "measure": "stretch",
+        "balanced_panel": false,
+        "beta": -0.06610695575083966,
+        "ci": [
+          -0.07720608111492842,
+          -0.05446264139090333
+        ],
+        "n": 27377
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 120,
+        "measure": "stretch",
+        "balanced_panel": true,
+        "beta": -0.06919937022597719,
+        "ci": [
+          -0.0790240061497506,
+          -0.05866126387261461
+        ],
+        "n": 25817
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 120,
+        "measure": "stretch_sigma",
+        "balanced_panel": false,
+        "beta": 0.003781205206068336,
+        "ci": [
+          0.0035318215730457663,
+          0.004408106733038197
+        ],
+        "n": 27377
+      },
+      {
+        "min_size_rank": 900,
+        "min_history_months": 120,
+        "measure": "stretch_sigma",
+        "balanced_panel": true,
+        "beta": 0.0039307041285025004,
+        "ci": [
+          0.003630509769024249,
+          0.004496061343102558
+        ],
+        "n": 25817
+      }
+    ]
+  },
+  "track10_reversion_5y": {
+    "n_specifications": 36,
+    "median_beta": -0.21373281537186262,
+    "min_beta": -0.23431920024818223,
+    "max_beta": -0.06062837350568932,
+    "share_same_sign": 1.0,
+    "share_significant": 1.0,
+    "share_significant_and_same_sign": 1.0,
+    "share_significant_opposite_sign": 0.0,
+    "influence": {
+      "by_choice": {
+        "min_size_rank": {
+          "spread": 0.0124600142590362,
+          "sample_size_spread": 930.1666666666665,
+          "inert": false,
+          "by_value": {
+            "200": -0.17727446199199792,
+            "300": -0.16977260206738246,
+            "400": -0.16481444773296172
+          }
+        },
+        "expanding_min_history": {
+          "spread": 0.15464440178145997,
+          "sample_size_spread": 1364.5,
+          "inert": false,
+          "by_value": {
+            "4": -0.2168435159316026,
+            "6": -0.22483119882109973,
+            "10": -0.07018679703963976
+          }
+        },
+        "exclude_pandemic": {
+          "spread": 0.0,
+          "sample_size_spread": 0.0,
+          "inert": true,
+          "by_value": {
+            "False": -0.1706205039307807,
+            "True": -0.1706205039307807
+          }
+        },
+        "balanced_panel": {
+          "spread": 0.00842270121269667,
+          "sample_size_spread": 424.66666666666697,
+          "inert": false,
+          "by_value": {
+            "False": -0.16640915332443237,
+            "True": -0.17483185453712904
+          }
+        }
+      },
+      "most_influential": "expanding_min_history",
+      "inert_choices": [
+        "exclude_pandemic"
+      ]
+    }
+  },
+  "note": "grids include settings the author rejected elsewhere, such as the sigma-scaled stretch measure, because a curve built only from choices the author liked measures self-consistency rather than robustness"
+}
