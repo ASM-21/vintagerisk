@@ -218,6 +218,33 @@ def audit_size_thresholds() -> list[LeverResult]:
     ]
 
 
+def audit_rent_history() -> list[LeverResult]:
+    """Track 8's rent-history argument must change the cohort it simulates.
+
+    Track 12 re-runs track 8 by passing an ACS-shaped history through this
+    argument. If it were silently ignored, "the conclusion survives the second
+    rent series" would be the reassuring text of a disconnected wire.
+    """
+    from .tracks import t08_crash_cohorts as t08
+    from .tracks import t12_second_series as t12
+
+    series = {"fmr": None, "acs": t12.acs_shaped_rent_series()}
+    return [
+        _probe(
+            "t08.cohort_outcomes",
+            "rent_series",
+            lambda key: float(
+                t08.cohort_outcomes("2009-06-30", rent_series=series[key])[
+                    "final_advantage_pct_of_price"
+                ].median()
+            ),
+            "fmr",
+            "acs",
+            tol=1e-9,
+        )
+    ]
+
+
 def stale_inert_entries() -> list[str]:
     """Entries claiming inertness for parameters that actually move.
 
@@ -230,7 +257,9 @@ def stale_inert_entries() -> list[str]:
 def audit(include_data: bool = True) -> list[LeverResult]:
     results = audit_assumptions() + audit_payment_terms()
     if include_data:
-        results += audit_cross_track_consistency() + audit_size_thresholds()
+        results += (
+            audit_cross_track_consistency() + audit_size_thresholds() + audit_rent_history()
+        )
     return results
 
 

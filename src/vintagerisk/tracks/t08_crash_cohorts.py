@@ -44,16 +44,24 @@ CRASH_COHORTS = ("2006-06-30", "2007-06-30", "2008-06-30", "2009-06-30", "2010-0
 HOLD_MONTHS = 120
 
 
-def _price_rent_frame(min_size_rank: int = 200) -> pd.DataFrame:
-    """Monthly price and spliced rent per metro, ready to simulate on."""
+def _price_rent_frame(
+    min_size_rank: int = 200, rent_series: pd.DataFrame | None = None
+) -> pd.DataFrame:
+    """Monthly price and spliced rent per metro, ready to simulate on.
+
+    ``rent_series`` replaces the FMR-shaped history with another one carrying the
+    same columns (track 12 passes an ACS-shaped series). ``rent_source`` values
+    other than ``zori`` are treated as pre-2015 and are what the bias stresses.
+    """
     panel = ingest.regular_panel()
     panel = panel[panel["size_rank"] <= min_size_rank]
-    rent = ingest.long_rent_series()[["region_id", "date", "rent", "rent_source"]]
+    source = ingest.long_rent_series() if rent_series is None else rent_series
+    rent = source[["region_id", "date", "rent", "rent_source"]]
     frame = panel[["region_id", "metro", "size_rank", "date", "median_price"]].merge(
         rent, on=["region_id", "date"], how="inner"
     )
     frame = frame.dropna(subset=["median_price", "rent"])
-    frame = frame.assign(pre_2015=frame["rent_source"].eq("fmr_anchored"))
+    frame = frame.assign(pre_2015=frame["rent_source"].ne("zori"))
     return frame.sort_values(["region_id", "date"])
 
 
@@ -62,6 +70,7 @@ def cohort_outcomes(
     hold_months: int = HOLD_MONTHS,
     assume: BuyRentAssumptions | None = None,
     rent_growth_bias: float = 0.0,
+    rent_series: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Owner-vs-renter outcome per metro for a purchase at ``start``.
 
@@ -72,7 +81,7 @@ def cohort_outcomes(
     rates = ingest.mortgage_rates().set_index("date")["mortgage_rate"]
     start_ts = pd.Timestamp(start)
     rate = float(rates.loc[start_ts])
-    frame = _price_rent_frame()
+    frame = _price_rent_frame(rent_series=rent_series)
 
     out = simulate_cohort(
         frame,
@@ -90,11 +99,13 @@ def cohort_outcomes(
     return out
 
 
-def crash_table(assume: BuyRentAssumptions | None = None) -> pd.DataFrame:
+def crash_table(
+    assume: BuyRentAssumptions | None = None, rent_series: pd.DataFrame | None = None
+) -> pd.DataFrame:
     """One row per crash-era cohort."""
     rows = []
     for start in CRASH_COHORTS:
-        outcomes = cohort_outcomes(start, assume=assume)
+        outcomes = cohort_outcomes(start, assume=assume, rent_series=rent_series)
         summary = heuristic_test(outcomes)
         rows.append(
             {

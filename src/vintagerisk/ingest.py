@@ -569,9 +569,26 @@ def long_rent_series() -> pd.DataFrame:
     reachable series covers the gap. Everything built on this frame is labelled
     accordingly and is never pooled with ZORI-only results.
     """
-    fmr = fmr_metro()
+    fmr = fmr_metro().rename(columns={"fmr_2br": "shape"})
+    return anchored_rent_history(fmr[["cbsa", "year", "shape"]], "fmr_anchored")
+
+
+def anchored_rent_history(annual: pd.DataFrame, label: str) -> pd.DataFrame:
+    """Splice an annual rent SHAPE onto ZORI, anchored at each metro's splice month.
+
+    ``annual`` holds ``cbsa``, ``year`` and ``shape``: any annual rent-like series
+    whose level is ignored and whose growth is kept. Annual points sit at June
+    30 and are interpolated monthly; each metro's path is rescaled so it meets
+    its own first ZORI month exactly, and ZORI is used from there on. Pre-splice
+    months carry ``rent_source = label``.
+
+    Shared by :func:`long_rent_series` (FMR shape) and track 12 (ACS shape) so
+    that the two rent histories differ ONLY in the series supplying the shape.
+    A second copy of this loop would be exactly the kind of parallel
+    implementation that drifted apart in tracks 2 and 8.
+    """
     xw = crosswalk()[["region_id", "cbsa"]]
-    fmr = fmr.merge(xw, on="cbsa")
+    shaped = annual.merge(xw, on="cbsa")
 
     panel = regular_panel()
     zori = panel.dropna(subset=["median_rent"])[["region_id", "date", "median_rent"]]
@@ -593,14 +610,14 @@ def long_rent_series() -> pd.DataFrame:
 
     labels = panel[["region_id", "metro", "state", "size_rank"]].drop_duplicates("region_id")
     out = []
-    for region_id, grp in fmr.groupby("region_id"):
+    for region_id, grp in shaped.groupby("region_id"):
         if region_id not in anchor.index:
             continue
         splice = anchor_month.loc[region_id]
         months = pd.date_range("2006-01-31", splice, freq="ME")
-        annual = grp.set_index(pd.to_datetime(grp["year"].astype(str) + "-06-30"))["fmr_2br"]
-        annual = annual.sort_index()
-        joined = annual.reindex(annual.index.union(months)).interpolate(method="time")
+        points = grp.set_index(pd.to_datetime(grp["year"].astype(str) + "-06-30"))["shape"]
+        points = points.sort_index()
+        joined = points.reindex(points.index.union(months)).interpolate(method="time")
         path = joined.reindex(months).dropna()
         if splice not in path.index or path.loc[splice] <= 0:
             continue
@@ -614,7 +631,7 @@ def long_rent_series() -> pd.DataFrame:
                     "region_id": region_id,
                     "date": scaled.index,
                     "rent": scaled.to_numpy(float),
-                    "rent_source": "fmr_anchored",
+                    "rent_source": label,
                 }
             )
         )
@@ -682,6 +699,18 @@ _CBSA_RENUMBERED = {
     # coverage audit never saw it; track 12's duplicate-key guard did, because
     # ACS carries both codes in the same year.
     42060: 42200,
+    # Four more retired codes, found when track 12 asked why North Port (a top-
+    # 100 metro) had no 2009 ACS row. HUD keeps the old Bloomington and
+    # Lafayette codes in every FMR vintage, so the QCEW county map inherited
+    # them and both metros failed the wage join. North Port carried three codes
+    # in ten FMR vintages (42260, then 14600, then 35840), so its FMR history
+    # began in 2011 and track 8 simulated it as a 2011 purchase in the "2006"
+    # cohort. Fort Walton Beach swapped its title order and code in 2011.
+    42260: 35840,  # Sarasota-Bradenton-Venice -> North Port-Sarasota-Bradenton
+    14600: 35840,  # Bradenton-Sarasota-Venice -> North Port-Sarasota-Bradenton
+    14060: 14010,  # Bloomington-Normal, IL -> Bloomington, IL
+    29140: 29200,  # Lafayette, IN -> Lafayette-West Lafayette, IN
+    23020: 18880,  # Fort Walton Beach-Crestview-Destin -> Crestview-Fort Walton Beach-Destin
     19380: 19430,  # Dayton -> Dayton-Kettering
 }
 
