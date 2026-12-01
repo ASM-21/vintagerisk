@@ -9,9 +9,9 @@ authors:
 repository-code: "https://github.com/ASM-21/vintagerisk"
 url: "https://github.com/ASM-21/vintagerisk"
 abstract: >-
-  Eleven tracks testing common claims about US housing against a 217,800-row
+  Twelve tracks testing common claims about US housing against a 217,800-row
   metro-month panel covering 906 metros from 2000 to 2024, assembled at runtime
-  from 74 hash-pinned public sources (Zillow Research, S&P Case-Shiller, Freddie
+  from 76 hash-pinned public sources (Zillow Research, S&P Case-Shiller, Freddie
   Mac, US Census, BLS QCEW, HUD, and the Jorda-Schularick-Taylor Macrohistory
   Database). The organising result is that the purchase vintage dominates
   everything else measured: a 2006 buyer beat renting in 8 percent of metros and

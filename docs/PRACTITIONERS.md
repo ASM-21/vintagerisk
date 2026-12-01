@@ -14,7 +14,7 @@ descriptions of where public-data evidence bears on a professional practice.
 ## 1. The outcome lives in the vintage, not the metro
 
 **Finding.** Whether buying beat renting is mostly explained by when you bought.
-A 2006 buyer won in 8% of metros and a 2015 buyer in 98%; across every attempt
+A 2006 buyer won in 4% of metros and a 2015 buyer in 99%; across every attempt
 here, no metro-level signal ordered metros out of sample.
 
 **Mortgage lenders and credit risk teams (vintage analysis).** Credit teams
@@ -36,9 +36,11 @@ client is choosing exposure to a vintage, not a metro's merits.
 
 ## 2. The 15x price-to-rent rule earns its keep in falling markets
 
-**Finding.** Buying below 15x annual rent separated winners from losers by
-about 50 points for buyers going into the 2008 crash and by single digits for
-2015 buyers. The rule's ranking power is strongest exactly when prices fall.
+**Finding.** Buying below 15x annual rent separated winners from losers by 47
+points for 2006 buyers (46 on average across the 2006-2010 cohorts) and by 3
+points for 2015 buyers. The rule's ranking power is strongest exactly when
+prices fall. It protected rather than won: the median 2006 buyer below 15x still
+finished 7.5% of the price behind renting, against 63% behind above 15x.
 
 **Single-family-rental operators and REITs (acquisitions).** Acquisition
 screens often use gross yield (rent over price) as one input among many and
@@ -57,7 +59,7 @@ case the evidence flags.
 
 **Finding.** Fitting on data available at a past cutoff, price-to-wage reversion
 beats a naive forecast of the average but orders metros worse than ignoring it
-(cross-sectional R² of -0.67), because the relationship weakened 3.9x between
+(cross-sectional R² of -0.67), because the relationship weakened 4.0x between
 eras.
 
 **Proptech valuation and AVM teams.** Metro-level mean reversion features are a
@@ -77,7 +79,7 @@ discipline used here before capital is allocated on it.
 predicts slower growth about as well as being expensive relative to its own past
 prices; the income term is worth about 0.02 of R². Track 12 replaced mean pay per
 worker with median household income growth after 2009 and the slope moved by
-0.0016.
+at most 0.003.
 
 **Housing affordability analysts and policy shops.** Price-to-income is the
 standard affordability metric and is often read as a valuation signal ("prices
@@ -104,8 +106,8 @@ to a different era.
 ## 6. Supply responds to prices; permits per capita is not a zoning measure
 
 **Finding.** Permits respond to lagged price growth with an elasticity of about
-0.74 across 280 metros, but permits per capita is uncorrelated with the Wharton
-regulatory index (r = -0.008 across 55 CBSAs).
+0.71 across 281 metros, but permits per capita is uncorrelated with the Wharton
+regulatory index (rank correlation 0.04 across 52 CBSAs).
 
 **Housing policy shops and regional planners.** Permits per capita is often used
 as shorthand for how restrictive a place is. What changes: use a direct

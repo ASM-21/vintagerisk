@@ -2,19 +2,21 @@
 
 **What survives when US housing folk wisdom is tested against public data.**
 
-Eleven tracks, each answering one falsifiable question, on a 217,800-row
+Twelve tracks, each answering one falsifiable question, on a 217,800-row
 metro-month panel covering 906 metros from 2000 to 2024, assembled at runtime
-from 74 hash-pinned public sources.
+from 76 hash-pinned public sources.
 
 The name is the finding. In credit analysis, *vintage* means the cohort you
 belong to by the date you bought, and vintage analysis asks how much of an
 outcome is explained by that date rather than by anything the borrower chose.
 Applied to housing, the answer here is: most of it. A 2006 buyer beat renting in
-**8%** of metros and a 2015 buyer in **98%**. Across every attempt in this repo
+**4%** of metros and a 2015 buyer in **99%**. Across every attempt in this repo
 to find a signal that would have told you which metro to pick, none worked out of
 sample. The risk lives in the vintage.
 
-Full results in **[FINDINGS.md](FINDINGS.md)**.
+Full results in **[FINDINGS.md](FINDINGS.md)**. Who in industry would use each
+finding is in **[docs/PRACTITIONERS.md](docs/PRACTITIONERS.md)**; the closest
+literature, gaps and candidate venues are in **[docs/ACADEMIC.md](docs/ACADEMIC.md)**.
 
 ## The caveat that governs everything below
 
@@ -22,7 +24,7 @@ Full results in **[FINDINGS.md](FINDINGS.md)**.
 Fitting on data available at a past cutoff and predicting afterwards, track 10's
 reversion beats a naive forecaster on levels in every split and has a
 within-year R² of **-0.67**: worse than useless for the cross-metro comparison
-people actually make. The within-year signal attenuates 3.9x between eras rather
+people actually make. The within-year signal attenuates 4.0x between eras rather
 than reversing, so a model trained on the strong period over-applies it. The
 repo's most robust finding, track 3's ten-year reversion, is structurally
 untestable on fifteen years of usable observations.
@@ -34,27 +36,28 @@ would have helped anyone in advance.
 
 | Claim tested | Verdict | Headline number |
 |---|---|---|
-| "Buy under 15x annual rent" | **Decides, but only when prices fall** | 2006 buyers: 57% won below 15x vs **0.7%** above. 2015 buyers: 100% vs 96% |
-| Buying beats renting | **Only in the regime tested** | 98% of metros for a 2015 buyer, **15%** for a 2022 buyer |
-| Expensive-vs-local-incomes predicts reversion | **No: the income denominator does no work** | price-to-wage R² 0.13 vs price alone 0.11; wages worth 0.02 |
+| "Buy under 15x annual rent" | **Decides, but only when prices fall** | 2006 buyers: 47% won below 15x vs **0%** above. 2015 buyers: 100% vs 97% |
+| Buying beats renting | **Only in the regime tested** | 99% of metros for a 2015 buyer, **15%** for a 2022 buyer |
+| Expensive-vs-local-incomes predicts reversion | **No: the income denominator does no work** | price-to-wage R² 0.13 vs price alone 0.11; wages worth 0.02, and swapping in median household income moves the slope by 0.003 |
 | Ten-year reversion is a real property of housing | **Only before 1950, internationally** | replicates across 16 countries 1870-2015 (-0.021), but is **-0.078 pre-1950 and +0.012 post-1950** |
 | Stretched metros mean-revert | **At 10 years yes; the 3-year momentum is a composition artifact** | -0.061 at 10y survives a balanced panel; +0.038 at 3y falls to +0.020 and crosses zero |
-| Metros build when prices rise | **Yes, but the grouping is not about zoning** | elasticity 0.74 across 280 metros; proxy vs Wharton index rho ≈ 0 |
-| Building slows rent growth | **Null in the full sample, detectable on a balanced one** | -0.005 CI spans zero; -0.0072 [-0.013, -0.001] on metros observed every year |
+| Metros build when prices rise | **Yes, but the grouping is not about zoning** | elasticity 0.71 across 281 metros; proxy vs Wharton index rho ≈ 0 |
+| Building slows rent growth | **Null in the full sample, detectable on a balanced one** | -0.005 CI spans zero; -0.0069, excluding zero, on metros observed every year |
 | Affordability collapsed because of prices | **True over 20 years, false for 2021-2023** | price share 82% since 2003; rate effect beat price in **195 of 195** metros in 2021-23 |
-| Housing is less affordable than ever | **Not on wage-adjusted data through 2021** | payment-to-wage peaked in **2006** (0.291) vs 0.188 in 2021; 2023 needs 5.7% wage growth to match it |
+| Housing is less affordable than ever | **Not on wage-adjusted data through 2021** | payment-to-wage peaked in **2006** (0.294) vs 0.189 in 2021; 2023 needs 4.8% wage growth to match it |
 | Housing beats a 60/40 portfolio | **The leverage does, the asset barely does, and only in some cohorts** | 10.9% vs 9.8% for a 2015 buyer; housing *lost* for 2019 and 2022 buyers |
+| HUD Fair Market Rent tracks market rent | **Yes, about three years late** | FMR vs same-year ACS rent growth -0.04; vs ACS three years earlier **0.32** (ZORI vs ACS: 0.20); track 8 moves at most 2.4 points on ACS rents |
 
 **The rule is durable; the answer is not.** Extending the rent record back to
 2006 with HUD Fair Market Rents (growth only, anchored to ZORI levels) let the
 15x rule be tested through the 2008 crash, which reversed track 2's original
-conclusion: the rule's win-rate gap averages 51 points in falling markets against
-13 in rising ones.
- Recomputing every headline across
+conclusion: the rule's win-rate gap averages 46 points in falling markets against
+13 in rising ones. Track 12 re-ran those cohorts on ACS rent growth instead of
+FMR's and no verdict moved. Recomputing every headline across
 five purchase cohorts (`src/vintagerisk/synthesis.py`) shows all four level
 statistics are regime-dependent and two flip sign outright. But the
-price-to-rent rule's ability to *order* metros stays within 0.10 across all five
-cohorts, while *which* metros are the good ones decays from 1.00 to 0.27. The
+price-to-rent rule's ability to *order* metros stays within 0.08 across all five
+cohorts, while *which* metros are the good ones decays from 1.00 to 0.26. The
 panel supports "cheap relative to rent tends to do better" and does not support
 "these particular metros are the good ones."
 
@@ -71,7 +74,7 @@ window-specific throughout, which it would not have been without the attack.
 
 ## Why you can trust the numbers
 
-**Nothing upstream is committed.** All 38 source files are fetched at runtime from
+**Nothing upstream is committed.** All 76 source files are fetched at runtime from
 pinned git commits and verified against recorded sha256 hashes. If a mirror
 changes, moves, or relicenses, the build fails loudly instead of silently moving
 a published number.
@@ -81,12 +84,12 @@ listings and assessments; Case-Shiller is repeat-sales on recorded deeds. Their
 year-over-year growth rates correlate at a median of 0.947 across the 15 metros
 both cover. That is a real cross-check, not a self-consistency check.
 
-**The prose cannot drift from the results.** Beyond the 48 scalar claims,
+**The prose cannot drift from the results.** Beyond the 109 scalar claims,
 every table in FINDINGS.md is generated from `results/` by
 `scripts/generate_tables.py`, and CI runs it with `--check` so a stale cell fails
 the build instead of misinforming a reader.
 
-**Every headline number is pinned by a test that fails on drift.** 52 tests. The
+**Every headline number is pinned by a test that fails on drift.** 172 tests. The
 statistical machinery is verified against naive implementations (the vectorised
 expanding regression is checked against `polyfit` at multiple indices, the
 fixed-effects demeaning against a planted coefficient), and `scripts/check_claims.py`
@@ -152,7 +155,7 @@ python scripts/metro.py --screen --max-multiple 12
 `--compare` attaches how much a metro ranking has historically persisted (a 2015
 buyer's ranking explains 7% of a 2022 buyer's). `--screen` lists metros under a
 price-to-rent threshold **and backtests the same rule**: the 15x screen separated
-winners from losers by 56 points for a 2006 buyer and 4 points for a 2015 one, so
+winners from losers by 47 points for a 2006 buyer and 3 points for a 2015 one, so
 it discriminates when prices fall and barely at all when they rise.
 
 Or from Python:
@@ -188,7 +191,7 @@ pip install -e ".[dev]"
 python scripts/build_all.py        # fetch, run all tracks, write results/ and figures
 python scripts/check_claims.py     # verify prose scalars against the results
 python scripts/generate_tables.py  # regenerate FINDINGS tables from results
-pytest                             # 52 tests
+pytest                             # 172 tests
 ```
 
 First run downloads about 62 MB. Full build takes roughly three minutes at 2000
@@ -217,11 +220,15 @@ src/vintagerisk/
     t09_affordability.py      payment change decomposed into price and rate (Shapley)
     t10_price_to_wage.py      price-to-income mean reversion, on QCEW metro wages
     t11_international.py      16-country replication, 1870-2015 (JST macrohistory)
+    t12_second_series.py      FMR and QCEW tested against ACS 1-year rent and income
   panelmath.py   fixed effects, OLS, block bootstrap: the shared estimator core
   synthesis.py   cross-track: which headlines are laws and which are regimes
 scripts/
   build_all.py    run everything, write results/ and figures
   check_claims.py verify prose numbers against results
+docs/
+  PRACTITIONERS.md who in industry uses each finding, and how
+  ACADEMIC.md      closest literature, gaps, candidate venues
 ```
 
 ## Data
@@ -238,6 +245,7 @@ scripts/
 | Fair Market Rents | county annual, 2006 to 2015 | US HUD |
 | WRLURI zoning index | 55 CBSAs, 2018 wave | Gyourko, Hartley & Krimmel |
 | ACS gross rent + household income | 373 metros, ~2019 cross-section | US Census Bureau |
+| ACS 1-year median gross rent + household income | 584 CBSAs, annual 2009-2023 (no 2020) | US Census Bureau |
 | QCEW metro average annual pay | 375 metros, annual 2000-2021 | US BLS |
 | JST macrohistory (house prices, rental yields) | 16 countries, 1870-2016 | Jordà, Schularick & Taylor |
 
@@ -250,10 +258,11 @@ Every file's exact commit, hash, and license terms are in
 - `price_per_sqft` and `inventory` are declared in the schema and populated by
   nothing. No reachable mirror carried them.
 - The income denominator is QCEW average pay per covered worker, not median
-  household income: a mean, per worker, excluding the self-employed. It very
-  likely grows faster than the median household's income.
-- The rent series begins 2015, so every rent-dependent result describes one
-  regime.
+  household income: a mean, per worker, excluding the self-employed. Track 12
+  found median household income actually grew faster over 2009-2019, and that
+  swapping it in changes nothing.
+- Market rent (ZORI) begins 2015. Earlier rents are FMR growth (2006-2009) and
+  ACS growth (2009+) anchored to ZORI, neither of which is market asking rent.
 - ZHVI is a smoothed model output, so measured housing volatility (1.8%) is a
   lower bound and any risk-adjusted comparison built on it is an upper bound.
 - Tracks 4 and 5 are descriptive, not causal. Permits and rents are jointly

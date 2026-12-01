@@ -54,7 +54,7 @@ Economics* (fits if framed as vintage risk for lenders).
 **Gap.** The literature tests whether the aggregate price-to-rent ratio predicts
 aggregate returns. The folk rule is a cross-sectional screen with a fixed
 threshold. Testing the screen itself, by cohort, through the 2006 peak, and
-showing its discrimination is regime-dependent (51 points in falling markets
+showing its discrimination is regime-dependent (46 points in falling markets
 against 13 in rising ones) is not something these papers report.
 
 **Venues.** *Journal of Housing Economics* (short empirical papers on housing
@@ -76,7 +76,7 @@ valuation); *Real Estate Economics*.
 **Gap.** Housing predictability is usually shown in sample or as an aggregate
 forecast. Separating level skill from cross-sectional ordering skill, and
 showing the first succeeds while the second has an R² of -0.67 because the
-within-year slope decays 3.9x between eras, is the Welch-Goyal exercise done for
+within-year slope decays 4.0x between eras, is the Welch-Goyal exercise done for
 metro selection. That framing does not appear in the housing papers above.
 
 **Venues.** *Journal of Real Estate Finance and Economics* (forecasting and
@@ -98,8 +98,9 @@ this repo reaches a compatible conclusion by a different route (expanding-window
 deviations, a price-only control, and a proof that metro-specific denominator
 levels cannot matter). Track 12 then closes the one objection left open: swapping
 mean pay per worker for median household income growth after 2009 moves the
-5-year slope by 0.0016 and the income term's R² contribution stays at or below
-0.010. The contribution is the falsification design, not the null itself.
+slope by at most 0.003, and with median income the ratio's R² gain over price
+alone is 0.012 at three years and negative at five. A permutation check shows the
+swap was a live test (scrambled income paths move the slope ten times more). The contribution is the falsification design, not the null itself.
 
 **Venues.** *Regional Science and Urban Economics* (metro panels, measurement of
 local income); *Journal of Housing Economics*.
@@ -136,10 +137,10 @@ regime that ended.
 - Glaeser, E. L., Gyourko, J. & Saks, R. (2005). Why have housing prices gone up?
   *American Economic Review* 95(2), 329-333.
 
-**Gap.** Small. The elasticity of 0.74 is descriptive and the repo says so. The
+**Gap.** Small. The elasticity of 0.71 is descriptive and the repo says so. The
 useful negative result is methodological: permits per capita, a common
-stand-in for regulatory tightness, correlates -0.008 with WRLURI 2018 across 55
-CBSAs.
+stand-in for regulatory tightness, has a rank correlation of 0.04 with WRLURI
+2018 across 52 CBSAs.
 
 **Venues.** A short note in *Journal of Housing Economics* if extended with the
 2006 WRLURI wave; otherwise not standalone.
@@ -170,12 +171,12 @@ metro-level rent series at annual frequency is known to this repo.
 
 **Gap.** Annual FMR growth is essentially uncorrelated with same-year ACS rent
 growth across metros (within-year correlation -0.04) and correlates 0.32 with
-ACS growth three years earlier, against 0.21 for ZORI with same-year ACS. A
+ACS growth three years earlier, against 0.20 for ZORI with same-year ACS. A
 within-year permutation placebo puts the lag-3 figure far outside chance. So an
 FMR series dated to its own fiscal year is a rent series displaced by roughly
 three years, which matters for anyone using it as a contemporaneous rent
 measure. For this repo the displacement is harmless: re-running every crash
-cohort on an ACS-shaped history moves owner win rates by at most 2.6 points and
+cohort on an ACS-shaped history moves owner win rates by at most 2.4 points and
 never flips the 15x rule's ranking.
 
 **Venues.** *Cityscape*, specifically its Data Shop department, which publishes
