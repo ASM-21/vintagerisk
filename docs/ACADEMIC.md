@@ -2,8 +2,7 @@
 
 For each finding: the closest published work, the gap this repo fills, and
 where a write-up would fit. Citations are to works whose existence and venue are
-well established. Anything not checked against the published record is marked
-**[unverified]** and should be confirmed before it is cited anywhere.
+well established.
 
 This is a map for a reader deciding whether a result is new, not a literature
 review. "Gap" means what this repo adds, stated as narrowly as the evidence
@@ -23,7 +22,7 @@ allows; several findings here are replications, and they are labelled as such.
   asset-market approach. *Quarterly Journal of Economics* 99(4), 729-752.
 - Beracha, E. & Johnson, K. H. (2012). Lessons from over 30 years of buy versus
   rent decisions: is the American dream always wise? *Real Estate Economics*
-  40(2), 217-247. **[unverified: volume and pages]**
+  40(2), 217-247.
 - Demyanyk, Y. & Van Hemert, O. (2011). Understanding the subprime mortgage
   crisis. *Review of Financial Studies* 24(6), 1848-1880. The credit-side use of
   loan vintage as the organising variable.
@@ -89,7 +88,6 @@ pricing); *Real Estate Economics*.
   evidence from local housing markets. *Real Estate Economics* 34(3), 417-438.
 - Capozza, D. R., Hendershott, P. H., Mack, C. & Mayer, C. J. (2002).
   Determinants of real house price dynamics. NBER Working Paper 9262.
-  **[unverified: whether a journal version exists and where]**
 - Quigley, J. M. & Raphael, S. (2004). Is housing unaffordable? Why isn't it
   more affordable? *Journal of Economic Perspectives* 18(1), 191-214.
 
@@ -163,10 +161,12 @@ affordability pieces); *Housing Policy Debate*.
 ## 8. HUD Fair Market Rent growth tracks ACS rent growth from about three years earlier (track 12)
 
 **Closest work.** The literature that uses FMR as a rent proxy is large and
-mostly applied; the methodological record is HUD's own FMR documentation, which
-describes building base rents from survey data and trending them forward
-**[unverified: the exact base-year and trending rules for each fiscal year
-2006-2015]**. No peer-reviewed comparison of FMR growth with a second
+mostly applied; the methodological record is HUD's own FMR documentation,
+published with each fiscal year's final FMR notice. For FY2012, for example, it
+sets a two-bedroom base rent from 2005-2009 five-year ACS data, applies a
+recent-mover adjustment, updates the base with CPI to the end of 2010 and trends
+it forward to April 2012. The rules for the other fiscal years 2006-2015 have not
+been tabulated here. No peer-reviewed comparison of FMR growth with a second
 metro-level rent series at annual frequency is known to this repo.
 
 **Gap.** Annual FMR growth is essentially uncorrelated with same-year ACS rent
