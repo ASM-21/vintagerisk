@@ -1,1 +1,375 @@
-{"track4":{"question":"does a metro build more after prices rise, and how much more?","overall":{"beta":{"price_growth_lag1":0.7117438389114575},"block_bootstrap_se":{"price_growth_lag1":0.18727096491417458},"ci_low":{"price_growth_lag1":0.3578760826667895},"ci_high":{"price_growth_lag1":1.1068734594061884},"n_bootstrap_draws":2000,"n_blocks":281,"y":"log_permits_per_1k","x":["price_growth_lag1"],"n_observations":2379,"n_metros":281,"years":"2015-2023","within_r_squared":0.009478542339985352,"demean_iterations":9},"by_supply_group":{"low_supply":{"beta":{"price_growth_lag1":0.3117567783253611},"block_bootstrap_se":{"price_growth_lag1":0.4073216022894117},"ci_low":{"price_growth_lag1":-0.42404509794263834},"ci_high":{"price_growth_lag1":1.1168209661566477},"n_bootstrap_draws":2000,"n_blocks":94,"y":"log_permits_per_1k","x":["price_growth_lag1"],"n_observations":819,"n_metros":94,"years":"2015-2023","within_r_squared":0.0011004998400152566,"demean_iterations":7},"mid_supply":{"beta":{"price_growth_lag1":0.5649428211669497},"block_bootstrap_se":{"price_growth_lag1":0.3215401293065002},"ci_low":{"price_growth_lag1":-0.03369516654592002},"ci_high":{"price_growth_lag1":1.2445097960748286},"n_bootstrap_draws":2000,"n_blocks":93,"y":"log_permits_per_1k","x":["price_growth_lag1"],"n_observations":774,"n_metros":93,"years":"2015-2023","within_r_squared":0.006150393934901022,"demean_iterations":9},"high_supply":{"beta":{"price_growth_lag1":1.1083968402377657},"block_bootstrap_se":{"price_growth_lag1":0.2784352165751803},"ci_low":{"price_growth_lag1":0.5798657217672856},"ci_high":{"price_growth_lag1":1.6784615862850758},"n_bootstrap_draws":2000,"n_blocks":94,"y":"log_permits_per_1k","x":["price_growth_lag1"],"n_observations":786,"n_metros":94,"years":"2015-2023","within_r_squared":0.036772730164047696,"demean_iterations":9}},"group_definition":[{"group":"low_supply","count":95,"min":0.6403638276934918,"median":1.8592025387701994,"max":2.6893509441750076},{"group":"mid_supply","count":94,"min":2.694926424887701,"median":3.7813816047480513,"max":5.399760612107942},{"group":"high_supply","count":94,"min":5.474362937388707,"median":7.571308857262592,"max":30.73896415558866}],"caveat":"descriptive elasticity, not a causal effect; permits and prices share unobserved demand shocks"},"track4_coverage":{"restored_sample":{"beta":0.7117438389114575,"ci":[0.3849052423985459,1.0790852048270758],"n_metros":281},"census_population_only":{"beta":0.8193486150295106,"ci":[0.4801963456468313,1.234011250220796],"n_metros":211},"metros_recovered":71,"beta_shift":-0.10760477611805308,"dropped_were_larger":false},"track4_zoning":{"n_metros_with_wrluri":51,"proxy_vs_wrluri_rho":0.008506787330316741,"proxy_vs_wrluri_p":0.9527565170442405,"by_zoning_group":{"permissive":{"beta":{"price_growth_lag1":-0.14720148624974777},"block_bootstrap_se":{"price_growth_lag1":0.9424542904459053},"ci_low":{"price_growth_lag1":-1.900576598901286},"ci_high":{"price_growth_lag1":1.7309803493906286},"n_bootstrap_draws":2000,"n_blocks":17,"y":"log_permits_per_1k","x":["price_growth_lag1"],"n_observations":145,"n_metros":17,"years":"2015-2023","within_r_squared":0.00030746406941262183,"demean_iterations":8},"middling":{"beta":{"price_growth_lag1":0.43324424506182324},"block_bootstrap_se":{"price_growth_lag1":0.264306293690218},"ci_low":{"price_growth_lag1":-0.01619524755510884},"ci_high":{"price_growth_lag1":1.0010133912734065},"n_bootstrap_draws":2000,"n_blocks":17,"y":"log_permits_per_1k","x":["price_growth_lag1"],"n_observations":119,"n_metros":17,"years":"2015-2023","within_r_squared":0.014816627357621237,"demean_iterations":14},"restrictive":{"beta":{"price_growth_lag1":0.6717198862760888},"block_bootstrap_se":{"price_growth_lag1":0.6010067462802231},"ci_low":{"price_growth_lag1":-0.6135040548516729},"ci_high":{"price_growth_lag1":1.7213939314125082},"n_bootstrap_draws":2000,"n_blocks":17,"y":"log_permits_per_1k","x":["price_growth_lag1"],"n_observations":116,"n_metros":17,"years":"2015-2023","within_r_squared":0.013790794302469433,"demean_iterations":15}},"group_definition":[{"group":"permissive","count":17,"min":-0.7618629336357117,"median":-0.39633724093437195,"max":-0.15016593039035797},{"group":"middling","count":17,"min":-0.1484411358833313,"median":0.09561222046613693,"max":0.32127249240875244},{"group":"restrictive","count":17,"min":0.3470924496650696,"median":0.5996836423873901,"max":1.335375189781189}],"proxy_agreement_rate":0.27450980392156865,"note":"WRLURI covers far fewer metros than the permits proxy. The agreement rate is against a 1/3 chance baseline, so a value at or below 0.33 means the proxy carries no zoning information at all."},"composition":{"metros_by_year":{"2015":246,"2016":256,"2017":256,"2018":258,"2019":258,"2020":262,"2021":281,"2022":281,"2023":281},"track4":{"all":{"beta":0.7117438389114575,"ci":[0.3578760826667895,1.1068734594061884],"n_metros":281,"excludes_zero":true},"balanced":{"beta":0.8162799755344082,"ci":[0.42757969428214804,1.2651223232776476],"n_metros":246,"excludes_zero":true}},"track5":{"all":{"beta":-0.004774377833839449,"ci":[-0.010792342294729656,0.001277195138143064],"n_metros":230,"excludes_zero":false},"balanced":{"beta":-0.0069150800773382865,"ci":[-0.01231228242888294,-0.0012929802335792482],"n_metros":176,"excludes_zero":true}},"track4_sign_robust":true,"track5_null_robust":false,"note":"track 4 is robust in sign; track 5's null is not. On a balanced panel the permit coefficient becomes distinguishable from zero, so the headline null should be read as 'not detectable in the full sample' rather than as evidence of no effect"},"track5":{"question":"does more permitting predict slower rent growth over the next 3 years?","no_demand_control":{"beta":{"log_permits_lag1":-0.004649720634714193},"block_bootstrap_se":{"log_permits_lag1":0.0030337161190193192},"ci_low":{"log_permits_lag1":-0.010410952475427575},"ci_high":{"log_permits_lag1":0.0017176792495587332},"n_bootstrap_draws":2000,"n_blocks":251,"y":"rent_growth_fwd3","x":["log_permits_lag1"],"n_observations":1319,"n_metros":251,"years":"2015-2020","within_r_squared":0.0049737679184919115,"demean_iterations":10},"with_demand_control":{"beta":{"log_permits_lag1":-0.004774377833839449,"price_growth_lag1":0.03429928682718133},"block_bootstrap_se":{"log_permits_lag1":0.0030808789130449404,"price_growth_lag1":0.03226375704801214},"ci_low":{"log_permits_lag1":-0.010792342294729656,"price_growth_lag1":-0.02964407980546213},"ci_high":{"log_permits_lag1":0.001277195138143064,"price_growth_lag1":0.09743512520771935},"n_bootstrap_draws":2000,"n_blocks":230,"y":"rent_growth_fwd3","x":["log_permits_lag1","price_growth_lag1"],"n_observations":1277,"n_metros":230,"years":"2015-2020","within_r_squared":0.00857409093996353,"demean_iterations":8},"confounding_shift":-0.0001246571991252556,"caveat":"conditional correlation; lagged price growth is an imperfect demand control and permits are not randomly assigned"}}
+{
+  "track4": {
+    "question": "does a metro build more after prices rise, and how much more?",
+    "overall": {
+      "beta": {
+        "price_growth_lag1": 0.7117438389114575
+      },
+      "block_bootstrap_se": {
+        "price_growth_lag1": 0.18727096491417458
+      },
+      "ci_low": {
+        "price_growth_lag1": 0.3578760826667895
+      },
+      "ci_high": {
+        "price_growth_lag1": 1.1068734594061884
+      },
+      "n_bootstrap_draws": 2000,
+      "n_blocks": 281,
+      "y": "log_permits_per_1k",
+      "x": [
+        "price_growth_lag1"
+      ],
+      "n_observations": 2379,
+      "n_metros": 281,
+      "years": "2015-2023",
+      "within_r_squared": 0.009478542339985352,
+      "demean_iterations": 9
+    },
+    "by_supply_group": {
+      "low_supply": {
+        "beta": {
+          "price_growth_lag1": 0.3117567783253611
+        },
+        "block_bootstrap_se": {
+          "price_growth_lag1": 0.4073216022894117
+        },
+        "ci_low": {
+          "price_growth_lag1": -0.42404509794263834
+        },
+        "ci_high": {
+          "price_growth_lag1": 1.1168209661566477
+        },
+        "n_bootstrap_draws": 2000,
+        "n_blocks": 94,
+        "y": "log_permits_per_1k",
+        "x": [
+          "price_growth_lag1"
+        ],
+        "n_observations": 819,
+        "n_metros": 94,
+        "years": "2015-2023",
+        "within_r_squared": 0.0011004998400152566,
+        "demean_iterations": 7
+      },
+      "mid_supply": {
+        "beta": {
+          "price_growth_lag1": 0.5649428211669497
+        },
+        "block_bootstrap_se": {
+          "price_growth_lag1": 0.3215401293065002
+        },
+        "ci_low": {
+          "price_growth_lag1": -0.03369516654592002
+        },
+        "ci_high": {
+          "price_growth_lag1": 1.2445097960748286
+        },
+        "n_bootstrap_draws": 2000,
+        "n_blocks": 93,
+        "y": "log_permits_per_1k",
+        "x": [
+          "price_growth_lag1"
+        ],
+        "n_observations": 774,
+        "n_metros": 93,
+        "years": "2015-2023",
+        "within_r_squared": 0.006150393934901022,
+        "demean_iterations": 9
+      },
+      "high_supply": {
+        "beta": {
+          "price_growth_lag1": 1.1083968402377657
+        },
+        "block_bootstrap_se": {
+          "price_growth_lag1": 0.2784352165751803
+        },
+        "ci_low": {
+          "price_growth_lag1": 0.5798657217672856
+        },
+        "ci_high": {
+          "price_growth_lag1": 1.6784615862850758
+        },
+        "n_bootstrap_draws": 2000,
+        "n_blocks": 94,
+        "y": "log_permits_per_1k",
+        "x": [
+          "price_growth_lag1"
+        ],
+        "n_observations": 786,
+        "n_metros": 94,
+        "years": "2015-2023",
+        "within_r_squared": 0.036772730164047696,
+        "demean_iterations": 9
+      }
+    },
+    "group_definition": [
+      {
+        "group": "low_supply",
+        "count": 95,
+        "min": 0.6403638276934918,
+        "median": 1.8592025387701994,
+        "max": 2.6893509441750076
+      },
+      {
+        "group": "mid_supply",
+        "count": 94,
+        "min": 2.694926424887701,
+        "median": 3.7813816047480513,
+        "max": 5.399760612107942
+      },
+      {
+        "group": "high_supply",
+        "count": 94,
+        "min": 5.474362937388707,
+        "median": 7.571308857262592,
+        "max": 30.73896415558866
+      }
+    ],
+    "caveat": "descriptive elasticity, not a causal effect; permits and prices share unobserved demand shocks"
+  },
+  "track4_coverage": {
+    "restored_sample": {
+      "beta": 0.7117438389114575,
+      "ci": [
+        0.3849052423985459,
+        1.0790852048270758
+      ],
+      "n_metros": 281
+    },
+    "census_population_only": {
+      "beta": 0.8193486150295106,
+      "ci": [
+        0.4801963456468313,
+        1.234011250220796
+      ],
+      "n_metros": 211
+    },
+    "metros_recovered": 71,
+    "beta_shift": -0.10760477611805308,
+    "dropped_were_larger": false
+  },
+  "track4_zoning": {
+    "n_metros_with_wrluri": 51,
+    "proxy_vs_wrluri_rho": 0.008506787330316741,
+    "proxy_vs_wrluri_p": 0.9527565170442405,
+    "by_zoning_group": {
+      "permissive": {
+        "beta": {
+          "price_growth_lag1": -0.14720148624974777
+        },
+        "block_bootstrap_se": {
+          "price_growth_lag1": 0.9424542904459053
+        },
+        "ci_low": {
+          "price_growth_lag1": -1.900576598901286
+        },
+        "ci_high": {
+          "price_growth_lag1": 1.7309803493906286
+        },
+        "n_bootstrap_draws": 2000,
+        "n_blocks": 17,
+        "y": "log_permits_per_1k",
+        "x": [
+          "price_growth_lag1"
+        ],
+        "n_observations": 145,
+        "n_metros": 17,
+        "years": "2015-2023",
+        "within_r_squared": 0.00030746406941262183,
+        "demean_iterations": 8
+      },
+      "middling": {
+        "beta": {
+          "price_growth_lag1": 0.43324424506182324
+        },
+        "block_bootstrap_se": {
+          "price_growth_lag1": 0.264306293690218
+        },
+        "ci_low": {
+          "price_growth_lag1": -0.01619524755510884
+        },
+        "ci_high": {
+          "price_growth_lag1": 1.0010133912734065
+        },
+        "n_bootstrap_draws": 2000,
+        "n_blocks": 17,
+        "y": "log_permits_per_1k",
+        "x": [
+          "price_growth_lag1"
+        ],
+        "n_observations": 119,
+        "n_metros": 17,
+        "years": "2015-2023",
+        "within_r_squared": 0.014816627357621237,
+        "demean_iterations": 14
+      },
+      "restrictive": {
+        "beta": {
+          "price_growth_lag1": 0.6717198862760888
+        },
+        "block_bootstrap_se": {
+          "price_growth_lag1": 0.6010067462802231
+        },
+        "ci_low": {
+          "price_growth_lag1": -0.6135040548516729
+        },
+        "ci_high": {
+          "price_growth_lag1": 1.7213939314125082
+        },
+        "n_bootstrap_draws": 2000,
+        "n_blocks": 17,
+        "y": "log_permits_per_1k",
+        "x": [
+          "price_growth_lag1"
+        ],
+        "n_observations": 116,
+        "n_metros": 17,
+        "years": "2015-2023",
+        "within_r_squared": 0.013790794302469433,
+        "demean_iterations": 15
+      }
+    },
+    "group_definition": [
+      {
+        "group": "permissive",
+        "count": 17,
+        "min": -0.7618629336357117,
+        "median": -0.39633724093437195,
+        "max": -0.15016593039035797
+      },
+      {
+        "group": "middling",
+        "count": 17,
+        "min": -0.1484411358833313,
+        "median": 0.09561222046613693,
+        "max": 0.32127249240875244
+      },
+      {
+        "group": "restrictive",
+        "count": 17,
+        "min": 0.3470924496650696,
+        "median": 0.5996836423873901,
+        "max": 1.335375189781189
+      }
+    ],
+    "proxy_agreement_rate": 0.27450980392156865,
+    "note": "WRLURI covers far fewer metros than the permits proxy. The agreement rate is against a 1/3 chance baseline, so a value at or below 0.33 means the proxy carries no zoning information at all."
+  },
+  "composition": {
+    "metros_by_year": {
+      "2015": 246,
+      "2016": 256,
+      "2017": 256,
+      "2018": 258,
+      "2019": 258,
+      "2020": 262,
+      "2021": 281,
+      "2022": 281,
+      "2023": 281
+    },
+    "track4": {
+      "all": {
+        "beta": 0.7117438389114575,
+        "ci": [
+          0.3578760826667895,
+          1.1068734594061884
+        ],
+        "n_metros": 281,
+        "excludes_zero": true
+      },
+      "balanced": {
+        "beta": 0.8162799755344082,
+        "ci": [
+          0.42757969428214804,
+          1.2651223232776476
+        ],
+        "n_metros": 246,
+        "excludes_zero": true
+      }
+    },
+    "track5": {
+      "all": {
+        "beta": -0.004774377833839449,
+        "ci": [
+          -0.010792342294729656,
+          0.001277195138143064
+        ],
+        "n_metros": 230,
+        "excludes_zero": false
+      },
+      "balanced": {
+        "beta": -0.0069150800773382865,
+        "ci": [
+          -0.01231228242888294,
+          -0.0012929802335792482
+        ],
+        "n_metros": 176,
+        "excludes_zero": true
+      }
+    },
+    "track4_sign_robust": true,
+    "track5_null_robust": false,
+    "note": "track 4 is robust in sign; track 5's null is not. On a balanced panel the permit coefficient becomes distinguishable from zero, so the headline null should be read as 'not detectable in the full sample' rather than as evidence of no effect"
+  },
+  "track5": {
+    "question": "does more permitting predict slower rent growth over the next 3 years?",
+    "no_demand_control": {
+      "beta": {
+        "log_permits_lag1": -0.004649720634714193
+      },
+      "block_bootstrap_se": {
+        "log_permits_lag1": 0.0030337161190193192
+      },
+      "ci_low": {
+        "log_permits_lag1": -0.010410952475427575
+      },
+      "ci_high": {
+        "log_permits_lag1": 0.0017176792495587332
+      },
+      "n_bootstrap_draws": 2000,
+      "n_blocks": 251,
+      "y": "rent_growth_fwd3",
+      "x": [
+        "log_permits_lag1"
+      ],
+      "n_observations": 1319,
+      "n_metros": 251,
+      "years": "2015-2020",
+      "within_r_squared": 0.0049737679184919115,
+      "demean_iterations": 10
+    },
+    "with_demand_control": {
+      "beta": {
+        "log_permits_lag1": -0.004774377833839449,
+        "price_growth_lag1": 0.03429928682718133
+      },
+      "block_bootstrap_se": {
+        "log_permits_lag1": 0.0030808789130449404,
+        "price_growth_lag1": 0.03226375704801214
+      },
+      "ci_low": {
+        "log_permits_lag1": -0.010792342294729656,
+        "price_growth_lag1": -0.02964407980546213
+      },
+      "ci_high": {
+        "log_permits_lag1": 0.001277195138143064,
+        "price_growth_lag1": 0.09743512520771935
+      },
+      "n_bootstrap_draws": 2000,
+      "n_blocks": 230,
+      "y": "rent_growth_fwd3",
+      "x": [
+        "log_permits_lag1",
+        "price_growth_lag1"
+      ],
+      "n_observations": 1277,
+      "n_metros": 230,
+      "years": "2015-2020",
+      "within_r_squared": 0.00857409093996353,
+      "demean_iterations": 8
+    },
+    "confounding_shift": -0.0001246571991252556,
+    "caveat": "conditional correlation; lagged price growth is an imperfect demand control and permits are not randomly assigned"
+  }
+}

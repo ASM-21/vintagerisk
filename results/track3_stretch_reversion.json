@@ -1,1 +1,258 @@
-{"n_observations":103529,"n_metros":376,"horizons":[{"horizon_years":3,"n_observations":45249,"n_metros":376,"n_months":143,"start_dates":"2009-12 to 2021-10","beta_per_sigma":0.03772403609734283,"beta_ci_low":0.01989437200456524,"beta_ci_high":0.06054083574508975,"block_bootstrap_se":0.01036620358524076,"naive_se":0.0014316152439175394,"se_understatement_factor":7.240914504985426,"r_squared":0.015114014801133807,"measure":"stretch","year_fixed_effects":true,"reabsorbed_in_draws":true,"n_bootstrap_draws":2000},{"horizon_years":5,"n_observations":36246,"n_metros":373,"n_months":119,"start_dates":"2009-12 to 2019-10","beta_per_sigma":0.00564100731467313,"beta_ci_low":-0.014013943102904852,"beta_ci_high":0.02646117983743976,"block_bootstrap_se":0.010308577274088638,"naive_se":0.0013513137054863812,"se_understatement_factor":7.628559698784562,"r_squared":0.0004805693648617024,"measure":"stretch","year_fixed_effects":true,"reabsorbed_in_draws":true,"n_bootstrap_draws":2000},{"horizon_years":10,"n_observations":16404,"n_metros":302,"n_months":59,"start_dates":"2009-12 to 2014-10","beta_per_sigma":-0.06049862064944143,"beta_ci_low":-0.07327686218109944,"beta_ci_high":-0.04704320177004481,"block_bootstrap_se":0.006824311531637898,"naive_se":0.0014536543814710737,"se_understatement_factor":4.69459014372578,"r_squared":0.09551531907752628,"measure":"stretch","year_fixed_effects":true,"reabsorbed_in_draws":true,"n_bootstrap_draws":2000}],"horizons_sigma_measure":[{"horizon_years":3,"n_observations":45249,"n_metros":376,"n_months":143,"start_dates":"2009-12 to 2021-10","beta_per_sigma":0.011131838050210402,"beta_ci_low":0.010576092914693264,"beta_ci_high":0.012592626483024344,"block_bootstrap_se":0.0005079903157109959,"naive_se":0.00015639173967051204,"se_understatement_factor":3.2481914759771575,"r_squared":0.10069822149816338,"measure":"stretch_sigma","year_fixed_effects":true,"reabsorbed_in_draws":true,"n_bootstrap_draws":2000},{"horizon_years":5,"n_observations":36246,"n_metros":373,"n_months":119,"start_dates":"2009-12 to 2019-10","beta_per_sigma":0.00957224406524412,"beta_ci_low":0.008993140489054424,"beta_ci_high":0.010817671747107283,"block_bootstrap_se":0.0004618324670303549,"naive_se":0.00014982688527059637,"se_understatement_factor":3.082440552616826,"r_squared":0.10121978414332279,"measure":"stretch_sigma","year_fixed_effects":true,"reabsorbed_in_draws":true,"n_bootstrap_draws":2000},{"horizon_years":10,"n_observations":16404,"n_metros":302,"n_months":59,"start_dates":"2009-12 to 2014-10","beta_per_sigma":0.007235765881883637,"beta_ci_low":0.006909699061840406,"beta_ci_high":0.008905547141229332,"block_bootstrap_se":0.0004985016775649034,"naive_se":0.0002219185866297278,"se_understatement_factor":2.246326840557325,"r_squared":0.060870955915283194,"measure":"stretch_sigma","year_fixed_effects":true,"reabsorbed_in_draws":true,"n_bootstrap_draws":2000}],"decile_table_5y":[{"decile":1,"n":3625,"mean_stretch":-0.31271509681869974,"mean_fwd_real_cagr":0.039055552634554284,"mean_fwd_excess_vs_year":0.016135555158634202,"share_negative":0.18124137931034484},{"decile":2,"n":3625,"mean_stretch":-0.1654453799839665,"mean_fwd_real_cagr":0.02065019950668715,"mean_fwd_excess_vs_year":-0.006867923562328398,"share_negative":0.24441379310344827},{"decile":3,"n":3624,"mean_stretch":-0.10454286126092438,"mean_fwd_real_cagr":0.020527460425064096,"mean_fwd_excess_vs_year":-0.010749574392132706,"share_negative":0.19481236203090507},{"decile":4,"n":3625,"mean_stretch":-0.0666687586254581,"mean_fwd_real_cagr":0.02145321759575999,"mean_fwd_excess_vs_year":-0.00960294055087705,"share_negative":0.21241379310344827},{"decile":5,"n":3624,"mean_stretch":-0.032959108380788645,"mean_fwd_real_cagr":0.02790786340674333,"mean_fwd_excess_vs_year":-0.008026468816901286,"share_negative":0.13134657836644592},{"decile":6,"n":3625,"mean_stretch":0.002154572574202221,"mean_fwd_real_cagr":0.03558343750771911,"mean_fwd_excess_vs_year":-0.005947598580563713,"share_negative":0.08358620689655172},{"decile":7,"n":3624,"mean_stretch":0.040202948998726236,"mean_fwd_real_cagr":0.04370872233661649,"mean_fwd_excess_vs_year":0.0003795176420746185,"share_negative":0.03145695364238411},{"decile":8,"n":3625,"mean_stretch":0.08114319778736935,"mean_fwd_real_cagr":0.05116529651142858,"mean_fwd_excess_vs_year":0.007128014638312637,"share_negative":0.012689655172413793},{"decile":9,"n":3624,"mean_stretch":0.13078899968024016,"mean_fwd_real_cagr":0.05100230087388378,"mean_fwd_excess_vs_year":0.006808477383153815,"share_negative":0.004966887417218543},{"decile":10,"n":3625,"mean_stretch":0.22784195407483895,"mean_fwd_real_cagr":0.055346645145508584,"mean_fwd_excess_vs_year":0.010739744377680622,"share_negative":0.010206896551724139}],"sigma_scaling_artifact":{"stretch":{"corr_magnitude_with_history":-0.21062325042830835,"tail_year_concentration_tvd":0.2342515416683315,"tail_year_iqr":[2011.0,2018.0],"dispersion_ratio_early_over_late":1.4855291313487533,"beta":0.00564100731467313},"stretch_sigma":{"corr_magnitude_with_history":-0.38168364182720815,"tail_year_concentration_tvd":0.259349487315604,"tail_year_iqr":[2011.0,2017.0],"dispersion_ratio_early_over_late":1.5146005304243662,"beta":0.00957224406524412},"contamination_ratio":1.8121629072338579,"note":"corr_magnitude_with_history is the discriminating statistic: further from zero means the measure is more a report of sample age than of stretch. dispersion_ratio_early_over_late is reported but does NOT separate the two."},"year_absorption_sensitivity":{"rows":[{"horizon_years":3,"se_once_off":0.010138144347027925,"se_reabsorbed":0.01036620358524076,"se_ratio":1.0224951658219081,"verdict_unchanged":true},{"horizon_years":5,"se_once_off":0.010117707346760556,"se_reabsorbed":0.010308577274088638,"se_ratio":1.0188649385464974,"verdict_unchanged":true},{"horizon_years":10,"se_once_off":0.006679147097892715,"se_reabsorbed":0.006824311531637898,"se_ratio":1.0217339776497785,"verdict_unchanged":true}],"max_se_inflation":1.0224951658219081,"all_verdicts_unchanged":true},"price_to_rent_3y":{"horizon_years":3,"n_observations":8528,"n_metros":188,"beta_per_full_percentile":-0.004074233423290827,"beta_ci_low":-0.007780815469496899,"beta_ci_high":0.0001387548787420477,"note":"expanding-window percentile on a <10y rent history; suggestive only"}}
+{
+  "n_observations": 103529,
+  "n_metros": 376,
+  "horizons": [
+    {
+      "horizon_years": 3,
+      "n_observations": 45249,
+      "n_metros": 376,
+      "n_months": 143,
+      "start_dates": "2009-12 to 2021-10",
+      "beta_per_sigma": 0.03772403609734283,
+      "beta_ci_low": 0.01989437200456524,
+      "beta_ci_high": 0.06054083574508975,
+      "block_bootstrap_se": 0.01036620358524076,
+      "naive_se": 0.0014316152439175394,
+      "se_understatement_factor": 7.240914504985426,
+      "r_squared": 0.015114014801133807,
+      "measure": "stretch",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    },
+    {
+      "horizon_years": 5,
+      "n_observations": 36246,
+      "n_metros": 373,
+      "n_months": 119,
+      "start_dates": "2009-12 to 2019-10",
+      "beta_per_sigma": 0.00564100731467313,
+      "beta_ci_low": -0.014013943102904852,
+      "beta_ci_high": 0.02646117983743976,
+      "block_bootstrap_se": 0.010308577274088638,
+      "naive_se": 0.0013513137054863812,
+      "se_understatement_factor": 7.628559698784562,
+      "r_squared": 0.0004805693648617024,
+      "measure": "stretch",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    },
+    {
+      "horizon_years": 10,
+      "n_observations": 16404,
+      "n_metros": 302,
+      "n_months": 59,
+      "start_dates": "2009-12 to 2014-10",
+      "beta_per_sigma": -0.06049862064944143,
+      "beta_ci_low": -0.07327686218109944,
+      "beta_ci_high": -0.04704320177004481,
+      "block_bootstrap_se": 0.006824311531637898,
+      "naive_se": 0.0014536543814710737,
+      "se_understatement_factor": 4.69459014372578,
+      "r_squared": 0.09551531907752628,
+      "measure": "stretch",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    }
+  ],
+  "horizons_sigma_measure": [
+    {
+      "horizon_years": 3,
+      "n_observations": 45249,
+      "n_metros": 376,
+      "n_months": 143,
+      "start_dates": "2009-12 to 2021-10",
+      "beta_per_sigma": 0.011131838050210402,
+      "beta_ci_low": 0.010576092914693264,
+      "beta_ci_high": 0.012592626483024344,
+      "block_bootstrap_se": 0.0005079903157109959,
+      "naive_se": 0.00015639173967051204,
+      "se_understatement_factor": 3.2481914759771575,
+      "r_squared": 0.10069822149816338,
+      "measure": "stretch_sigma",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    },
+    {
+      "horizon_years": 5,
+      "n_observations": 36246,
+      "n_metros": 373,
+      "n_months": 119,
+      "start_dates": "2009-12 to 2019-10",
+      "beta_per_sigma": 0.00957224406524412,
+      "beta_ci_low": 0.008993140489054424,
+      "beta_ci_high": 0.010817671747107283,
+      "block_bootstrap_se": 0.0004618324670303549,
+      "naive_se": 0.00014982688527059637,
+      "se_understatement_factor": 3.082440552616826,
+      "r_squared": 0.10121978414332279,
+      "measure": "stretch_sigma",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    },
+    {
+      "horizon_years": 10,
+      "n_observations": 16404,
+      "n_metros": 302,
+      "n_months": 59,
+      "start_dates": "2009-12 to 2014-10",
+      "beta_per_sigma": 0.007235765881883637,
+      "beta_ci_low": 0.006909699061840406,
+      "beta_ci_high": 0.008905547141229332,
+      "block_bootstrap_se": 0.0004985016775649034,
+      "naive_se": 0.0002219185866297278,
+      "se_understatement_factor": 2.246326840557325,
+      "r_squared": 0.060870955915283194,
+      "measure": "stretch_sigma",
+      "year_fixed_effects": true,
+      "reabsorbed_in_draws": true,
+      "n_bootstrap_draws": 2000
+    }
+  ],
+  "decile_table_5y": [
+    {
+      "decile": 1,
+      "n": 3625,
+      "mean_stretch": -0.31271509681869974,
+      "mean_fwd_real_cagr": 0.039055552634554284,
+      "mean_fwd_excess_vs_year": 0.016135555158634202,
+      "share_negative": 0.18124137931034484
+    },
+    {
+      "decile": 2,
+      "n": 3625,
+      "mean_stretch": -0.1654453799839665,
+      "mean_fwd_real_cagr": 0.02065019950668715,
+      "mean_fwd_excess_vs_year": -0.006867923562328398,
+      "share_negative": 0.24441379310344827
+    },
+    {
+      "decile": 3,
+      "n": 3624,
+      "mean_stretch": -0.10454286126092438,
+      "mean_fwd_real_cagr": 0.020527460425064096,
+      "mean_fwd_excess_vs_year": -0.010749574392132706,
+      "share_negative": 0.19481236203090507
+    },
+    {
+      "decile": 4,
+      "n": 3625,
+      "mean_stretch": -0.0666687586254581,
+      "mean_fwd_real_cagr": 0.02145321759575999,
+      "mean_fwd_excess_vs_year": -0.00960294055087705,
+      "share_negative": 0.21241379310344827
+    },
+    {
+      "decile": 5,
+      "n": 3624,
+      "mean_stretch": -0.032959108380788645,
+      "mean_fwd_real_cagr": 0.02790786340674333,
+      "mean_fwd_excess_vs_year": -0.008026468816901286,
+      "share_negative": 0.13134657836644592
+    },
+    {
+      "decile": 6,
+      "n": 3625,
+      "mean_stretch": 0.002154572574202221,
+      "mean_fwd_real_cagr": 0.03558343750771911,
+      "mean_fwd_excess_vs_year": -0.005947598580563713,
+      "share_negative": 0.08358620689655172
+    },
+    {
+      "decile": 7,
+      "n": 3624,
+      "mean_stretch": 0.040202948998726236,
+      "mean_fwd_real_cagr": 0.04370872233661649,
+      "mean_fwd_excess_vs_year": 0.0003795176420746185,
+      "share_negative": 0.03145695364238411
+    },
+    {
+      "decile": 8,
+      "n": 3625,
+      "mean_stretch": 0.08114319778736935,
+      "mean_fwd_real_cagr": 0.05116529651142858,
+      "mean_fwd_excess_vs_year": 0.007128014638312637,
+      "share_negative": 0.012689655172413793
+    },
+    {
+      "decile": 9,
+      "n": 3624,
+      "mean_stretch": 0.13078899968024016,
+      "mean_fwd_real_cagr": 0.05100230087388378,
+      "mean_fwd_excess_vs_year": 0.006808477383153815,
+      "share_negative": 0.004966887417218543
+    },
+    {
+      "decile": 10,
+      "n": 3625,
+      "mean_stretch": 0.22784195407483895,
+      "mean_fwd_real_cagr": 0.055346645145508584,
+      "mean_fwd_excess_vs_year": 0.010739744377680622,
+      "share_negative": 0.010206896551724139
+    }
+  ],
+  "sigma_scaling_artifact": {
+    "stretch": {
+      "corr_magnitude_with_history": -0.21062325042830835,
+      "tail_year_concentration_tvd": 0.2342515416683315,
+      "tail_year_iqr": [
+        2011.0,
+        2018.0
+      ],
+      "dispersion_ratio_early_over_late": 1.4855291313487533,
+      "beta": 0.00564100731467313
+    },
+    "stretch_sigma": {
+      "corr_magnitude_with_history": -0.38168364182720815,
+      "tail_year_concentration_tvd": 0.259349487315604,
+      "tail_year_iqr": [
+        2011.0,
+        2017.0
+      ],
+      "dispersion_ratio_early_over_late": 1.5146005304243662,
+      "beta": 0.00957224406524412
+    },
+    "contamination_ratio": 1.8121629072338579,
+    "note": "corr_magnitude_with_history is the discriminating statistic: further from zero means the measure is more a report of sample age than of stretch. dispersion_ratio_early_over_late is reported but does NOT separate the two."
+  },
+  "year_absorption_sensitivity": {
+    "rows": [
+      {
+        "horizon_years": 3,
+        "se_once_off": 0.010138144347027925,
+        "se_reabsorbed": 0.01036620358524076,
+        "se_ratio": 1.0224951658219081,
+        "verdict_unchanged": true
+      },
+      {
+        "horizon_years": 5,
+        "se_once_off": 0.010117707346760556,
+        "se_reabsorbed": 0.010308577274088638,
+        "se_ratio": 1.0188649385464974,
+        "verdict_unchanged": true
+      },
+      {
+        "horizon_years": 10,
+        "se_once_off": 0.006679147097892715,
+        "se_reabsorbed": 0.006824311531637898,
+        "se_ratio": 1.0217339776497785,
+        "verdict_unchanged": true
+      }
+    ],
+    "max_se_inflation": 1.0224951658219081,
+    "all_verdicts_unchanged": true
+  },
+  "price_to_rent_3y": {
+    "horizon_years": 3,
+    "n_observations": 8528,
+    "n_metros": 188,
+    "beta_per_full_percentile": -0.004074233423290827,
+    "beta_ci_low": -0.007780815469496899,
+    "beta_ci_high": 0.0001387548787420477,
+    "note": "expanding-window percentile on a <10y rent history; suggestive only"
+  }
+}

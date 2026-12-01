@@ -1,1 +1,352 @@
-{"coverage_audit":[{"frame":"track2 cohort 2015","covered":0.96,"absences":{"no_price_upstream":["Dayton, OH","Poughkeepsie, NY"],"insufficient_history":["Syracuse, NY","Jackson, MS"]},"unexplained":[]},{"frame":"track3 observations","covered":0.98,"absences":{"no_price_upstream":["Dayton, OH","Poughkeepsie, NY"]},"unexplained":[]},{"frame":"track4/5 annual","covered":1.0,"absences":{},"unexplained":[]},{"frame":"track6 returns","covered":0.96,"absences":{"no_price_upstream":["Dayton, OH","Poughkeepsie, NY"],"insufficient_history":["Syracuse, NY","Jackson, MS"]},"unexplained":[]},{"frame":"track8 cohort 2006","covered":0.95,"absences":{"no_price_upstream":["Dayton, OH","Poughkeepsie, NY"],"insufficient_history":["McAllen, TX","Syracuse, NY","Jackson, MS"]},"unexplained":[]},{"frame":"track9 wage panel","covered":0.98,"absences":{"no_price_upstream":["Dayton, OH","Poughkeepsie, NY"]},"unexplained":[]},{"frame":"track10 ptw panel","covered":0.98,"absences":{"no_price_upstream":["Dayton, OH","Poughkeepsie, NY"]},"unexplained":[]},{"frame":"track12 ACS-shaped 2006","covered":0.95,"absences":{"no_price_upstream":["Dayton, OH","Poughkeepsie, NY"],"insufficient_history":["McAllen, TX","Syracuse, NY","Jackson, MS"]},"unexplained":[]},{"frame":"track12 income panel","covered":0.98,"absences":{"no_price_upstream":["Dayton, OH","Poughkeepsie, NY"]},"unexplained":[]}],"lever_audit":[{"name":"t02.simulate:down_payment","moved":true,"expected_inert":false,"ok":true},{"name":"t02.simulate:closing_cost_buy","moved":true,"expected_inert":false,"ok":true},{"name":"t02.simulate:closing_cost_sell","moved":true,"expected_inert":false,"ok":true},{"name":"t02.simulate:property_tax","moved":true,"expected_inert":false,"ok":true},{"name":"t02.simulate:maintenance","moved":true,"expected_inert":false,"ok":true},{"name":"t02.simulate:insurance","moved":true,"expected_inert":false,"ok":true},{"name":"t02.simulate:invest_return","moved":true,"expected_inert":false,"ok":true},{"name":"t02.simulate:interest_deduction_rate","moved":true,"expected_inert":false,"ok":true},{"name":"t02.simulate:term_years","moved":true,"expected_inert":false,"ok":true},{"name":"t09.required_payment:down_payment","moved":true,"expected_inert":false,"ok":true},{"name":"t09.required_payment:term_years","moved":true,"expected_inert":false,"ok":true},{"name":"t06.metro_returns:maintenance","moved":true,"expected_inert":false,"ok":true},{"name":"t03.build_observations:min_size_rank","moved":true,"expected_inert":false,"ok":true},{"name":"t10.price_to_wage_panel:min_size_rank","moved":true,"expected_inert":false,"ok":true},{"name":"t09.wage_panel:min_size_rank","moved":true,"expected_inert":false,"ok":true},{"name":"t08.cohort_outcomes:rent_series","moved":true,"expected_inert":false,"ok":true}],"fmr_vs_zori":{"n_metros":217,"level_correlation":0.9006546407979499,"rank_correlation":0.83028029329841,"ratio_median":0.8429029845659753,"ratio_p10":0.7286501315813194,"ratio_p90":0.9947048099526153,"verdict":"growth usable, level not: the ratio varies too much across metros"},"stretch_vs_price_to_income":{"snapshot":"2019-12-31","n_metros":337,"stretch_vs_price_to_income_rho":0.18424371223389707,"p_value":0.000676722497462513,"price_to_income_median":3.5629287312619407,"price_to_income_p10_p90":[2.677105525484424,5.688553585109178],"verdict":"the two measures rank metros nearly independently; track 3 answers a question about trend deviation and should not be cited as evidence about price-to-income","n_forward":337,"fwd3y_vs_stretch_rho":0.3708794344208633,"fwd3y_vs_price_to_income_rho":0.2162528751777781,"forward_caveat":"one calendar date only, so this is a single draw from one macro period; no inference, descriptive only"},"acs_vs_zori":{"year":2019,"n_metros":278,"rank_correlation":0.8912891913326595,"ratio_median":0.9944216683714487,"note":"ACS gross rent includes utilities and covers sitting tenants; ZORI is asking rent. Close levels here are partly coincidence."},"splice":{"n_metros":208,"max_abs_jump":0.015722033617620035,"median_jump":0.001570193923543406,"note":"residual is one month of FMR-implied growth, not a level break"},"checks":[{"name":"panel_rows","passed":true,"value":217800,"detail":"906 metros, 2000-01 to 2024-10"},{"name":"price_coverage","passed":true,"value":0.9969972451790634,"detail":""},{"name":"rent_coverage","passed":true,"value":0.1825665748393021,"detail":"ZORI starts 2015 and covers fewer metros, so low is expected"},{"name":"max_consecutive_gap_months","passed":true,"value":5,"detail":"432 gap-months across 169 metros; 0.199% of price rows are interpolated"},{"name":"interpolated_share_small","passed":true,"value":0.001985494857016794,"detail":"interpolation must stay a rounding decision, not a modelling one"},{"name":"bust_las_vegas","passed":true,"value":-0.6389829968107688,"detail":"2006-2012 peak-to-trough, expected <= -55%"},{"name":"bust_phoenix","passed":true,"value":-0.5640396560476197,"detail":"2006-2012 peak-to-trough, expected <= -45%"},{"name":"bust_miami","passed":true,"value":-0.521310926329553,"detail":"2006-2012 peak-to-trough, expected <= -40%"},{"name":"bust_dallas_mild","passed":true,"value":-0.10570064844064431,"detail":"Texas did not have a 2008 price collapse"},{"name":"case_shiller_yoy_corr_median","passed":true,"value":0.9468349663083957,"detail":"15 metros; worst is Atlanta, GA at 0.858"},{"name":"sfr_vs_headline_median_ratio","passed":true,"value":1.0031589807551313,"detail":"single-family-only ZHVI runs slightly above the SFR+condo tier index"},{"name":"price_to_rent_median","passed":true,"value":16.06480249611505,"detail":"IQR 13.8-19.2"},{"name":"mortgage_rate_range","passed":true,"value":0.026840000000000003,"detail":"min 2.68%, max 6.90%, 2003-01 to 2023-07"},{"name":"permits_national_scale","passed":true,"value":1123391.5,"detail":"metro-table sum; national totals ran ~1.0-1.7M units/yr over 2013-2024"},{"name":"crosswalk_top100","passed":true,"value":1.0,"detail":"overall 95.5% of 906 metros matched to a CBSA"}],"n_passed":15,"n_checks":15,"crosswalk":{"n_metros":906,"overall":0.9547461368653422,"top100":1.0,"top100_missing":[]}}
+{
+  "coverage_audit": [
+    {
+      "frame": "track2 cohort 2015",
+      "covered": 0.96,
+      "absences": {
+        "no_price_upstream": [
+          "Dayton, OH",
+          "Poughkeepsie, NY"
+        ],
+        "insufficient_history": [
+          "Syracuse, NY",
+          "Jackson, MS"
+        ]
+      },
+      "unexplained": []
+    },
+    {
+      "frame": "track3 observations",
+      "covered": 0.98,
+      "absences": {
+        "no_price_upstream": [
+          "Dayton, OH",
+          "Poughkeepsie, NY"
+        ]
+      },
+      "unexplained": []
+    },
+    {
+      "frame": "track4/5 annual",
+      "covered": 1.0,
+      "absences": {},
+      "unexplained": []
+    },
+    {
+      "frame": "track6 returns",
+      "covered": 0.96,
+      "absences": {
+        "no_price_upstream": [
+          "Dayton, OH",
+          "Poughkeepsie, NY"
+        ],
+        "insufficient_history": [
+          "Syracuse, NY",
+          "Jackson, MS"
+        ]
+      },
+      "unexplained": []
+    },
+    {
+      "frame": "track8 cohort 2006",
+      "covered": 0.95,
+      "absences": {
+        "no_price_upstream": [
+          "Dayton, OH",
+          "Poughkeepsie, NY"
+        ],
+        "insufficient_history": [
+          "McAllen, TX",
+          "Syracuse, NY",
+          "Jackson, MS"
+        ]
+      },
+      "unexplained": []
+    },
+    {
+      "frame": "track9 wage panel",
+      "covered": 0.98,
+      "absences": {
+        "no_price_upstream": [
+          "Dayton, OH",
+          "Poughkeepsie, NY"
+        ]
+      },
+      "unexplained": []
+    },
+    {
+      "frame": "track10 ptw panel",
+      "covered": 0.98,
+      "absences": {
+        "no_price_upstream": [
+          "Dayton, OH",
+          "Poughkeepsie, NY"
+        ]
+      },
+      "unexplained": []
+    },
+    {
+      "frame": "track12 ACS-shaped 2006",
+      "covered": 0.95,
+      "absences": {
+        "no_price_upstream": [
+          "Dayton, OH",
+          "Poughkeepsie, NY"
+        ],
+        "insufficient_history": [
+          "McAllen, TX",
+          "Syracuse, NY",
+          "Jackson, MS"
+        ]
+      },
+      "unexplained": []
+    },
+    {
+      "frame": "track12 income panel",
+      "covered": 0.98,
+      "absences": {
+        "no_price_upstream": [
+          "Dayton, OH",
+          "Poughkeepsie, NY"
+        ]
+      },
+      "unexplained": []
+    }
+  ],
+  "lever_audit": [
+    {
+      "name": "t02.simulate:down_payment",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t02.simulate:closing_cost_buy",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t02.simulate:closing_cost_sell",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t02.simulate:property_tax",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t02.simulate:maintenance",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t02.simulate:insurance",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t02.simulate:invest_return",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t02.simulate:interest_deduction_rate",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t02.simulate:term_years",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t09.required_payment:down_payment",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t09.required_payment:term_years",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t06.metro_returns:maintenance",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t03.build_observations:min_size_rank",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t10.price_to_wage_panel:min_size_rank",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t09.wage_panel:min_size_rank",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    },
+    {
+      "name": "t08.cohort_outcomes:rent_series",
+      "moved": true,
+      "expected_inert": false,
+      "ok": true
+    }
+  ],
+  "fmr_vs_zori": {
+    "n_metros": 217,
+    "level_correlation": 0.9006546407979499,
+    "rank_correlation": 0.83028029329841,
+    "ratio_median": 0.8429029845659753,
+    "ratio_p10": 0.7286501315813194,
+    "ratio_p90": 0.9947048099526153,
+    "verdict": "growth usable, level not: the ratio varies too much across metros"
+  },
+  "stretch_vs_price_to_income": {
+    "snapshot": "2019-12-31",
+    "n_metros": 337,
+    "stretch_vs_price_to_income_rho": 0.18424371223389707,
+    "p_value": 0.000676722497462513,
+    "price_to_income_median": 3.5629287312619407,
+    "price_to_income_p10_p90": [
+      2.677105525484424,
+      5.688553585109178
+    ],
+    "verdict": "the two measures rank metros nearly independently; track 3 answers a question about trend deviation and should not be cited as evidence about price-to-income",
+    "n_forward": 337,
+    "fwd3y_vs_stretch_rho": 0.3708794344208633,
+    "fwd3y_vs_price_to_income_rho": 0.2162528751777781,
+    "forward_caveat": "one calendar date only, so this is a single draw from one macro period; no inference, descriptive only"
+  },
+  "acs_vs_zori": {
+    "year": 2019,
+    "n_metros": 278,
+    "rank_correlation": 0.8912891913326595,
+    "ratio_median": 0.9944216683714487,
+    "note": "ACS gross rent includes utilities and covers sitting tenants; ZORI is asking rent. Close levels here are partly coincidence."
+  },
+  "splice": {
+    "n_metros": 208,
+    "max_abs_jump": 0.015722033617620035,
+    "median_jump": 0.001570193923543406,
+    "note": "residual is one month of FMR-implied growth, not a level break"
+  },
+  "checks": [
+    {
+      "name": "panel_rows",
+      "passed": true,
+      "value": 217800,
+      "detail": "906 metros, 2000-01 to 2024-10"
+    },
+    {
+      "name": "price_coverage",
+      "passed": true,
+      "value": 0.9969972451790634,
+      "detail": ""
+    },
+    {
+      "name": "rent_coverage",
+      "passed": true,
+      "value": 0.1825665748393021,
+      "detail": "ZORI starts 2015 and covers fewer metros, so low is expected"
+    },
+    {
+      "name": "max_consecutive_gap_months",
+      "passed": true,
+      "value": 5,
+      "detail": "432 gap-months across 169 metros; 0.199% of price rows are interpolated"
+    },
+    {
+      "name": "interpolated_share_small",
+      "passed": true,
+      "value": 0.001985494857016794,
+      "detail": "interpolation must stay a rounding decision, not a modelling one"
+    },
+    {
+      "name": "bust_las_vegas",
+      "passed": true,
+      "value": -0.6389829968107688,
+      "detail": "2006-2012 peak-to-trough, expected <= -55%"
+    },
+    {
+      "name": "bust_phoenix",
+      "passed": true,
+      "value": -0.5640396560476197,
+      "detail": "2006-2012 peak-to-trough, expected <= -45%"
+    },
+    {
+      "name": "bust_miami",
+      "passed": true,
+      "value": -0.521310926329553,
+      "detail": "2006-2012 peak-to-trough, expected <= -40%"
+    },
+    {
+      "name": "bust_dallas_mild",
+      "passed": true,
+      "value": -0.10570064844064431,
+      "detail": "Texas did not have a 2008 price collapse"
+    },
+    {
+      "name": "case_shiller_yoy_corr_median",
+      "passed": true,
+      "value": 0.9468349663083957,
+      "detail": "15 metros; worst is Atlanta, GA at 0.858"
+    },
+    {
+      "name": "sfr_vs_headline_median_ratio",
+      "passed": true,
+      "value": 1.0031589807551313,
+      "detail": "single-family-only ZHVI runs slightly above the SFR+condo tier index"
+    },
+    {
+      "name": "price_to_rent_median",
+      "passed": true,
+      "value": 16.06480249611505,
+      "detail": "IQR 13.8-19.2"
+    },
+    {
+      "name": "mortgage_rate_range",
+      "passed": true,
+      "value": 0.026840000000000003,
+      "detail": "min 2.68%, max 6.90%, 2003-01 to 2023-07"
+    },
+    {
+      "name": "permits_national_scale",
+      "passed": true,
+      "value": 1123391.5,
+      "detail": "metro-table sum; national totals ran ~1.0-1.7M units/yr over 2013-2024"
+    },
+    {
+      "name": "crosswalk_top100",
+      "passed": true,
+      "value": 1.0,
+      "detail": "overall 95.5% of 906 metros matched to a CBSA"
+    }
+  ],
+  "n_passed": 15,
+  "n_checks": 15,
+  "crosswalk": {
+    "n_metros": 906,
+    "overall": 0.9547461368653422,
+    "top100": 1.0,
+    "top100_missing": []
+  }
+}

@@ -1,1 +1,211 @@
-{"track10":{"finding":"track 10: price-to-wage reversion, 5y","n_splits":4,"median_r2_vs_train_mean":0.42408417742455146,"worst_r2_vs_train_mean":0.18094518708026042,"best_r2_vs_train_mean":0.674495833421083,"share_beating_train_mean":1.0,"median_r2_within_year":-0.6733764966499219,"share_with_cross_sectional_skill":0.0,"share_sign_agrees":0.25,"median_rank_correlation":0.18048379132816839,"splits":[{"cutoff":2011,"horizon":5,"n_train":409,"n_test":1322,"beta_train":-0.24809581976997247,"beta_test":-0.018711043784641834,"r2_vs_train_mean":0.674495833421083,"r2_vs_zero":-0.5337933729687565,"r2_within_year":-0.44328871820206506,"sign_agrees":true,"rank_correlation":0.04525625297247349},{"cutoff":2012,"horizon":5,"n_train":626,"n_test":1074,"beta_train":-0.21753971056302737,"beta_test":0.03821108450257787,"r2_vs_train_mean":0.5178608034610588,"r2_vs_zero":-1.3376039892015696,"r2_within_year":-0.6828382661169188,"sign_agrees":false,"rank_correlation":0.16144143982701772},{"cutoff":2013,"horizon":5,"n_train":852,"n_test":820,"beta_train":-0.18414685012517987,"beta_test":0.05443166400212932,"r2_vs_train_mean":0.33030755138804413,"r2_vs_zero":-1.804080105884574,"r2_within_year":-0.6639147271829251,"sign_agrees":false,"rank_correlation":0.21366899640272385},{"cutoff":2014,"horizon":5,"n_train":1084,"n_test":548,"beta_train":-0.19403645769168562,"beta_test":0.04740130220481751,"r2_vs_train_mean":0.18094518708026042,"r2_vs_zero":-1.6556750846588,"r2_within_year":-0.7873211477905135,"sign_agrees":false,"rank_correlation":0.19952614282931905}]},"track3_10y":{"finding":"track 3: trend reversion, 10y","n_splits":0,"note":"no usable train/test split","why_untestable":"training needs year + 10 <= cutoff and testing needs year > cutoff with an outcome; usable start years run 2009-2014, so no cutoff leaves enough on both sides"},"track3_3y":{"finding":"track 3: trend reversion, 3y","n_splits":8,"median_r2_vs_train_mean":-0.2663044662484717,"worst_r2_vs_train_mean":-1.5902033926519281,"best_r2_vs_train_mean":0.1821089867124961,"share_beating_train_mean":0.25,"median_r2_within_year":-0.030505217777280436,"share_with_cross_sectional_skill":0.5,"share_sign_agrees":0.5,"median_rank_correlation":0.12856790283759584,"splits":[{"cutoff":2013,"horizon":3,"n_train":3335,"n_test":31830,"beta_train":-0.023046224572188755,"beta_test":0.07633999261041854,"r2_vs_train_mean":-0.15835153347885322,"r2_vs_zero":-1.385068228349283,"r2_within_year":-0.06750557978436045,"sign_agrees":false,"rank_correlation":0.3078640501542107},{"cutoff":2014,"horizon":3,"n_train":6564,"n_test":28237,"beta_train":-0.10392258963744481,"beta_test":0.07481305999651819,"r2_vs_train_mean":-1.2038803693471776,"r2_vs_zero":-1.652572443313657,"r2_within_year":-0.4041970972688349,"sign_agrees":false,"rank_correlation":0.2861758351460339},{"cutoff":2015,"horizon":3,"n_train":9931,"n_test":24476,"beta_train":-0.11038285009770485,"beta_test":0.06066074893110136,"r2_vs_train_mean":-1.5902033926519281,"r2_vs_zero":-0.9506088339963163,"r2_within_year":-0.4205181345260609,"sign_agrees":false,"rank_correlation":0.22323200599932738},{"cutoff":2016,"horizon":3,"n_train":13419,"n_test":20653,"beta_train":-0.03579032452181773,"beta_test":0.039397463445297695,"r2_vs_train_mean":-0.3742573990180902,"r2_vs_zero":0.19102301095165242,"r2_within_year":-0.09172318794045764,"sign_agrees":false,"rank_correlation":0.13525940195174083},{"cutoff":2017,"horizon":3,"n_train":17012,"n_test":16766,"beta_train":0.022184479282350133,"beta_test":0.022089554890712924,"r2_vs_train_mean":0.14393967386005468,"r2_vs_zero":0.544241209993052,"r2_within_year":0.03698993997046973,"sign_agrees":true,"rank_correlation":0.06276910642742442},{"cutoff":2018,"horizon":3,"n_train":20773,"n_test":12704,"beta_train":0.04669312606131263,"beta_test":0.01428009637724418,"r2_vs_train_mean":0.1821089867124961,"r2_vs_zero":0.5770638528211204,"r2_within_year":0.05687563690250186,"sign_agrees":true,"rank_correlation":0.030340538615206785},{"cutoff":2019,"horizon":3,"n_train":24596,"n_test":8257,"beta_train":0.05294960223995076,"beta_test":0.01623159656195297,"r2_vs_train_mean":-0.0018954656241401135,"r2_vs_zero":0.49353717186300505,"r2_within_year":0.03649803368509008,"sign_agrees":true,"rank_correlation":0.0458719328013212},{"cutoff":2020,"horizon":3,"n_train":28483,"n_test":3760,"beta_train":0.0602085107182944,"beta_test":0.0335469691513962,"r2_vs_train_mean":-0.6608010154203343,"r2_vs_zero":-0.30273753722449426,"r2_within_year":0.0064951442297995765,"sign_agrees":true,"rank_correlation":0.12187640372345088}]},"within_year_decay":{"early":{"window":"2000-2011","within_year_beta":-0.18321634550402285,"within_year_r2":0.398042288880437,"n":1569},"late":{"window":"2012-2016","within_year_beta":-0.04602190726788462,"within_year_r2":0.02425085774858249,"n":1322},"attenuation_factor":3.981068069116648,"signal_inverted":false},"n_findings_with_out_of_sample_value":1,"n_findings_with_cross_sectional_skill":0,"interpretation":"Out-of-sample R-squared is measured against the training-period mean, which is what a forecaster without the signal would have used. A negative value means the signal would have made them worse. Sign agreement and rank correlation are reported separately because a signal can order metros correctly while being useless for levels, and the reverse is also possible: `median_r2_within_year` strips each test year's mean from both sides and reports only the ordering skill that someone choosing between metros would rely on."}
+{
+  "track10": {
+    "finding": "track 10: price-to-wage reversion, 5y",
+    "n_splits": 4,
+    "median_r2_vs_train_mean": 0.42408417742455146,
+    "worst_r2_vs_train_mean": 0.18094518708026042,
+    "best_r2_vs_train_mean": 0.674495833421083,
+    "share_beating_train_mean": 1.0,
+    "median_r2_within_year": -0.6733764966499219,
+    "share_with_cross_sectional_skill": 0.0,
+    "share_sign_agrees": 0.25,
+    "median_rank_correlation": 0.18048379132816839,
+    "splits": [
+      {
+        "cutoff": 2011,
+        "horizon": 5,
+        "n_train": 409,
+        "n_test": 1322,
+        "beta_train": -0.24809581976997247,
+        "beta_test": -0.018711043784641834,
+        "r2_vs_train_mean": 0.674495833421083,
+        "r2_vs_zero": -0.5337933729687565,
+        "r2_within_year": -0.44328871820206506,
+        "sign_agrees": true,
+        "rank_correlation": 0.04525625297247349
+      },
+      {
+        "cutoff": 2012,
+        "horizon": 5,
+        "n_train": 626,
+        "n_test": 1074,
+        "beta_train": -0.21753971056302737,
+        "beta_test": 0.03821108450257787,
+        "r2_vs_train_mean": 0.5178608034610588,
+        "r2_vs_zero": -1.3376039892015696,
+        "r2_within_year": -0.6828382661169188,
+        "sign_agrees": false,
+        "rank_correlation": 0.16144143982701772
+      },
+      {
+        "cutoff": 2013,
+        "horizon": 5,
+        "n_train": 852,
+        "n_test": 820,
+        "beta_train": -0.18414685012517987,
+        "beta_test": 0.05443166400212932,
+        "r2_vs_train_mean": 0.33030755138804413,
+        "r2_vs_zero": -1.804080105884574,
+        "r2_within_year": -0.6639147271829251,
+        "sign_agrees": false,
+        "rank_correlation": 0.21366899640272385
+      },
+      {
+        "cutoff": 2014,
+        "horizon": 5,
+        "n_train": 1084,
+        "n_test": 548,
+        "beta_train": -0.19403645769168562,
+        "beta_test": 0.04740130220481751,
+        "r2_vs_train_mean": 0.18094518708026042,
+        "r2_vs_zero": -1.6556750846588,
+        "r2_within_year": -0.7873211477905135,
+        "sign_agrees": false,
+        "rank_correlation": 0.19952614282931905
+      }
+    ]
+  },
+  "track3_10y": {
+    "finding": "track 3: trend reversion, 10y",
+    "n_splits": 0,
+    "note": "no usable train/test split",
+    "why_untestable": "training needs year + 10 <= cutoff and testing needs year > cutoff with an outcome; usable start years run 2009-2014, so no cutoff leaves enough on both sides"
+  },
+  "track3_3y": {
+    "finding": "track 3: trend reversion, 3y",
+    "n_splits": 8,
+    "median_r2_vs_train_mean": -0.2663044662484717,
+    "worst_r2_vs_train_mean": -1.5902033926519281,
+    "best_r2_vs_train_mean": 0.1821089867124961,
+    "share_beating_train_mean": 0.25,
+    "median_r2_within_year": -0.030505217777280436,
+    "share_with_cross_sectional_skill": 0.5,
+    "share_sign_agrees": 0.5,
+    "median_rank_correlation": 0.12856790283759584,
+    "splits": [
+      {
+        "cutoff": 2013,
+        "horizon": 3,
+        "n_train": 3335,
+        "n_test": 31830,
+        "beta_train": -0.023046224572188755,
+        "beta_test": 0.07633999261041854,
+        "r2_vs_train_mean": -0.15835153347885322,
+        "r2_vs_zero": -1.385068228349283,
+        "r2_within_year": -0.06750557978436045,
+        "sign_agrees": false,
+        "rank_correlation": 0.3078640501542107
+      },
+      {
+        "cutoff": 2014,
+        "horizon": 3,
+        "n_train": 6564,
+        "n_test": 28237,
+        "beta_train": -0.10392258963744481,
+        "beta_test": 0.07481305999651819,
+        "r2_vs_train_mean": -1.2038803693471776,
+        "r2_vs_zero": -1.652572443313657,
+        "r2_within_year": -0.4041970972688349,
+        "sign_agrees": false,
+        "rank_correlation": 0.2861758351460339
+      },
+      {
+        "cutoff": 2015,
+        "horizon": 3,
+        "n_train": 9931,
+        "n_test": 24476,
+        "beta_train": -0.11038285009770485,
+        "beta_test": 0.06066074893110136,
+        "r2_vs_train_mean": -1.5902033926519281,
+        "r2_vs_zero": -0.9506088339963163,
+        "r2_within_year": -0.4205181345260609,
+        "sign_agrees": false,
+        "rank_correlation": 0.22323200599932738
+      },
+      {
+        "cutoff": 2016,
+        "horizon": 3,
+        "n_train": 13419,
+        "n_test": 20653,
+        "beta_train": -0.03579032452181773,
+        "beta_test": 0.039397463445297695,
+        "r2_vs_train_mean": -0.3742573990180902,
+        "r2_vs_zero": 0.19102301095165242,
+        "r2_within_year": -0.09172318794045764,
+        "sign_agrees": false,
+        "rank_correlation": 0.13525940195174083
+      },
+      {
+        "cutoff": 2017,
+        "horizon": 3,
+        "n_train": 17012,
+        "n_test": 16766,
+        "beta_train": 0.022184479282350133,
+        "beta_test": 0.022089554890712924,
+        "r2_vs_train_mean": 0.14393967386005468,
+        "r2_vs_zero": 0.544241209993052,
+        "r2_within_year": 0.03698993997046973,
+        "sign_agrees": true,
+        "rank_correlation": 0.06276910642742442
+      },
+      {
+        "cutoff": 2018,
+        "horizon": 3,
+        "n_train": 20773,
+        "n_test": 12704,
+        "beta_train": 0.04669312606131263,
+        "beta_test": 0.01428009637724418,
+        "r2_vs_train_mean": 0.1821089867124961,
+        "r2_vs_zero": 0.5770638528211204,
+        "r2_within_year": 0.05687563690250186,
+        "sign_agrees": true,
+        "rank_correlation": 0.030340538615206785
+      },
+      {
+        "cutoff": 2019,
+        "horizon": 3,
+        "n_train": 24596,
+        "n_test": 8257,
+        "beta_train": 0.05294960223995076,
+        "beta_test": 0.01623159656195297,
+        "r2_vs_train_mean": -0.0018954656241401135,
+        "r2_vs_zero": 0.49353717186300505,
+        "r2_within_year": 0.03649803368509008,
+        "sign_agrees": true,
+        "rank_correlation": 0.0458719328013212
+      },
+      {
+        "cutoff": 2020,
+        "horizon": 3,
+        "n_train": 28483,
+        "n_test": 3760,
+        "beta_train": 0.0602085107182944,
+        "beta_test": 0.0335469691513962,
+        "r2_vs_train_mean": -0.6608010154203343,
+        "r2_vs_zero": -0.30273753722449426,
+        "r2_within_year": 0.0064951442297995765,
+        "sign_agrees": true,
+        "rank_correlation": 0.12187640372345088
+      }
+    ]
+  },
+  "within_year_decay": {
+    "early": {
+      "window": "2000-2011",
+      "within_year_beta": -0.18321634550402285,
+      "within_year_r2": 0.398042288880437,
+      "n": 1569
+    },
+    "late": {
+      "window": "2012-2016",
+      "within_year_beta": -0.04602190726788462,
+      "within_year_r2": 0.02425085774858249,
+      "n": 1322
+    },
+    "attenuation_factor": 3.981068069116648,
+    "signal_inverted": false
+  },
+  "n_findings_with_out_of_sample_value": 1,
+  "n_findings_with_cross_sectional_skill": 0,
+  "interpretation": "Out-of-sample R-squared is measured against the training-period mean, which is what a forecaster without the signal would have used. A negative value means the signal would have made them worse. Sign agreement and rank correlation are reported separately because a signal can order metros correctly while being useless for levels, and the reverse is also possible: `median_r2_within_year` strips each test year's mean from both sides and reports only the ordering skill that someone choosing between metros would rely on."
+}
