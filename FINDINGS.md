@@ -1207,7 +1207,10 @@ The last two were found by writing `src/vintagerisk/levers.py`, which
 perturbs every documented parameter and asserts the output moves. Anything inert
 must be listed with a reason, and an exemption that stops being true is itself
 reported, because a wrong exemption hides a regression behind an approved label.
-Fifteen parameters are audited and all fifteen are connected.
+Sixteen parameters are audited and all sixteen are connected; the sixteenth,
+added with track 12, checks that track 8's rent-history argument actually changes
+the cohort it simulates, since "the result survives a second rent series" is
+what a disconnected wire would also print.
 
 The track 6 bug corrupted no published number: the default assumptions produce a
 carrying cost of exactly 0.026, which is what the constant said. It was latent
