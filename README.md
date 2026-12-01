@@ -86,7 +86,7 @@ every table in FINDINGS.md is generated from `results/` by
 `scripts/generate_tables.py`, and CI runs it with `--check` so a stale cell fails
 the build instead of misinforming a reader.
 
-**Every headline number is pinned by a test that fails on drift.** 52 tests. The
+**Every headline number is pinned by a test that fails on drift.** 166 tests. The
 statistical machinery is verified against naive implementations (the vectorised
 expanding regression is checked against `polyfit` at multiple indices, the
 fixed-effects demeaning against a planted coefficient), and `scripts/check_claims.py`
@@ -188,7 +188,7 @@ pip install -e ".[dev]"
 python scripts/build_all.py        # fetch, run all tracks, write results/ and figures
 python scripts/check_claims.py     # verify prose scalars against the results
 python scripts/generate_tables.py  # regenerate FINDINGS tables from results
-pytest                             # 52 tests
+pytest                             # 166 tests
 ```
 
 First run downloads about 62 MB. Full build takes roughly three minutes at 2000
