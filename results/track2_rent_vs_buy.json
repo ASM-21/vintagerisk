@@ -2,84 +2,84 @@
   "start": "2015-06-30",
   "mortgage_rate_at_purchase": 0.039825,
   "heuristic": {
-    "n_metros": 185,
+    "n_metros": 171,
     "threshold": 15.0,
-    "spearman_rho": -0.6072988135400479,
-    "p_value": 4.9810706288898884e-20,
-    "n_below_threshold": 101,
-    "n_at_or_above": 84,
+    "spearman_rho": -0.6202822377420981,
+    "p_value": 1.464374541090663e-19,
+    "n_below_threshold": 93,
+    "n_at_or_above": 78,
     "win_rate_below": 1.0,
-    "win_rate_at_or_above": 0.9642857142857143,
-    "median_advantage_below": 0.89682668525504,
-    "median_advantage_at_or_above": 0.5839875302014834,
-    "overall_win_rate": 0.9837837837837838,
-    "median_breakeven_month": 20.5,
-    "never_broke_even": 1
+    "win_rate_at_or_above": 0.9743589743589743,
+    "median_advantage_below": 0.8979194754062993,
+    "median_advantage_at_or_above": 0.6151253893926494,
+    "overall_win_rate": 0.9883040935672515,
+    "median_breakeven_month": 20.0,
+    "never_broke_even": 0
   },
   "sensitivity": [
     {
       "variant": "base",
-      "overall_win_rate": 0.9837837837837838,
-      "spearman_rho": -0.6072988135400479,
+      "overall_win_rate": 0.9883040935672515,
+      "spearman_rho": -0.6202822377420981,
       "win_rate_below_15x": 1.0,
-      "win_rate_at_or_above_15x": 0.9642857142857143,
-      "median_advantage_pct": 0.7355244580043275
+      "win_rate_at_or_above_15x": 0.9743589743589743,
+      "median_advantage_pct": 0.74383346858019
     },
     {
       "variant": "down_10pct",
-      "overall_win_rate": 0.9945945945945946,
-      "spearman_rho": -0.6059247185474395,
+      "overall_win_rate": 1.0,
+      "spearman_rho": -0.6202822377420981,
       "win_rate_below_15x": 1.0,
-      "win_rate_at_or_above_15x": 0.9880952380952381,
-      "median_advantage_pct": 0.7693277604967785
+      "win_rate_at_or_above_15x": 1.0,
+      "median_advantage_pct": 0.777636771072641
     },
     {
       "variant": "down_100pct_cash",
-      "overall_win_rate": 0.9243243243243243,
-      "spearman_rho": -0.6124597248019408,
-      "win_rate_below_15x": 0.9801980198019802,
-      "win_rate_at_or_above_15x": 0.8571428571428571,
-      "median_advantage_pct": 0.4650980380647217
+      "overall_win_rate": 0.9298245614035088,
+      "spearman_rho": -0.6202822377420981,
+      "win_rate_below_15x": 0.978494623655914,
+      "win_rate_at_or_above_15x": 0.8717948717948718,
+      "median_advantage_pct": 0.4734070486405839
     },
     {
       "variant": "invest_return_5pct",
-      "overall_win_rate": 0.9945945945945946,
-      "spearman_rho": -0.567857548993594,
+      "overall_win_rate": 1.0,
+      "spearman_rho": -0.5819713442292462,
       "win_rate_below_15x": 1.0,
-      "win_rate_at_or_above_15x": 0.9880952380952381,
-      "median_advantage_pct": 0.8008951309901423
+      "win_rate_at_or_above_15x": 1.0,
+      "median_advantage_pct": 0.8134570383272147
     },
     {
       "variant": "invest_return_9pct",
-      "overall_win_rate": 0.9621621621621622,
-      "spearman_rho": -0.6432261855123006,
-      "win_rate_below_15x": 0.9900990099009901,
-      "win_rate_at_or_above_15x": 0.9285714285714286,
-      "median_advantage_pct": 0.6599553292568262
+      "overall_win_rate": 0.9707602339181286,
+      "spearman_rho": -0.6539947680418559,
+      "win_rate_below_15x": 0.989247311827957,
+      "win_rate_at_or_above_15x": 0.9487179487179487,
+      "median_advantage_pct": 0.6724383462169903
     },
     {
       "variant": "maintenance_2pct",
-      "overall_win_rate": 0.9621621621621622,
-      "spearman_rho": -0.6376066108183921,
-      "win_rate_below_15x": 0.9900990099009901,
-      "win_rate_at_or_above_15x": 0.9285714285714286,
-      "median_advantage_pct": 0.5649125049404627
+      "overall_win_rate": 0.9707602339181286,
+      "spearman_rho": -0.6462428300573597,
+      "win_rate_below_15x": 0.989247311827957,
+      "win_rate_at_or_above_15x": 0.9487179487179487,
+      "median_advantage_pct": 0.572723412375346
     },
     {
       "variant": "sell_cost_3pct",
-      "overall_win_rate": 0.9945945945945946,
-      "spearman_rho": -0.5935142716348888,
+      "overall_win_rate": 1.0,
+      "spearman_rho": -0.6068111455108359,
       "win_rate_below_15x": 1.0,
-      "win_rate_at_or_above_15x": 0.9880952380952381,
-      "median_advantage_pct": 0.7890184780210265
+      "win_rate_at_or_above_15x": 1.0,
+      "median_advantage_pct": 0.798348994533392
     },
     {
       "variant": "interest_deduction_24pct",
-      "overall_win_rate": 0.9945945945945946,
-      "spearman_rho": -0.6050130775937228,
+      "overall_win_rate": 1.0,
+      "spearman_rho": -0.6202822377420981,
       "win_rate_below_15x": 1.0,
-      "win_rate_at_or_above_15x": 0.9880952380952381,
-      "median_advantage_pct": 0.8277549405356849
+      "win_rate_at_or_above_15x": 1.0,
+      "median_advantage_pct": 0.8360639511115473
     }
   ],
   "start_grid": [
@@ -87,45 +87,45 @@
       "start": "2015-06-30",
       "mortgage_rate": 0.039825,
       "months_held": 113,
-      "n_metros": 194,
-      "overall_win_rate": 0.979381443298969,
-      "median_advantage_pct": 0.7257142675850369,
-      "spearman_rho": -0.6112847357759488,
+      "n_metros": 171,
+      "overall_win_rate": 0.9883040935672515,
+      "median_advantage_pct": 0.74383346858019,
+      "spearman_rho": -0.6202822377420981,
       "win_rate_below_15x": 1.0,
-      "win_rate_at_or_above_15x": 0.9550561797752809
+      "win_rate_at_or_above_15x": 0.9743589743589743
     },
     {
       "start": "2017-06-30",
       "mortgage_rate": 0.03904,
       "months_held": 89,
-      "n_metros": 194,
-      "overall_win_rate": 0.9690721649484536,
-      "median_advantage_pct": 0.5432753813792245,
-      "spearman_rho": -0.663611000398565,
-      "win_rate_below_15x": 0.9894736842105263,
-      "win_rate_at_or_above_15x": 0.9494949494949495
+      "n_metros": 187,
+      "overall_win_rate": 0.9732620320855615,
+      "median_advantage_pct": 0.545147905471764,
+      "spearman_rho": -0.6516595157436531,
+      "win_rate_below_15x": 0.989247311827957,
+      "win_rate_at_or_above_15x": 0.9574468085106383
     },
     {
       "start": "2019-06-30",
       "mortgage_rate": 0.038025,
       "months_held": 65,
-      "n_metros": 194,
-      "overall_win_rate": 0.9639175257731959,
-      "median_advantage_pct": 0.37810103729721145,
-      "spearman_rho": -0.6713949369897235,
-      "win_rate_below_15x": 0.9885057471264368,
-      "win_rate_at_or_above_15x": 0.9439252336448598
+      "n_metros": 188,
+      "overall_win_rate": 0.9680851063829787,
+      "median_advantage_pct": 0.3818343646107131,
+      "spearman_rho": -0.6669953603620686,
+      "win_rate_below_15x": 0.9883720930232558,
+      "win_rate_at_or_above_15x": 0.9509803921568627
     },
     {
       "start": "2021-06-30",
       "mortgage_rate": 0.029750000000000002,
       "months_held": 41,
-      "n_metros": 194,
-      "overall_win_rate": 0.8298969072164949,
-      "median_advantage_pct": 0.13994980436222876,
-      "spearman_rho": -0.7068121771930328,
+      "n_metros": 191,
+      "overall_win_rate": 0.8324607329842932,
+      "median_advantage_pct": 0.1412607908127733,
+      "spearman_rho": -0.7036769771286856,
       "win_rate_below_15x": 0.96875,
-      "win_rate_at_or_above_15x": 0.7615384615384615
+      "win_rate_at_or_above_15x": 0.7637795275590551
     },
     {
       "start": "2022-06-30",
@@ -153,7 +153,7 @@
     {
       "metro": "Lakeland, FL",
       "price_to_rent_at_purchase": 10.69659579044019,
-      "final_advantage_pct_of_price": 1.5949543100759622
+      "final_advantage_pct_of_price": 1.5949543100759624
     },
     {
       "metro": "Ocala, FL",
@@ -163,34 +163,34 @@
     {
       "metro": "Tampa, FL",
       "price_to_rent_at_purchase": 12.073736950092906,
-      "final_advantage_pct_of_price": 1.468560329702616
+      "final_advantage_pct_of_price": 1.4685603297026155
     }
   ],
   "worst_metros": [
     {
-      "metro": "Lafayette, LA",
-      "price_to_rent_at_purchase": 15.567732498333848,
-      "final_advantage_pct_of_price": -0.10481644710880954
-    },
-    {
       "metro": "Urban Honolulu, HI",
       "price_to_rent_at_purchase": 23.877831414938495,
-      "final_advantage_pct_of_price": -0.018525789721171127
+      "final_advantage_pct_of_price": -0.018525789721171023
     },
     {
       "metro": "Anchorage, AK",
-      "price_to_rent_at_purchase": 17.700452777160205,
-      "final_advantage_pct_of_price": -0.0050546372276415764
-    },
-    {
-      "metro": "Fargo, ND",
-      "price_to_rent_at_purchase": 18.975830791820723,
-      "final_advantage_pct_of_price": 0.0013088646836727463
+      "price_to_rent_at_purchase": 17.70045277716021,
+      "final_advantage_pct_of_price": -0.005054637227641576
     },
     {
       "metro": "San Francisco, CA",
       "price_to_rent_at_purchase": 23.94210700985317,
       "final_advantage_pct_of_price": 0.033770993219918694
+    },
+    {
+      "metro": "Santa Rosa, CA",
+      "price_to_rent_at_purchase": 24.228590495069508,
+      "final_advantage_pct_of_price": 0.05504424444946148
+    },
+    {
+      "metro": "New Orleans, LA",
+      "price_to_rent_at_purchase": 14.635343544306744,
+      "final_advantage_pct_of_price": 0.0657222473482391
     }
   ]
 }

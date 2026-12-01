@@ -12,7 +12,7 @@
       "n_countries": 16,
       "n_blocks": 16,
       "years": "1889-2011",
-      "r_squared": 0.015188659669994895
+      "r_squared": 0.01518865966999489
     },
     {
       "horizon_years": 10,
@@ -24,7 +24,7 @@
       "n_countries": 16,
       "n_blocks": 16,
       "years": "1889-2006",
-      "r_squared": 0.027218518900987105
+      "r_squared": 0.02721851890098705
     }
   ],
   "reversion_year_blocked": [
@@ -38,7 +38,7 @@
       "n_countries": 16,
       "n_blocks": 123,
       "years": "1889-2011",
-      "r_squared": 0.015188659669994895
+      "r_squared": 0.01518865966999489
     },
     {
       "horizon_years": 10,
@@ -50,7 +50,7 @@
       "n_countries": 16,
       "n_blocks": 118,
       "years": "1889-2006",
-      "r_squared": 0.027218518900987105
+      "r_squared": 0.02721851890098705
     }
   ],
   "era_split_10y": {
@@ -76,7 +76,7 @@
       "n_countries": 16,
       "n_blocks": 16,
       "years": "1950-2006",
-      "r_squared": 0.013403655233584558
+      "r_squared": 0.013403655233584505
     },
     "post_1970": {
       "horizon_years": 10,

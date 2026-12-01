@@ -3,18 +3,18 @@
   "years": 9.416666666666666,
   "mortgage_rate_at_entry": 0.039825,
   "benchmark_6040_cagr": 0.09821337506295724,
-  "benchmark_6040_vol": 0.08379412004034721,
-  "median_unlevered_cagr": 0.10899313532918731,
-  "median_levered_equity_cagr": 0.18838009567838965,
-  "share_metros_beating_6040_levered_or_underwater": 0.9837837837837838,
-  "median_unlevered_vol": 0.01833238342337416,
-  "share_metros_beating_6040_unlevered": 0.7243243243243244,
-  "share_metros_beating_6040_levered": 0.9837837837837838,
+  "benchmark_6040_vol": 0.08379412004034724,
+  "median_unlevered_cagr": 0.10899313532918753,
+  "median_levered_equity_cagr": 0.19035968574187745,
+  "share_metros_beating_6040_levered_or_underwater": 0.9883040935672515,
+  "median_unlevered_vol": 0.018482273418594413,
+  "share_metros_beating_6040_unlevered": 0.7368421052631579,
+  "share_metros_beating_6040_levered": 0.9883040935672515,
   "spread_p10_p90_levered": [
-    0.15296187123656618,
-    0.21740300432472956
+    0.15468868768310418,
+    0.2180914746749223
   ],
-  "n_metros": 185,
+  "n_metros": 171,
   "n_underwater_at_exit": 0,
   "top5": [
     {
@@ -45,6 +45,11 @@
   ],
   "bottom5": [
     {
+      "metro": "Baton Rouge, LA",
+      "levered_equity_cagr": 0.11707607711995838,
+      "unlevered_cagr": 0.07879069817149609
+    },
+    {
       "metro": "Anchorage, AK",
       "levered_equity_cagr": 0.11579337761124742,
       "unlevered_cagr": 0.05904414128780622
@@ -63,11 +68,6 @@
       "metro": "Shreveport, LA",
       "levered_equity_cagr": 0.07537803893480777,
       "unlevered_cagr": 0.07244046308177166
-    },
-    {
-      "metro": "Lafayette, LA",
-      "levered_equity_cagr": 0.04012398142032425,
-      "unlevered_cagr": 0.04814639528114695
     }
   ],
   "volatility_caveat": "ZHVI is a smoothed model output, not transaction prices, so the median measured housing volatility of 1.8% is a lower bound and the implied risk-adjusted advantage is an upper bound"

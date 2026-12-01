@@ -91,6 +91,19 @@ def _rent_starts_after_fmr_ends() -> set[str]:
     return set(first[first > pd.Timestamp("2015-06-30")].index)
 
 
+def _record_starts_after(frame: pd.DataFrame, date: str) -> set[str]:
+    """Metros whose usable record in ``frame`` begins after ``date``.
+
+    A cohort bought at ``date`` cannot contain them. Before the cohort loops
+    required the purchase month to be observed, these metros were silently
+    simulated from their first available month instead (North Port joined the
+    2006 crash cohort as a 2011 purchase), so they never showed up as absent.
+    Now they are absent, and this names why.
+    """
+    first = frame.groupby("metro")["date"].min()
+    return set(first[first > pd.Timestamp(date)].index)
+
+
 def _no_acs_in_link_year() -> set[str]:
     """Metros whose CBSA has no ACS 1-year estimate in 2009.
 
@@ -170,18 +183,34 @@ def audit(top_n: int = 100) -> list[FrameCoverage]:
     from .tracks import t12_second_series as t12
 
     no_acs_2009 = _no_acs_in_link_year()
+    # ZORI starting after June 2015 rules a metro out of every 2015 cohort, which
+    # is the same set that cannot be spliced onto FMR.
+    late_zori = _rent_starts_after_fmr_ends()
+    late_2006 = _record_starts_after(t08._price_rent_frame(), "2006-06-30")
     checks = [
-        classify("track2 cohort 2015", set(t02.cohort_outcomes()["metro"]), top_n=top_n, needs_rent=True),
+        classify(
+            "track2 cohort 2015",
+            set(t02.cohort_outcomes()["metro"]),
+            top_n=top_n,
+            needs_rent=True,
+            min_history_metros=late_zori,
+        ),
         classify("track3 observations", set(t03.build_observations()["metro"]), top_n=top_n),
         classify("track4/5 annual", set(t45.annual_metro_frame()["metro"]), top_n=top_n, needs_cbsa=True),
-        classify("track6 returns", set(t06.metro_returns()["metro"]), top_n=top_n, needs_rent=True),
+        classify(
+            "track6 returns",
+            set(t06.metro_returns()["metro"]),
+            top_n=top_n,
+            needs_rent=True,
+            min_history_metros=late_zori,
+        ),
         classify(
             "track8 cohort 2006",
             set(t08.cohort_outcomes("2006-06-30")["metro"]),
             top_n=top_n,
             needs_rent=True,
             needs_cbsa=True,
-            min_history_metros=_rent_starts_after_fmr_ends(),
+            min_history_metros=_rent_starts_after_fmr_ends() | late_2006,
         ),
         classify("track9 wage panel", set(t09.wage_panel()["metro"]), top_n=top_n, needs_cbsa=True),
         classify("track10 ptw panel", set(t10.price_to_wage_panel()["metro"]), top_n=top_n, needs_cbsa=True),
@@ -191,7 +220,7 @@ def audit(top_n: int = 100) -> list[FrameCoverage]:
             top_n=top_n,
             needs_rent=True,
             needs_cbsa=True,
-            min_history_metros=_rent_starts_after_fmr_ends() | no_acs_2009,
+            min_history_metros=_rent_starts_after_fmr_ends() | late_2006 | no_acs_2009,
         ),
         classify(
             "track12 income panel",

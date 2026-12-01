@@ -117,3 +117,69 @@ def test_two_way_demeaning_recovers_a_planted_within_slope():
     absorbed = pm.demean_two_way(np.column_stack([x, y]), units, years)
     beta = pm.ols(absorbed.values[:, :1], absorbed.values[:, 1])[0]
     assert beta == pytest.approx(2.0, abs=0.02)
+
+
+def test_cohort_excludes_metros_not_observed_in_the_purchase_month():
+    """A metro whose record starts after the cohort date is not in the cohort.
+
+    The loop used to take each metro's first month on or after ``start``, so a
+    record beginning in 2011 entered the 2006 cohort as a 2011 purchase.
+    """
+    from vintagerisk.tracks import t02_rent_vs_buy as t02
+
+    dates = pd.date_range("2006-01-31", periods=180, freq="ME")
+    rows = []
+    for metro, offset in (("Early, XX", 0), ("Late, XX", 60)):
+        for d in dates[offset:]:
+            rows.append(
+                {"metro": metro, "size_rank": 1, "date": d, "median_price": 2e5, "median_rent": 1e3}
+            )
+    frame = pd.DataFrame(rows)
+    out = t02.simulate_cohort(
+        frame,
+        pd.Timestamp("2006-06-30"),
+        assume=t02.BuyRentAssumptions(),
+        mortgage_rate=0.06,
+        min_months=120,
+        max_months=120,
+    )
+    assert list(out["metro"]) == ["Early, XX"]
+
+    empty = t02.simulate_cohort(
+        frame[frame["metro"] == "Late, XX"],
+        pd.Timestamp("2006-06-30"),
+        assume=t02.BuyRentAssumptions(),
+        mortgage_rate=0.06,
+        min_months=120,
+    )
+    assert empty.empty and "price_to_rent_at_purchase" in empty.columns
+
+
+def test_anchored_rent_history_keeps_growth_and_meets_the_anchor(monkeypatch):
+    """The shared splice keeps the supplied shape's growth and lands on ZORI."""
+    from vintagerisk import ingest
+
+    months = pd.date_range("2006-01-31", "2016-12-31", freq="ME")
+    panel = pd.DataFrame(
+        {
+            "region_id": 1,
+            "metro": "Somewhere, XX",
+            "state": "XX",
+            "size_rank": 1,
+            "date": months,
+            "median_rent": np.where(months >= pd.Timestamp("2015-01-31"), 1500.0, np.nan),
+        }
+    )
+    monkeypatch.setattr(ingest, "regular_panel", lambda: panel)
+    monkeypatch.setattr(
+        ingest, "crosswalk", lambda: pd.DataFrame({"region_id": [1], "cbsa": [99999]})
+    )
+    annual = pd.DataFrame(
+        {"cbsa": 99999, "year": range(2006, 2016), "shape": 800.0 * 1.03 ** np.arange(10)}
+    )
+    out = ingest.anchored_rent_history(annual, "test_shape")
+    pre = out[out["rent_source"] == "test_shape"].set_index("date")["rent"]
+    # Level ignored, growth kept: June-to-June growth equals the shape's 3%.
+    assert pre.loc["2010-06-30"] / pre.loc["2009-06-30"] == pytest.approx(1.03, rel=1e-9)
+    # The month before the splice sits one month of 3%/yr growth below ZORI.
+    assert pre.iloc[-1] < 1500.0 and pre.iloc[-1] > 1500.0 / 1.03
