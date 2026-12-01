@@ -13,6 +13,7 @@ so a rerun that moves a coefficient cannot leave a stale claim in the prose.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -58,6 +59,12 @@ def _write(name: str, payload: dict) -> None:
     path = RESULTS / f"{name}.json"
     path.write_text(json.dumps(payload, indent=2, default=_json_default))
     print(f"  wrote {path.relative_to(ROOT)}")
+    # On GitHub Actions, also echo the payload into the job log as one line.
+    # The results artifact expires and is not readable from every client, while
+    # the log is; anyone reviewing a PR can then recover every number the build
+    # produced, including the ones the prose and tables are checked against.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"RESULT_JSON {name} " + json.dumps(payload, default=_json_default, separators=(",", ":")))
 
 
 def _json_default(obj):
