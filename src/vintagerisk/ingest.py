@@ -20,6 +20,7 @@ import pandas as pd
 from . import property as prop
 from .fetch import fetch
 from .sources import (
+    ACS1_YEARS,
     CASE_SHILLER_METROS,
     FMR_YEARS,
     JST_MIN_YEAR,
@@ -673,7 +674,14 @@ _CBSA_RENUMBERED = {
     31100: 31080,  # Los Angeles-Long Beach-Santa Ana -> -Anaheim
     17460: 17410,  # Cleveland-Elyria-Mentor -> Cleveland-Elyria
     26180: 46520,  # Honolulu -> Urban Honolulu
-    42200: 42220,  # Santa Barbara-Santa Maria-Goleta -> Santa Maria-Santa Barbara
+    # Santa Barbara-Santa Maria-Goleta -> Santa Maria-Santa Barbara. This entry
+    # used to read 42200 -> 42220, which is backwards: 42200 IS the current
+    # Santa Barbara code and 42220 is Santa Rosa, so it folded Santa Barbara's
+    # permits into Santa Rosa's (2016: 842 + 919) and removed Santa Maria, CA
+    # from the crosswalk entirely. Both metros rank outside the top 100, so the
+    # coverage audit never saw it; track 12's duplicate-key guard did, because
+    # ACS carries both codes in the same year.
+    42060: 42200,
     19380: 19430,  # Dayton -> Dayton-Kettering
 }
 
@@ -776,6 +784,54 @@ def qcew_metro() -> pd.DataFrame:
     return out[["cbsa", "year", "avg_annual_wage", "employment", "n_counties"]].sort_values(
         ["cbsa", "year"]
     )
+
+
+@functools.lru_cache(maxsize=1)
+def acs_annual() -> pd.DataFrame:
+    """ACS 1-year metro median gross rent and median household income, 2009-2023.
+
+    One row per CBSA and survey year, nominal dollars of that year. This is the
+    annual counterpart of :func:`acs_metro`'s single 5-year snapshot, and it is
+    what lets track 12 do the two things the ROADMAP said could not be done:
+    test FMR's growth against a second pre-2015 rent series, and swap a median
+    household income into track 10's denominator.
+
+    WHAT IT IS AND IS NOT. ACS gross rent is contract rent plus utilities over
+    the whole occupied rental stock, sitting tenants included, so it moves more
+    slowly than an asking-rent index like ZORI. 1-year estimates exist only for
+    areas above 65,000 people and carry sampling error, which is largest for
+    small metros and in year-on-year changes. Track 12 benchmarks it against
+    ZORI where both exist before using it as a yardstick anywhere else.
+
+    2020 IS ABSENT UPSTREAM (no standard 1-year release), and is never filled
+    here; tracks that need a continuous path bridge it themselves and say so.
+    Pre-2013 vintages use the older CBSA numbering, so the same renumbering map
+    as every other CBSA-keyed source is applied before anything is joined.
+    """
+    def _one(key: str, column: str, value_name: str) -> pd.DataFrame:
+        raw = pd.read_csv(fetch(key), dtype={"GEOID": str}, encoding="latin-1")
+        frame = pd.DataFrame(
+            {
+                "cbsa": pd.to_numeric(raw["GEOID"], errors="coerce"),
+                "year": pd.to_numeric(raw["year"], errors="coerce"),
+                value_name: pd.to_numeric(raw[column], errors="coerce"),
+            }
+        ).dropna()
+        frame = frame[frame[value_name] > 0].astype({"cbsa": "int64", "year": "int64"})
+        frame["cbsa"] = frame["cbsa"].replace(_CBSA_RENUMBERED)
+        # A renumbered code can collide with its successor in no vintage here,
+        # but enforce the invariant rather than trusting it.
+        if frame.duplicated(subset=["cbsa", "year"]).any():  # pragma: no cover
+            raise ValueError(f"{key}: duplicate (cbsa, year) rows after renumbering")
+        return frame
+
+    rent = _one("acs1_gross_rent", "B25064_001", "acs1_gross_rent")
+    income = _one("acs1_household_income", "B19013_001", "acs1_household_income")
+    out = rent.merge(income, on=["cbsa", "year"], how="outer")
+    unexpected = set(out["year"]) - set(ACS1_YEARS)
+    if unexpected:
+        raise ValueError(f"acs_annual: unexpected survey years {sorted(unexpected)}")
+    return out.sort_values(["cbsa", "year"]).reset_index(drop=True)
 
 
 @functools.lru_cache(maxsize=1)

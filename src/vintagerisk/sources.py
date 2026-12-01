@@ -826,6 +826,34 @@ _add(
 )
 
 
+# ACS 1-year metro series, 2009-2023. Two tables pulled by CBSA for every 1-year
+# vintage (2020 was never released as a standard 1-year product, so it is
+# absent upstream rather than dropped here). These are the first reachable
+# metro series that vary over BOTH metro and year for rent and for household
+# income, which is what tracks 8 and 10 needed and the 5-year snapshot above
+# could not give.
+_add(
+    "acs1_gross_rent",
+    "masayakoga5-sketch/STA9750-2025-FALL",
+    "0506c01fb1c2eec1c8fd425a89d8c8ff32283bd8",
+    "data/mp02/B25064_001_cbsa_2009_2023.csv",
+    "516556406581598696046df85ecfe4aff3c1fc004bdc5be3aa1388cb91222819",
+    339783,
+    "US Census Bureau ACS 1-year, table B25064 (median gross rent), CBSA, 2009-2023",
+    "US Government work; public domain",
+)
+_add(
+    "acs1_household_income",
+    "masayakoga5-sketch/STA9750-2025-FALL",
+    "0506c01fb1c2eec1c8fd425a89d8c8ff32283bd8",
+    "data/mp02/B19013_001_cbsa_2009_2023.csv",
+    "1a7d8300696d0adec7c394d50b40502e96f9b05df6a6cc1ac7e8c2cb895b0140",
+    352832,
+    "US Census Bureau ACS 1-year, table B19013 (median household income), CBSA, 2009-2023",
+    "US Government work; public domain",
+)
+
+
 #: Case-Shiller tiered-city index code -> the Zillow metro RegionName it is
 #: compared against in track 7. These are the only 15 metros with a genuinely
 #: independent published price index over the ZHVI window.
@@ -864,3 +892,7 @@ QCEW_YEARS = tuple(range(2000, 2022))
 #: Ireland has no yield, so the price-to-rent work runs on 16.
 JST_MIN_YEAR = 1870
 
+#: ACS 1-year vintages present upstream. 2020 is missing by design: the Census
+#: Bureau released only experimental 2020 1-year estimates, so a gap year sits
+#: between 2019 and 2021 and is bridged explicitly wherever a track needs it.
+ACS1_YEARS = tuple(y for y in range(2009, 2024) if y != 2020)
