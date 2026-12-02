@@ -1,6 +1,6 @@
 # Findings
 
-Eleven tracks testing US housing folk wisdom at the metro level against public
+Twelve tracks testing US housing folk wisdom at the metro level against public
 data. Every number below is produced by `python scripts/build_all.py`, pinned by
 a test in `tests/test_findings.py`, re-verified against the prose by
 `python scripts/check_claims.py`, and every table regenerated from the results by
@@ -38,8 +38,8 @@ anyone choosing between cities would rely on, and the R² is **-0.67**. Using th
 signal to rank metros would have been substantially worse than ignoring it.
 
 **The mechanism is decay, not reversal.** The within-year slope does not flip
-sign: it falls from -0.182 in 2000-2011 to -0.047 in 2012-2016, and the variance
-it explains from 0.39 to 0.03, an attenuation of **3.9x**. A model carrying the
+sign: it falls from -0.183 in 2000-2011 to -0.046 in 2012-2016, and the variance
+it explains from 0.40 to 0.02, an attenuation of **4.0x**. A model carrying the
 older, steeper slope over-predicts the spread between metros. That distinction
 matters, because "the signal reversed" and "the signal weakened and was applied
 too strongly" call for different responses.
@@ -106,9 +106,9 @@ coefficient from about -0.22 to -0.070. The direction is safe; the size is not.
 |---|---|---|---|
 | track 3: stretch predicts growth, 3y | +0.0377 | +0.0195 | **no** |
 | track 3: stretch predicts growth, 10y | -0.0605 | -0.0639 | yes |
-| track 4: permit elasticity | +0.7426 | +0.8590 | yes |
-| track 5: permits vs rent growth (null) | -0.0047 | -0.0072 | **no** |
-| track 10: price-to-wage reversion, 5y | -0.2172 | -0.2319 | yes |
+| track 4: permit elasticity | +0.7117 | +0.8163 | yes |
+| track 5: permits vs rent growth (null) | -0.0048 | -0.0069 | **no** |
+| track 10: price-to-wage reversion, 5y | -0.2175 | -0.2321 | yes |
 <!-- endtable -->
 
 Two of five change verdict, and they change in **opposite directions**: track 3's
@@ -135,10 +135,10 @@ applicable, across eras.
 
 | Statistic | Range across cohorts | Verdict |
 |---|---|---|
-| Owner win rate | 14.9% to 98.4% | varies >2x |
-| Median owner advantage | -7.6% to +73.6% of price | **flips sign** |
+| Owner win rate | 14.9% to 98.8% | varies >2x |
+| Median owner advantage | -7.6% to +74.4% of price | **flips sign** |
 | Unlevered housing minus 60/40 | -10.1pp to +1.1pp | **flips sign** |
-| Metros beating 60/40 unlevered | 0.5% to 72.4% | varies >2x |
+| Metros beating 60/40 unlevered | 0.5% to 73.7% | varies >2x |
 
 Track 6's headline (housing 10.9% vs 60/40's 9.8%) is a fact about the 2015
 cohort and nothing more. The 2019 cohort's housing **lost** to 60/40 by 0.4pp,
@@ -150,31 +150,31 @@ same measure and the same panel.
 
 | Rank statistic | Range | Verdict |
 |---|---|---|
-| Does the 15x rule keep ordering metros well? | rho -0.61 to -0.70 (range **0.10**) | **stable** |
-| Are the same metros still the good ones? | 1.00 down to **0.27** by 2022 | decays sharply |
+| Does the 15x rule keep ordering metros well? | rho -0.62 to -0.70 (range **0.08**) | **stable** |
+| Are the same metros still the good ones? | 1.00 down to **0.26** by 2022 | decays sharply |
 
 This is the finding that survived. The *rule* is durable: within any cohort,
 cheap-relative-to-rent metros do better, about equally reliably in every period
-tested. The *answer* is not: a 2015 buyer's metro ranking correlates only 0.27
-with a 2022 buyer's, decaying monotonically in between (1.00, 0.92, 0.80, 0.64,
-0.27).
+tested. The *answer* is not: a 2015 buyer's metro ranking correlates only 0.26
+with a 2022 buyer's, decaying monotonically in between (1.00, 0.91, 0.79, 0.63,
+0.26).
 
 So the panel supports "cheap relative to rent tends to do better" and does not
 support "these particular metros are the good ones."
 
 **And the rule discriminates precisely when the decision is expensive.** Across
 all ten cohorts now available, the win-rate gap between buying below and above
-15x averages **51 points in falling markets** against **13 points in rising
-ones**, and the rank correlation is stronger in crashes (-0.82) than in booms
+15x averages **46 points in falling markets** against **13 points in rising
+ones**, and the rank correlation is stronger in crashes (-0.80) than in booms
 (-0.67). A valuation rule that looks useless in a boom is not a useless rule; it
 is a rule being asked a question with only one answer.
 
 ### A correction this produced
 
-The era split also showed that track 4's pooled permit elasticity (0.82) sits
-**above both** subperiod estimates (0.25 for 2015-2019, with a CI spanning zero,
-and 0.58 for 2020-2023). That is a pooling effect from the two-way fixed effects
-using variation across the period boundary, not a stronger signal. The 0.82
+The era split also showed that track 4's pooled permit elasticity (0.71) sits
+**above both** subperiod estimates (0.21 for 2015-2019, with a CI spanning zero,
+and 0.47 for 2020-2023). That is a pooling effect from the two-way fixed effects
+using variation across the period boundary, not a stronger signal. The 0.71
 headline should be read as an upper end, and the 2015-2019 subperiod on its own
 says nothing distinguishable from zero. Flagged by
 `test_synthesis_track4_pooled_estimate_exceeds_both_subperiods`.
@@ -183,14 +183,14 @@ says nothing distinguishable from zero. Flagged by
 
 ## The one-paragraph version
 
-Buying a house in a large US metro in mid-2015 beat renting in 98% of metros by
+Buying a house in a large US metro in mid-2015 beat renting in 99% of metros by
 late 2024, and the "buy under 15x annual rent" rule ranked which metros did best
-(Spearman rho = -0.61). But almost none of that is the rule working. A buyer in
+(Spearman rho = -0.62). But almost none of that is the rule working. A buyer in
 mid-2022 won in **15%** of the same metros. What the 2015 cohort captured was a
 3.98% mortgage rate followed by the largest US price run in forty years, applied
 at five-to-one leverage. Unlevered, metro housing returned a median 10.9% a year
 against 9.8% for a 60/40 portfolio over the same window; levered owner equity
-returned 18.8%. The gap between those two numbers is the entire finding.
+returned 19.0%. The gap between those two numbers is the entire finding.
 
 ---
 
@@ -235,7 +235,7 @@ prices would manufacture the relationship the track exists to test. The answered
 question is the cross-sectional one the rule actually makes: does the multiple at
 purchase predict the realized owner-minus-renter outcome?
 
-**Setup.** 185 metros, purchase June 2015 at the prevailing 3.98% 30-year fixed,
+**Setup.** 171 metros, purchase June 2015 at the prevailing 3.98% 30-year fixed,
 20% down, held to October 2024. Owner pays interest, principal, tax, maintenance,
 insurance; renter pays market rent and invests the difference plus the down
 payment at 7%. No mortgage interest deduction, no capital gains exclusion (see
@@ -243,20 +243,20 @@ Assumptions below).
 
 | Result | Value |
 |---|---|
-| Metros where owning won | **98.4%** |
-| Rank correlation, multiple vs advantage | **-0.61** (p < 1e-19) |
+| Metros where owning won | **98.8%** |
+| Rank correlation, multiple vs advantage | **-0.62** (p < 1e-18) |
 | Win rate below 15x | 100% |
-| Win rate at or above 15x | 96.4% |
-| Median advantage below 15x | 89.7% of purchase price |
-| Median advantage at or above 15x | 58.4% of purchase price |
-| Median months to breakeven | 20.5 |
+| Win rate at or above 15x | 97.4% |
+| Median advantage below 15x | 89.8% of purchase price |
+| Median advantage at or above 15x | 61.5% of purchase price |
+| Median months to breakeven | 20.0 |
 
-**The rule ranks; it does not decide _in this cohort_.** A 3.6-point win-rate
+**The rule ranks; it does not decide _in this cohort_.** A 2.6-point win-rate
 gap is not a decision procedure. What the multiple predicts here is *how much*
 you win by, not whether you win, because essentially everyone won.
 
 **Track 8 later overturned the general form of this claim.** Once the rent
-record was extended back to 2006, the same rule showed a 56-point win-rate gap
+record was extended back to 2006, the same rule showed a 47-point win-rate gap
 for buyers at the 2006 peak. "Ranks but does not decide" was an artifact of only
 ever testing rising markets. See track 8.
 
@@ -264,10 +264,10 @@ ever testing rising markets. See track 8.
 
 | Purchase date | Rate | Held | Owner won |
 |---|---|---|---|
-| 2015-06 | 3.98% | 113 mo | **97.9%** |
-| 2017-06 | 3.90% | 89 mo | 96.9% |
-| 2019-06 | 3.80% | 65 mo | 96.4% |
-| 2021-06 | 2.98% | 41 mo | 82.9% |
+| 2015-06 | 3.98% | 113 mo | **98.8%** |
+| 2017-06 | 3.90% | 89 mo | 97.3% |
+| 2019-06 | 3.80% | 65 mo | 96.8% |
+| 2021-06 | 2.98% | 41 mo | 83.2% |
 | 2022-06 | 5.52% | 29 mo | **14.9%** |
 
 The 2015 result is a description of a regime, not a law of housing. Note that the
@@ -277,9 +277,9 @@ inverts completely. That is the honest form of the finding.
 
 ### Sensitivity
 
-Rho stays below -0.53 under every assumption tested (10% down, all cash, 5% or 9%
+Rho stays below -0.58 under every assumption tested (10% down, all cash, 5% or 9%
 investment return, 2% maintenance, 3% selling cost, 24% interest deduction). The
-win rate is more fragile: an all-cash purchase drops it to 92.4%, because the
+win rate is more fragile: an all-cash purchase drops it to 93.0%, because the
 renter's counterfactual portfolio is then far larger.
 
 ---
@@ -420,12 +420,12 @@ vacancy was proxying for.
 
 209 metros, 2015-2023, metro and year fixed effects, metro-block bootstrap.
 
-**A 1pp increase in last year's price growth predicts 0.74% more permits per
-capita**, across 280 metros. This one is robust to panel composition: on the 244
-metros observed in every year it rises to 0.86 and stays clearly positive. Split
+**A 1pp increase in last year's price growth predicts 0.71% more permits per
+capita**, across 281 metros. This one is robust to panel composition: on the 246
+metros observed in every year it rises to 0.82 and stays clearly positive. Split
 by realized building
 intensity, elastic metros respond over three times as strongly as constrained
-ones (+1.13 versus +0.31), and only the elastic group is distinguishable from
+ones (+1.11 versus +0.31), and only the elastic group is distinguishable from
 zero. Within-R² is small: prices are a detectable but minor part of what drives
 building.
 
@@ -535,15 +535,15 @@ Track 3 could not build price-to-income and substituted trend deviation. The ACS
 cross-section later showed the substitute ranks metros at rho = 0.18 against the
 real thing, so the original question stayed open. BLS QCEW closes it: county
 average annual pay rolled up to CBSA gives local income varying across metro
-**and** year, 2000-2021, 272 metros.
+**and** year, 2000-2021, 278 metros.
 
 **Headline, expanding-window (nothing sees its own future):**
 
 <!-- table:track10_headline -->
 | Horizon | Beta per log point | 95% CI | R² | n |
 |---|---|---|---|---|
-| 3 years | -0.1529 | [-0.170, -0.135] | 0.129 | 3,401 |
-| 5 years | -0.2172 | [-0.231, -0.203] | 0.375 | 2,855 |
+| 3 years | -0.1535 | [-0.169, -0.135] | 0.130 | 3,443 |
+| 5 years | -0.2175 | [-0.230, -0.204] | 0.376 | 2,891 |
 <!-- endtable -->
 
 Reversion is real: a metro 10% above its own price-to-wage norm grows about
@@ -551,8 +551,8 @@ Reversion is real: a metro 10% above its own price-to-wage norm grows about
 
 ### The wage denominator does essentially nothing
 
-Replacing price-to-wage with the **log real price alone** gives -0.133 and -0.203
-with R² of 0.109 and 0.353, against -0.154 and -0.220 with R² 0.129 and 0.378.
+Replacing price-to-wage with the **log real price alone** gives -0.133 and -0.202
+with R² of 0.110 and 0.351, against -0.153 and -0.218 with R² 0.130 and 0.376.
 **Local pay is worth about 0.02 of R².**
 
 So after chasing this series across three rounds and 22 pinned vintages, the
@@ -569,12 +569,13 @@ the form "QCEW has the wrong income level for this metro" is provably incapable
 of changing the result. Rescaling every metro's wage by its own random factor
 between 0.5x and 2x moves the 5-year coefficient by **0.0**, to machine
 precision, while imposing a metro-specific growth drift of plus or minus 2pp a
-year moves it by 0.028.
+year moves it by 0.025.
 
 That narrows what a better income series would have to be. Not a better level: a
 denominator whose *growth rate* differs from QCEW's differently in different
 metros. Mean-versus-median wage growth is exactly such a difference, so the null
 is not safe, but the search should be aimed at growth rather than levels.
+Track 12 ran that search with ACS median household income and the null held.
 
 ### Full-sample fixed effects were letting the future define the past
 
@@ -602,10 +603,11 @@ reported excluding 2020-2021.
 ### What the denominator actually is
 
 QCEW average annual pay per covered **worker**: a mean not a median, per worker
-not per household, excluding the self-employed. Since wage growth has been
-top-heavy, it very likely grows faster than the median household's income, so the
-ratio understates how stretched housing became for the typical household. It is
-called price-to-**wage** everywhere for that reason.
+not per household, excluding the self-employed. It is called price-to-**wage** everywhere for that
+reason. An earlier version guessed that, because wage growth has been top-heavy,
+it grows faster than median household income. Track 12 tested the guess and it
+was wrong for 2009-2019, when ACS median household income grew faster; QCEW pulls
+ahead only once the 2020-2021 composition effect is included.
 
 ---
 
@@ -627,8 +629,9 @@ while ZORI is asking rent, so the level agreement is partly coincidence.
 **Still open:** the original price-to-income mean-reversion test needs income
 over *time*, and one snapshot has no time variation. It also cannot validate
 track 8's FMR growth assumption, which needs two rent series overlapping across
-many years, not one. That assumption remains bounded by stress test rather than
-tested.
+many years, not one. That assumption remained bounded by stress test rather than
+tested until track 12, which found an ACS 1-year series that overlaps FMR for
+seven years.
 
 ---
 
@@ -647,40 +650,46 @@ own FMR *path* rescaled to match its own ZORI level at the splice month, leaving
 only FMR's growth rate load-bearing. The join is continuous to within 1.6%,
 which is one month of implied growth rather than a level break.
 
-**160 metros, 10-year holds, bought at the June of each year:**
+**164 to 170 metros by cohort, 10-year holds, bought at the June of each year:**
 
 <!-- table:track8_cohorts -->
 | Cohort | Rate | Median multiple | Median drawdown | Owner won | Below 15x | At or above 15x |
 |---|---|---|---|---|---|---|
-| 2006-06 | 6.7% | 19.75x | -16.0% | 7.6% | 57.1% | 0.7% |
-| 2007-06 | 6.7% | 19.45x | -18.2% | 7.6% | 54.5% | 0.7% |
-| 2008-06 | 6.3% | 17.64x | -16.3% | 14.1% | 44.7% | 5.3% |
-| 2009-06 | 5.4% | 15.57x | -10.4% | 48.8% | 78.5% | 23.1% |
-| 2010-06 | 4.7% | 14.83x | -8.7% | 71.8% | 93.2% | 48.8% |
+| 2006-06 | 6.7% | 20.47x | -17.1% | 4.3% | 46.7% | 0.0% |
+| 2007-06 | 6.7% | 19.90x | -20.1% | 4.8% | 47.1% | 0.0% |
+| 2008-06 | 6.3% | 17.70x | -16.8% | 11.4% | 38.2% | 4.5% |
+| 2009-06 | 5.4% | 15.68x | -10.5% | 47.6% | 78.2% | 21.7% |
+| 2010-06 | 4.7% | 14.89x | -9.0% | 71.2% | 93.1% | 48.2% |
 <!-- endtable -->
 
 **The rule earns its reputation in exactly the period where it matters.** A 2006
-buyer below 15x won 57% of the time; a 2006 buyer at or above 15x won **0.7%** of
-the time, an 80-fold difference. Cheap metros also barely fell (median drawdown
--2.0%) while expensive ones collapsed (-20.3%), and the rank correlation between
-multiple and drawdown is -0.74. Rho between multiple and outcome is **-0.92** in
-2006 against -0.61 in 2015: the rule's ranking power is strongest when prices
+buyer below 15x won 47% of the time (7 of 15 metros); a 2006 buyer at or above
+15x won in **none** of 149. Cheap metros also barely fell (median drawdown -2.0%)
+while expensive ones collapsed (-20.3%), and the rank correlation between
+multiple and drawdown is -0.71. Rho between multiple and outcome is **-0.91** in
+2006 against -0.62 in 2015: the rule's ranking power is strongest when prices
 fall, not weakest.
 
-64 of 160 metros spent time with negative owner equity after selling costs.
+Below 15x was protection, not a win. The median below-15x 2006 buyer still
+finished 7.5% of the purchase price behind renting, against 63% behind for the
+median buyer at or above 15x.
+
+70 of 164 metros in the 2006 cohort spent time with negative owner equity after
+selling costs.
 
 ### The assumption that cannot be tested, bounded instead
 
-FMR growth cannot be validated against market rent growth, because the two series
-overlap in one year and nothing else reachable covers the gap. Rather than assert
+When this track was built, FMR growth could not be validated against market rent
+growth: FMR and ZORI overlap in one year and nothing else reachable covered the
+gap. Track 12 has since tested it against ACS rent (see there). Rather than assert
 it is fine, `assumption_stress()` re-runs the 2006 cohort with the pre-2015 rent
 path deliberately biased by up to plus or minus 2pp a year:
 
 | FMR growth bias | Owner win rate | Rho |
 |---|---|---|
-| -2pp/yr | 6.9% | -0.92 |
-| 0 | 8.1% | -0.92 |
-| +2pp/yr | 8.8% | -0.93 |
+| -2pp/yr | 3.0% | -0.90 |
+| 0 | 4.3% | -0.91 |
+| +2pp/yr | 4.9% | -0.92 |
 
 The conclusion does not flip anywhere in that range. The untestable assumption is
 not carrying the result.
@@ -747,21 +756,21 @@ Median annual payment as a share of average annual wage:
 <!-- table:track9_ratio -->
 | Window | Ratio start | Ratio end | Price | Rate | Wage |
 |---|---|---|---|---|---|
-| 2003-2006 | 0.246 | 0.298 | 0.051 | 0.008 | -0.030 |
-| 2006-2011 | 0.291 | 0.158 | -0.032 | -0.055 | -0.024 |
-| 2011-2019 | 0.157 | 0.183 | 0.061 | -0.005 | -0.031 |
-| 2019-2021 | 0.183 | 0.188 | 0.041 | -0.015 | -0.021 |
-| 2003-2021 | 0.246 | 0.190 | 0.142 | -0.077 | -0.118 |
+| 2003-2006 | 0.247 | 0.299 | 0.052 | 0.008 | -0.030 |
+| 2006-2011 | 0.294 | 0.158 | -0.032 | -0.055 | -0.024 |
+| 2011-2019 | 0.157 | 0.184 | 0.061 | -0.005 | -0.031 |
+| 2019-2021 | 0.184 | 0.189 | 0.041 | -0.015 | -0.021 |
+| 2003-2021 | 0.247 | 0.192 | 0.142 | -0.077 | -0.119 |
 <!-- endtable -->
 
-**Wages are not a footnote.** Over 2003-2021 prices pushed the ratio up 0.139 and
-wages pushed it down 0.118, with falling rates contributing another -0.077. Net,
-the ratio **fell** from 0.246 to 0.190. A period universally described as an
+**Wages are not a footnote.** Over 2003-2021 prices pushed the ratio up 0.142 and
+wages pushed it down 0.119, with falling rates contributing another -0.077. Net,
+the ratio **fell** from 0.247 to 0.192. A period universally described as an
 affordability collapse was, on this measure and through 2021, a period in which
 pay and rates together more than absorbed the price rise.
 
-**Payment-to-wage peaked in 2006 and 2021 was far below it**, at 0.188 against
-0.291. Within the 2003-2021 window where wages exist, the payment and the ratio
+**Payment-to-wage peaked in 2006 and 2021 was far below it**, at 0.189 against
+0.294. Within the 2003-2021 window where wages exist, the payment and the ratio
 peak in the *same* year: dividing by pay changes the level of the burden a great
 deal and the timing of its peak not at all.
 
@@ -777,8 +786,8 @@ QCEW ends in 2021, immediately before the largest payment shock in the sample.
 "2005 was less affordable than 2021" is true; the sentence a reader hears is "less
 affordable than today", and 2021 is not today. Rather than assert where 2023
 lands, `post_2021_bracket()` solves for the wage growth that would put 2023 level
-with the 2006 peak: **5.7% a year over 2021-2023**. At zero wage growth the 2023
-ratio is 0.323, well above the peak of 0.289. So the 2006-was-worse reading
+with the 2006 peak: **4.8% a year over 2021-2023**. At zero wage growth the 2023
+ratio is 0.323, well above the peak of 0.294. So the 2006-was-worse reading
 survives only under wage growth at the very top of the plausible range, and
 probably does not survive at all.
 
@@ -804,7 +813,7 @@ was -0.008; recovering the omitted metros moved it a little and changed nothing
 about the conclusion, which is the useful thing to know about it.)
 
 The proxy carries no information about regulatory restrictiveness. Track 4's
-four-fold elasticity contrast is a real difference between metros that build a
+3.6-fold elasticity contrast is a real difference between metros that build a
 lot and metros that do not, and it is **not** a finding about zoning. The
 WRLURI-based split, on 49 metros, cannot distinguish any group's elasticity from
 zero.
@@ -817,20 +826,20 @@ null is about the proxy, not about the index.
 
 ## Track 6: homeownership returns vs 60/40
 
-185 metros, June 2015 to October 2024 (9.4 years), against a monthly-rebalanced
+171 metros, June 2015 to October 2024 (9.4 years), against a monthly-rebalanced
 60/40 US equity/10-year Treasury benchmark from Shiller's series.
 
 | | Annualized |
 |---|---|
 | 60/40 benchmark | **9.8%** |
 | Median unlevered housing (appreciation + net rental yield) | **10.9%** |
-| Median levered owner equity (20% down) | **18.8%** |
-| Metros beating 60/40 unlevered | 72.4% |
-| Metros beating 60/40 levered | 98.4% |
-| P10 to P90, levered | 15.3% to 21.7% |
+| Median levered owner equity (20% down) | **19.0%** |
+| Metros beating 60/40 unlevered | 73.7% |
+| Metros beating 60/40 levered | 98.8% |
+| P10 to P90, levered | 15.5% to 21.8% |
 
 **The asset was ordinary; the leverage was not.** Unlevered housing beat a 60/40
-portfolio by 1.1pp a year in one of the best housing decades on record. The 18.8%
+portfolio by 1.1pp a year in one of the best housing decades on record. The 19.0%
 figure people cite as proof that housing is a great investment is a five-to-one
 levered bet on a single undiversifiable metro, and it works in both directions.
 
@@ -839,8 +848,10 @@ housing *lost* to 60/40 by 0.4pp; for a 2022 buyer it lost by 10.1pp, with only
 0.5% of metros beating the benchmark and one metro underwater at exit after
 selling costs. See the synthesis section.
 
-Spread matters: Boise returned 24.2% and Lafayette, LA returned 4.0%. You do not
-buy the national housing market.
+Spread matters: Boise returned 24.2% and Shreveport, LA returned 7.5%. You do not
+buy the national housing market. (Earlier versions cited Lafayette, LA at 4.0%;
+its record starts after June 2015, so that figure described a later purchase.
+See the corrections under track 12.)
 
 ### The volatility number is not usable, and is pinned so it stays that way
 
@@ -892,7 +903,7 @@ attack.
 ### 2. Independent price cut
 
 Track 2 on the single-family-only ZHVI/ZORI files from a different mirror at a
-different vintage: rho -0.538 vs -0.607, win rate 100% vs 98.4%. Reproduces.
+different vintage: rho -0.534 vs -0.620, win rate 100% vs 98.8%. Reproduces.
 
 ### 3. Placebo
 
@@ -999,6 +1010,181 @@ worth taking seriously rather than explaining away.
 unlike every other source here. It is fetched at runtime, never redistributed,
 and deliberately excluded from `scripts/export_data.py`.
 
+## Track 12: a second rent series and a second income series
+
+Two assumptions carried the crash-era and price-to-income results, and both were
+filed as untestable: that HUD Fair Market Rent growth stands in for market rent
+growth before 2015 (track 8), and that the gap between QCEW mean pay per worker
+and median household income does not vary across metros in a way that matters
+(track 10). A mirror of the Census ACS 1-year tables for median gross rent
+(B25064) and median household income (B19013), 584 CBSAs, 2009-2023 (Census did
+not release 2020), turns both into tests. Both files are pinned by hash like
+every other source.
+
+**ACS is not market rent either.** Gross rent covers sitting tenants and
+includes utilities, and HUD builds FMR partly from ACS data, so this is a second
+series, not ground truth. That is why it is first calibrated against ZORI where
+all three overlap.
+
+### Calibration: how closely do two honest rent series agree?
+
+Over 2015-2019, across 204 metros, cumulative ACS rent growth correlates **0.59**
+with ZORI growth (rank 0.60). Year by year the agreement is much weaker: within a
+year and across metros, annual growth correlates **0.20** (970 metro-years). A
+one-year ACS estimate is a survey sample, and a single year's growth carries
+sampling noise that mostly cancels over five years. So 0.20 is the benchmark for
+what agreement between two genuinely contemporaneous rent series looks like at
+annual frequency in this data.
+
+### FMR growth is rent growth from about three years earlier
+
+<!-- table:track12_lags -->
+| Comparison (annual growth, within year) | Correlation | Metro-years |
+|---|---|---|
+| FMR year t vs ACS year t-0 | -0.04 | 2,212 |
+| FMR year t vs ACS year t-1 | 0.01 | 1,851 |
+| FMR year t vs ACS year t-2 | -0.05 | 1,486 |
+| FMR year t vs ACS year t-3 | 0.32 | 1,121 |
+| Benchmark: ZORI year t vs ACS year t | 0.20 | 970 |
+<!-- endtable -->
+
+Same-year FMR growth is uncorrelated with same-year ACS growth across metros
+(**-0.04**), and so are the one- and two-year lags. At three years the
+correlation jumps to **0.32**, above the ZORI benchmark. Shuffling ACS growth
+across metros within each year 500 times puts the null's 97.5th percentile at
+0.06, and no shuffle reaches 0.32 (p = 0.002, the floor for 500 draws). Over the
+whole 2009-2015 window, where a three-year displacement matters less, cumulative
+growth correlates 0.34 across 362 metros against a null 97.5th percentile of
+0.09.
+
+The likely mechanism is that a fiscal year's FMR is built from survey data a few
+years old and trended forward, which would produce exactly this displacement.
+That explanation fits the evidence; it is not documented here year by year from
+HUD's methodology.
+
+The level bias is small on average and not uniform. FMR grew 1.68% a year over
+2009-2015 against 2.10% for ACS rent, so 0.41pp a year slower, with a
+metro-to-metro standard deviation of 1.37pp; **14.9% of metros** differ by more
+than 2pp a year.
+
+### Track 8 survives the swap
+
+Track 8 shaped each metro's pre-2015 rent from FMR growth. Replacing FMR growth
+after 2009 with ACS growth (FMR is kept for 2006-2009, because ACS 1-year starts
+in 2009; the two are chain-linked at 2009 and anchored to ZORI exactly as before)
+and re-running every crash cohort on the same metros:
+
+<!-- table:track12_rerun -->
+| Cohort | Owner won (FMR) | Owner won (ACS) | Rho (FMR) | Rho (ACS) | 15x gap (FMR) | 15x gap (ACS) |
+|---|---|---|---|---|---|---|
+| 2006-06 | 4.3% | 3.0% | -0.91 | -0.90 | 47% | 50% |
+| 2007-06 | 4.8% | 3.6% | -0.89 | -0.88 | 47% | 41% |
+| 2008-06 | 11.4% | 9.0% | -0.78 | -0.74 | 34% | 36% |
+| 2009-06 | 47.6% | 47.6% | -0.72 | -0.68 | 56% | 57% |
+| 2010-06 | 71.2% | 71.8% | -0.71 | -0.66 | 45% | 42% |
+<!-- endtable -->
+
+The largest shift in any cohort's owner win rate is **2.4 points**, in rank
+correlation 0.05, and in the 15x win-rate gap 6 points. No cohort's majority
+verdict flips and the rule separates winners from losers in every cohort under
+both series. The ACS-shaped history makes the 2006-2008 cohorts slightly worse
+for owners, which is the direction FMR's slower growth predicts.
+
+2006-2009 still rests on FMR growth because nothing reachable covers it.
+Extrapolating each metro's own 2009-2015 ACS-minus-FMR gap back over those years
+moves the 2006 cohort's win rate from 4.3% to 3.0% and its rho from -0.91 to
+-0.89. The observed average bias (0.41pp a year) sits well inside the uniform
+plus or minus 2pp band track 8 stressed.
+
+### The income denominator was not the problem, and the guess about it was wrong
+
+Track 10 guessed that QCEW mean pay grows faster than median household income,
+because wage growth has been top-heavy. Across 366 metros over 2009-2019 the
+opposite held: **ACS median household income grew 2.51% a year against 2.30% for
+QCEW pay**. Only when 2020-2021 are included, the years when low-wage job losses
+inflated average pay, does QCEW pull ahead, by 0.29pp a year. The two growth
+rates correlate 0.52 across metros; the metro-specific gap has a standard
+deviation of 0.73pp, smaller than the 1.15pp drift track 10 used as its stress
+test, and only 1.4% of metros differ by more than 2pp a year.
+
+Rebuilding track 10's panel with ACS income growth after 2009 (QCEW up to 2009,
+chain-linked there, 2020 bridged as the geometric mean of 2019 and 2021), 272
+metros:
+
+| Horizon | Beta, QCEW | Beta, ACS | R², QCEW | R², ACS | R², price only |
+|---|---|---|---|---|---|
+| 3 years | -0.1545 | -0.1575 | 0.131 | 0.123 | 0.111 |
+| 5 years | -0.2179 | -0.2172 | 0.377 | 0.343 | 0.352 |
+
+The slope moves by at most **0.003**. With ACS income the 5-year ratio explains
+*less* than price alone (R² gain -0.009), and the income term's largest
+contribution under either measure is 0.025. Track 10's null now holds with the
+growth-rate objection it named tested directly rather than bounded.
+
+**Could the swap have moved anything?** A null from a test that cannot fail is
+worth nothing, so `swap_power_check()` scrambles the ACS income growth paths
+across metros 100 times and re-runs the 5-year regression. Scrambled denominators
+move the slope by a median 0.0069 (90th percentile 0.0092); the real swap moves
+it by **0.0007**, less than every one of the 100 scrambles. Two things follow. The
+estimator does respond to the denominator's growth path, so the swap was a live
+test. But even a scrambled denominator moves the slope by under 0.01, a few
+percent of the coefficient, which is the same fact as track 10's price-only
+result seen from the other side: this coefficient is mostly about prices.
+
+### What this track does not establish
+
+- **ACS is a comparison series, not truth.** The FMR lag is measured relative to
+  ACS, and HUD's partial use of ACS inputs means the two are not independent.
+- **Sampling error is not corrected.** The pinned mirror carries no margins of
+  error, so annual correlations are attenuated by ACS sampling noise; 0.32 is a
+  lower bound on the lag-3 relationship, and so is the 0.20 benchmark.
+- **2-bedroom FMR only, fiscal years taken from file names.** Both are
+  assumptions carried over from track 8.
+- **2006-2009 remains FMR-shaped.** The extrapolation above is a stress test,
+  not a measurement.
+- **The mirror is third-party.** Census's own API is not reachable from the build
+  environment, so the values were checked for internal consistency (unique
+  metro-years, plausible levels, the ZORI calibration above) but not against
+  Census directly.
+
+## Corrections made alongside track 12
+
+Track 12's loaders and coverage audit surfaced two bugs that had been moving
+published numbers. Both are fixed, and every number above reflects the fix.
+
+**Cohort loops silently re-dated purchases.** Tracks 2, 6, 7 and 8 simulate a
+purchase at a fixed month. When a metro's price or rent record began *after* that
+month, the loop simulated it from its first observed month instead of excluding
+it, so a "2015 buyer" in Lafayette, LA, whose rent record starts in May 2016, was
+really a mid-2016 buyer. The
+2015 cohort carried 14 such metros (185 became 171). Lafayette was the worst 2015
+metro (-10.5% of price) and the worst track 6 return (4.0%) in earlier versions;
+neither number described a June 2015 purchase. A purchase is now simulated only
+when the metro is observed in the purchase month, the coverage audit attributes
+every excluded metro to that rule, and
+`test_cohort_excludes_metros_not_observed_in_the_purchase_month` pins it.
+
+**The CBSA renumbering map had an entry backwards.** It mapped 42200 to 42220,
+but 42200 is Santa Barbara's *current* code and 42220 is Santa Rosa's, so Santa
+Barbara's permits were added to Santa Rosa's and Santa Maria, CA dropped out of
+the crosswalk. The ACS loader's duplicate-key guard caught it. Five retired codes
+that had no mapping at all were added at the same time (North Port-Sarasota under
+two earlier codes, Bloomington IL, Lafayette IN, Crestview-Fort Walton Beach).
+
+**What moved.** Track 2: 185 to 171 metros, rho -0.61 to -0.62, win rate 98.4% to
+98.8%. Track 6: levered equity 18.8% to 19.0%. Track 8, 2006 cohort: 160 to 164
+metros, owner win rate 7.6% to 4.3%, win rate below 15x 57% to 47%, and the
+median below-15x buyer now finishes 7.5% of the price *behind* renting rather
+than 6.2% ahead. Synthesis: the crash-era 15x gap 51 to 46 points. Track 4:
+elasticity 0.74 to 0.71 on 281 metros. The effects of the two fixes are reported
+combined; they were not separated. **No verdict changed.** The 2006 result reads
+more modestly: buying below 15x into the crash did not usually win, it lost far
+less.
+
+Several prose numbers had also drifted from `results/` without being covered by
+`scripts/check_claims.py` (track 4's era split, track 9's breakeven wage growth,
+track 10's price-only R²). They are corrected above and the claims now pin them.
+
 ## Disconnected levers
 
 Four bugs in this repo were parameters that appeared connected and were not, and
@@ -1021,7 +1207,10 @@ The last two were found by writing `src/vintagerisk/levers.py`, which
 perturbs every documented parameter and asserts the output moves. Anything inert
 must be listed with a reason, and an exemption that stops being true is itself
 reported, because a wrong exemption hides a regression behind an approved label.
-Fifteen parameters are audited and all fifteen are connected.
+Sixteen parameters are audited and all sixteen are connected; the sixteenth,
+added with track 12, checks that track 8's rent-history argument actually changes
+the cohort it simulates, since "the result survives a second rent series" is
+what a disconnected wire would also print.
 
 The track 6 bug corrupted no published number: the default assumptions produce a
 carrying cost of exactly 0.026, which is what the constant said. It was latent
@@ -1070,7 +1259,7 @@ rent deduction, in the base case. Post-2017 standard deduction levels make the
 interest deduction irrelevant to most buyers, and modelling it properly needs
 household income the panel does not have. This biases mildly against owning; a
 24% deduction variant is in the sensitivity table and moves the median advantage
-from 73.6% to 82.8% of purchase price.
+from 74.4% to 83.6% of purchase price.
 
 **Carrying costs**: 1.1% property tax, 1.0% maintenance, 0.5% insurance annually,
 all of current value. Every one is a named parameter on `BuyRentAssumptions`, not
@@ -1087,10 +1276,11 @@ matters only for the cross-sectional grouping in track 4.
 
 ## What would change these conclusions
 
-- **Metro income data** would restore the real price-to-income test and let track
-  3 answer the question actually asked.
-- **A pre-2015 rent series** would let track 2 test the 15x rule across regimes
-  instead of within one.
+- **Metro income data** restored the real price-to-income test (track 10, then
+  track 12 with median household income); the null held both times.
+- **A pre-2015 rent series** let track 8 test the 15x rule across regimes; track
+  12 checked it against ACS back to 2009. **Market rent before 2009** is what
+  is still missing.
 - **Transaction-level price data** would fix track 6's volatility problem and
   make a real risk-adjusted comparison possible.
 - **Permit approval timestamps** would restore track 5's original design.

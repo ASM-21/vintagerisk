@@ -24,7 +24,7 @@
       "median_payment_start": 941.6099529576682,
       "median_payment_end": 584.4210162866664,
       "median_pct_change": -0.30906457847619995,
-      "median_price_effect": -90.94194424333207,
+      "median_price_effect": -90.94194424333202,
       "median_rate_effect": -187.40770019680835,
       "median_interaction": 21.611397157475665,
       "median_price_share": 0.3585394561977702,
@@ -37,9 +37,9 @@
       "median_payment_start": 580.7161513056452,
       "median_payment_end": 854.8983546346072,
       "median_pct_change": 0.3952658008407977,
-      "median_price_effect": 362.16817354145337,
+      "median_price_effect": 362.1681735414533,
       "median_rate_effect": -137.7089816207107,
-      "median_interaction": -67.95821848139616,
+      "median_interaction": -67.9582184813961,
       "median_price_share": 1.5688840168285523,
       "metros_where_rate_dominates": 3
     },
@@ -63,7 +63,7 @@
       "median_payment_start": 623.1593295119355,
       "median_payment_end": 1667.3222515011003,
       "median_pct_change": 1.5303920329746514,
-      "median_price_effect": 823.414458786671,
+      "median_price_effect": 823.4144587866712,
       "median_rate_effect": 175.95131708761073,
       "median_interaction": 131.0138205470227,
       "median_price_share": 0.8216760973543075,
@@ -82,12 +82,12 @@
     "pct_change_median": 0.7855467397885741,
     "pct_change_p10_p90": [
       0.6600821763210766,
-      0.9392745476203933
+      0.9392745476203931
     ],
     "largest_increase": [
       {
         "metro": "Naples, FL",
-        "pct_change": 1.23972759723225
+        "pct_change": 1.2397275972322508
       },
       {
         "metro": "Cape Coral, FL",
@@ -95,7 +95,7 @@
       },
       {
         "metro": "North Port, FL",
-        "pct_change": 1.114769894011157
+        "pct_change": 1.1147698940111574
       }
     ],
     "smallest_increase": [
@@ -120,17 +120,17 @@
     "rate_share_median": 0.4138662065634995,
     "rate_share_p10_p90": [
       0.22260553107905456,
-      0.6464074522499964
+      0.6464074522499965
     ],
     "pct_change_median": 0.45907338008846266,
     "pct_change_p10_p90": [
-      0.27310391627906067,
+      0.27310391627906055,
       1.0432643502219883
     ],
     "largest_increase": [
       {
         "metro": "Bakersfield, CA",
-        "pct_change": 1.4217855652560178
+        "pct_change": 1.4217855652560183
       },
       {
         "metro": "Visalia, CA",
@@ -169,100 +169,100 @@
     {
       "episode": "bubble_2003_2006",
       "window": "2003-2006",
-      "n_metros": 175,
-      "ratio_start": 0.2464833382480576,
-      "ratio_end": 0.2984438300715938,
-      "price_effect": 0.0508003246861455,
-      "rate_effect": 0.007604186575713513,
-      "wage_effect": -0.029816668662231594,
-      "wage_offset_share": 0.5105199584420343
+      "n_metros": 176,
+      "ratio_start": 0.24659741084403097,
+      "ratio_end": 0.2986859200875486,
+      "price_effect": 0.05204250235228103,
+      "rate_effect": 0.007611183815684833,
+      "wage_effect": -0.029881127270795053,
+      "wage_offset_share": 0.5009099888087264
     },
     {
       "episode": "crash_2006_2011",
       "window": "2006-2011",
-      "n_metros": 184,
-      "ratio_start": 0.2912233386274894,
-      "ratio_end": 0.15785435312752294,
-      "price_effect": -0.03150125624053777,
-      "rate_effect": -0.05527373695042126,
-      "wage_effect": -0.024399482242115418,
-      "wage_offset_share": -0.2811810332087421
+      "n_metros": 185,
+      "ratio_start": 0.29430547402242896,
+      "ratio_end": 0.15791864343311401,
+      "price_effect": -0.03198575446250071,
+      "rate_effect": -0.055287194528909754,
+      "wage_effect": -0.02443585990446745,
+      "wage_offset_share": -0.27999351674105183
     },
     {
       "episode": "zirp_2011_2019",
       "window": "2011-2019",
-      "n_metros": 194,
-      "ratio_start": 0.1569148300767539,
-      "ratio_end": 0.18280127913239091,
-      "price_effect": 0.060630149605851225,
-      "rate_effect": -0.004991132826777444,
-      "wage_effect": -0.031202117046708652,
-      "wage_offset_share": 0.5607956224424869
+      "n_metros": 195,
+      "ratio_start": 0.1569409371621074,
+      "ratio_end": 0.18354405973990762,
+      "price_effect": 0.060799384503722326,
+      "rate_effect": -0.004997124067183621,
+      "wage_effect": -0.03123709940715305,
+      "wage_offset_share": 0.5597819723213101
     },
     {
       "episode": "tightening_2019_2021",
       "window": "2019-2021",
-      "n_metros": 194,
-      "ratio_start": 0.18280127913239091,
-      "ratio_end": 0.18836291408453656,
-      "price_effect": 0.04086545824548501,
-      "rate_effect": -0.014521081035224662,
-      "wage_effect": -0.021253869491545868,
-      "wage_offset_share": 0.8067706183339997
+      "n_metros": 195,
+      "ratio_start": 0.18354405973990762,
+      "ratio_end": 0.1885892062511693,
+      "price_effect": 0.04109793732255714,
+      "rate_effect": -0.014541540468704733,
+      "wage_effect": -0.021277666523046468,
+      "wage_offset_share": 0.8012256572359446
     },
     {
       "episode": "full_2003_2021",
       "window": "2003-2021",
-      "n_metros": 175,
-      "ratio_start": 0.2464833382480576,
-      "ratio_end": 0.19048335581815248,
-      "price_effect": 0.1421823646876719,
-      "rate_effect": -0.07678978583696654,
-      "wage_effect": -0.11844830039271759,
-      "wage_offset_share": 1.8113416304186625
+      "n_metros": 176,
+      "ratio_start": 0.24659741084403097,
+      "ratio_end": 0.19155233048885353,
+      "price_effect": 0.14238027408429602,
+      "rate_effect": -0.07695267320628052,
+      "wage_effect": -0.11860535971425423,
+      "wage_offset_share": 1.8127725626893212
     }
   ],
   "least_affordable": {
     "worst_year_by_ratio": 2006,
     "worst_year_by_payment": 2006,
-    "ratio_at_worst": 0.2912233386274894,
-    "ratio_2006": 0.2912233386274894,
-    "ratio_2012": 0.14505832520588263,
-    "ratio_2021": 0.18836291408453656,
+    "ratio_at_worst": 0.29430547402242896,
+    "ratio_2006": 0.29430547402242896,
+    "ratio_2012": 0.14542346419687494,
+    "ratio_2021": 0.1885892062511693,
     "series": {
-      "2003": 0.2464833382480576,
-      "2004": 0.2575544196752091,
-      "2005": 0.289171229553829,
-      "2006": 0.2912233386274894,
-      "2007": 0.2751091762390027,
-      "2008": 0.2285305886214783,
-      "2009": 0.2006892134664974,
-      "2010": 0.18434180220017926,
-      "2011": 0.1569148300767539,
-      "2012": 0.14505832520588263,
-      "2013": 0.17575011752766956,
-      "2014": 0.16383776930008218,
-      "2015": 0.16972119547141729,
-      "2016": 0.18141358570365157,
-      "2017": 0.18107831937787647,
-      "2018": 0.2012022969104616,
-      "2019": 0.18280127913239091,
-      "2020": 0.16311431386796219,
-      "2021": 0.18836291408453656
+      "2003": 0.24659741084403097,
+      "2004": 0.2578308848079488,
+      "2005": 0.2898095838712029,
+      "2006": 0.29430547402242896,
+      "2007": 0.2757931937098995,
+      "2008": 0.22860185202131805,
+      "2009": 0.2016342862869135,
+      "2010": 0.1843705720295642,
+      "2011": 0.1569409371621074,
+      "2012": 0.14542346419687494,
+      "2013": 0.17594006583207364,
+      "2014": 0.163880632584472,
+      "2015": 0.16972438594085246,
+      "2016": 0.18143860463138922,
+      "2017": 0.1810903453158674,
+      "2018": 0.20209601014506307,
+      "2019": 0.18354405973990762,
+      "2020": 0.1631240274104743,
+      "2021": 0.1885892062511693
     }
   },
   "post_2021_bracket": {
-    "n_metros": 194,
+    "n_metros": 195,
     "peak_year": 2006,
-    "ratio_at_peak": 0.2912233386274894,
-    "ratio_2021": 0.18836291408453656,
+    "ratio_at_peak": 0.29430547402242896,
+    "ratio_2021": 0.1885892062511693,
     "ratio_2023_bracket": {
-      "wage_growth_0%": 0.3229536090220312,
-      "wage_growth_3%": 0.30441475070414853,
-      "wage_growth_6%": 0.28742756231935845
+      "wage_growth_0%": 0.32310857003928206,
+      "wage_growth_3%": 0.3045608163250844,
+      "wage_growth_6%": 0.28756547707305274
     },
-    "breakeven_wage_growth_vs_peak": 0.05306937486685745,
-    "note": "wages are projected from 2021 because QCEW ends there; the payment side is observed. 2023 matches the 2006 peak only if wages grew about 5.3% a year over 2021-2023, and sits above it for anything slower. So the 2006-was-worse reading holds only under wage growth at the very top of the plausible range."
+    "breakeven_wage_growth_vs_peak": 0.04779197686976876,
+    "note": "wages are projected from 2021 because QCEW ends there; the payment side is observed. 2023 matches the 2006 peak only if wages grew about 4.8% a year over 2021-2023, and sits above it for anything slower. So the 2006-was-worse reading holds only under wage growth at the very top of the plausible range."
   },
   "caveat": "the ratio denominator is QCEW average pay per covered worker, a mean per worker rather than a median per household, so it understates the burden on a typical household"
 }

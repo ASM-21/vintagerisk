@@ -31,12 +31,12 @@ def _load(name):
 def test_t2_heuristic_ranks_but_does_not_decide():
     outcomes = t02.cohort_outcomes()
     stats = t02.heuristic_test(outcomes)
-    assert stats["n_metros"] == 185
+    assert stats["n_metros"] == 171
     # The rule ranks well...
-    assert stats["spearman_rho"] == pytest.approx(-0.607, abs=0.01)
+    assert stats["spearman_rho"] == pytest.approx(-0.620, abs=0.01)
     # ...but barely separates winners from losers, because nearly everyone won.
     assert stats["win_rate_below"] == pytest.approx(1.00, abs=0.01)
-    assert stats["win_rate_at_or_above"] == pytest.approx(0.964, abs=0.01)
+    assert stats["win_rate_at_or_above"] == pytest.approx(0.974, abs=0.01)
     assert stats["overall_win_rate"] > 0.98
 
 
@@ -44,7 +44,7 @@ def test_t2_heuristic_ranks_but_does_not_decide():
 def test_t2_win_rate_collapses_for_the_2022_cohort():
     """The 2015 result is a regime, not a law. This is the number that shows it."""
     grid = t02.start_date_grid().set_index("start")
-    assert grid.loc["2015-06-30", "overall_win_rate"] == pytest.approx(0.979, abs=0.01)
+    assert grid.loc["2015-06-30", "overall_win_rate"] == pytest.approx(0.988, abs=0.01)
     assert grid.loc["2022-06-30", "overall_win_rate"] == pytest.approx(0.149, abs=0.02)
     assert grid.loc["2022-06-30", "median_advantage_pct"] < 0
 
@@ -296,7 +296,7 @@ def test_t8_fmr_level_is_unusable_but_its_ranking_is_not():
 @needs_results
 def test_t8_peak_buyers_lost_overwhelmingly():
     table = {r["cohort"]: r for r in _load("track8_crash_cohorts.json")["crash_cohorts"]}
-    assert table["2006-06"]["owner_win_rate"] == pytest.approx(0.081, abs=0.02)
+    assert table["2006-06"]["owner_win_rate"] == pytest.approx(0.043, abs=0.005)
     assert table["2006-06"]["median_advantage_pct"] < -0.4
     assert table["2010-06"]["owner_win_rate"] > 0.7  # buying the trough worked
 
@@ -305,8 +305,12 @@ def test_t8_peak_buyers_lost_overwhelmingly():
 def test_t8_the_rule_discriminated_enormously_in_the_crash():
     """The correction to track 2: 'ranks but does not decide' was a boom artifact."""
     protection = _load("track8_crash_cohorts.json")["rule_protection_2006"]
-    assert protection["win_rate_below"] == pytest.approx(0.571, abs=0.05)
+    assert protection["win_rate_below"] == pytest.approx(0.467, abs=0.01)
     assert protection["win_rate_at_or_above"] < 0.02
+    # Below 15x was protection, not a win: the median cheap buyer still lost,
+    # but by far less than the median expensive one.
+    assert protection["median_advantage_below"] < 0
+    assert protection["median_advantage_below"] > protection["median_advantage_at_or_above"] + 0.4
     # Cheap metros also fell far less.
     assert protection["median_drawdown_below"] > -0.05
     assert protection["median_drawdown_at_or_above"] < -0.15
@@ -685,7 +689,8 @@ def test_synthesis_cohort_comparison_is_not_a_composition_artifact():
         sets[start] = set(outcomes["metro"])
         rates[start] = outcomes
     common = set.intersection(*sets.values())
-    assert len(common) >= 180
+    # The 2015 cohort is the binding set: 171 metros observed in June 2015.
+    assert len(common) >= 165
     for outcomes in rates.values():
         shared = outcomes[outcomes["metro"].isin(common)]
         assert abs(shared["owner_won"].mean() - outcomes["owner_won"].mean()) < 0.03
@@ -853,3 +858,74 @@ def test_jst_is_excluded_from_exports():
     table_block = export_script.split("TABLES = {")[1].split("}")[0]
     assert "jst" not in table_block.lower()
     assert "case_shiller" not in table_block.lower()
+
+
+# ------------------------------------------------------------------ track 12
+
+
+@needs_results
+def test_t12_fmr_growth_lags_acs_rent_growth_by_three_years():
+    """FMR dated to its fiscal year behaves like rent from about three years earlier."""
+    fmr = _load("track12_second_series.json")["fmr_vs_acs"]
+    by_lag = {r["lag_years"]: r["within_year_corr"] for r in fmr["annual_by_lag"]}
+    assert fmr["best_lag_years"] == 3
+    assert abs(by_lag[0]) < 0.1
+    assert by_lag[3] > 0.25
+    assert by_lag[3] > max(by_lag[0], by_lag[1], by_lag[2]) + 0.2
+
+
+@needs_results
+def test_t12_lag_beats_the_zori_benchmark_and_the_placebo():
+    payload = _load("track12_second_series.json")
+    lag3 = payload["fmr_vs_acs"]["best_lag_corr"]
+    assert lag3 > payload["acs_vs_zori"]["annual_within_year_corr"]
+    placebo = payload["placebo"]["annual_at_best_lag"]
+    assert placebo["observed"] > 3 * placebo["null_p975"]
+    assert placebo["p_value"] < 0.01
+
+
+@needs_results
+def test_t12_track8_survives_a_second_rent_series():
+    rerun = _load("track12_second_series.json")["track8_rerun"]
+    assert rerun["any_majority_flip"] is False
+    assert rerun["rule_still_discriminates_everywhere"] is True
+    assert rerun["max_win_rate_shift"] < 0.05
+    assert rerun["max_rho_shift"] < 0.1
+    for row in rerun["rows"]:
+        assert row["n_metros_fmr"] == row["n_metros_acs"]
+
+
+@needs_results
+def test_t12_income_swap_leaves_the_track10_null_intact():
+    payload = _load("track12_second_series.json")
+    swap = payload["denominator_swap"]
+    assert swap["null_survives"] is True
+    assert swap["max_beta_shift"] < 0.01
+    assert swap["max_r2_gain_acs"] < 0.03
+    # The swap was a live test: scrambling the same denominator moves more.
+    power = payload["swap_power_check"]
+    assert power["share_scrambled_moving_more"] > 0.9
+    assert power["real_swap_shift"] < power["scrambled_shift_median"]
+
+
+@needs_results
+def test_t12_qcew_did_not_outgrow_median_household_income_before_2020():
+    """Track 10's guess about its denominator, tested and found wrong pre-pandemic."""
+    gap = _load("track12_second_series.json")["income_growth_gap"]
+    assert gap["qcew_grew_faster_pre_pandemic"] is False
+    windows = {w["window"]: w for w in gap["windows"]}
+    assert windows["2009-2019"]["qcew_minus_acs"]["mean"] < 0
+    assert windows["2009-2021"]["qcew_minus_acs"]["mean"] > 0
+    assert gap["metro_gap_sd_pre_pandemic"] < gap["track10_stress_sd"]
+
+
+@needs_data
+def test_acs_annual_has_unique_metro_years_and_separates_santa_barbara():
+    """The duplicate guard in ``acs_annual`` is what exposed the backwards
+    Santa Barbara renumbering; pin both the guard's invariant and the fix."""
+    acs = ingest.acs_annual()
+    assert not acs.duplicated(subset=["cbsa", "year"]).any()
+    assert 2020 not in set(acs["year"])
+    assert {42200, 42220} <= set(acs["cbsa"])  # Santa Barbara and Santa Rosa
+    permits = ingest.permits()
+    assert 42200 in set(permits["cbsa"])

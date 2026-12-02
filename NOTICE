@@ -21,6 +21,15 @@ scripts/export_data.py:
     and share-alike. Anything derived from it inherits those terms.
 
 ------------------------------------------------------------------------------
+Source:   US Census Bureau ACS 1-year B25064 median gross rent and B19013 median household income, CBSA, 2009-2023 (no 2020 release)
+Mirror:   github.com/masayakoga5-sketch/STA9750-2025-FALL
+Commit:   0506c01fb1c2eec1c8fd425a89d8c8ff32283bd8
+Terms:    US Government work; public domain
+Files:    2 (692,615 bytes)
+            acs1_gross_rent        <-  data/mp02/B25064_001_cbsa_2009_2023.csv
+            acs1_household_income  <-  data/mp02/B19013_001_cbsa_2009_2023.csv
+
+------------------------------------------------------------------------------
 Source:   US Census Bureau ACS 5-year metro median gross rent and median household income (vintage ~2019)
 Mirror:   github.com/Asyed723/Zoning-and-Rent-Burdens
 Commit:   fa44ad7fd85064b1df6d6a658f74dbe90c1ab9ab

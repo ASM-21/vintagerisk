@@ -13,6 +13,7 @@ so a rerun that moves a coefficient cannot leave a stale claim in the prose.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -47,6 +48,7 @@ from vintagerisk.tracks import t08_crash_cohorts as t08  # noqa: E402
 from vintagerisk.tracks import t09_affordability as t09  # noqa: E402
 from vintagerisk.tracks import t10_price_to_wage as t10  # noqa: E402
 from vintagerisk.tracks import t11_international as t11  # noqa: E402
+from vintagerisk.tracks import t12_second_series as t12  # noqa: E402
 
 RESULTS = ROOT / "results"
 FIGURES = RESULTS / "figures"
@@ -57,6 +59,12 @@ def _write(name: str, payload: dict) -> None:
     path = RESULTS / f"{name}.json"
     path.write_text(json.dumps(payload, indent=2, default=_json_default))
     print(f"  wrote {path.relative_to(ROOT)}")
+    # On GitHub Actions, also echo the payload into the job log as one line.
+    # The results artifact expires and is not readable from every client, while
+    # the log is; anyone reviewing a PR can then recover every number the build
+    # produced, including the ones the prose and tables are checked against.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        print(f"RESULT_JSON {name} " + json.dumps(payload, default=_json_default, separators=(",", ":")))
 
 
 def _json_default(obj):
@@ -282,6 +290,32 @@ def track11() -> dict:
     return payload
 
 
+def track12() -> dict:
+    print("track 12: FMR growth and the wage denominator, tested against ACS 1-year")
+    payload = t12.run()
+    _write("track12_second_series", payload)
+    lags = pd.DataFrame(payload["fmr_vs_acs"]["annual_by_lag"])
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    ax.bar(lags["lag_years"], lags["within_year_corr"], color="#4a6fa5", label="FMR year t vs ACS year t - lag")
+    ax.axhline(
+        payload["acs_vs_zori"]["annual_within_year_corr"],
+        ls="--",
+        color="crimson",
+        lw=1.5,
+        label="ACS vs ZORI, same year (2016-2019)",
+    )
+    ax.axhline(0, lw=1, color="black")
+    ax.set_xlabel("lag, years")
+    ax.set_ylabel("within-year correlation of annual rent growth")
+    ax.set_title("FMR growth matches ACS growth from three years earlier, not the same year")
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES / "track12_fmr_lag.png", dpi=150)
+    plt.close(fig)
+    return payload
+
+
 def specs() -> dict:
     print("specification curves: fragility to analyst choices")
     payload = specification.run()
@@ -323,7 +357,7 @@ def synth() -> dict:
     return payload
 
 
-TRACKS = {"1": track1, "2": track2, "3": track3, "45": track45, "6": track6, "7": track7, "8": track8, "9": track9, "10": track10, "11": track11, "specs": specs, "oos": oos, "synth": synth}
+TRACKS = {"1": track1, "2": track2, "3": track3, "45": track45, "6": track6, "7": track7, "8": track8, "9": track9, "10": track10, "11": track11, "12": track12, "specs": specs, "oos": oos, "synth": synth}
 
 
 def main(argv: list[str]) -> int:

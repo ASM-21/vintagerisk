@@ -210,7 +210,9 @@ def attack_independent_price_cut(start: str = "2015-06-30") -> dict:
     rows = []
     for metro, grp in panel.groupby("metro"):
         held = grp[grp["date"] >= start_ts].sort_values("date")
-        if len(held) < 96:
+        # Same guard as t02.simulate_cohort: a metro whose record begins after
+        # ``start`` cannot be bought at ``start`` and is not in this cohort.
+        if held.empty or held["date"].iloc[0] != start_ts or len(held) < 96:
             continue
         prices = held["median_price"].to_numpy(float)
         rents = held["median_rent"].to_numpy(float)

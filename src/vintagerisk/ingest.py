@@ -20,6 +20,7 @@ import pandas as pd
 from . import property as prop
 from .fetch import fetch
 from .sources import (
+    ACS1_YEARS,
     CASE_SHILLER_METROS,
     FMR_YEARS,
     JST_MIN_YEAR,
@@ -568,9 +569,26 @@ def long_rent_series() -> pd.DataFrame:
     reachable series covers the gap. Everything built on this frame is labelled
     accordingly and is never pooled with ZORI-only results.
     """
-    fmr = fmr_metro()
+    fmr = fmr_metro().rename(columns={"fmr_2br": "shape"})
+    return anchored_rent_history(fmr[["cbsa", "year", "shape"]], "fmr_anchored")
+
+
+def anchored_rent_history(annual: pd.DataFrame, label: str) -> pd.DataFrame:
+    """Splice an annual rent SHAPE onto ZORI, anchored at each metro's splice month.
+
+    ``annual`` holds ``cbsa``, ``year`` and ``shape``: any annual rent-like series
+    whose level is ignored and whose growth is kept. Annual points sit at June
+    30 and are interpolated monthly; each metro's path is rescaled so it meets
+    its own first ZORI month exactly, and ZORI is used from there on. Pre-splice
+    months carry ``rent_source = label``.
+
+    Shared by :func:`long_rent_series` (FMR shape) and track 12 (ACS shape) so
+    that the two rent histories differ ONLY in the series supplying the shape.
+    A second copy of this loop would be exactly the kind of parallel
+    implementation that drifted apart in tracks 2 and 8.
+    """
     xw = crosswalk()[["region_id", "cbsa"]]
-    fmr = fmr.merge(xw, on="cbsa")
+    shaped = annual.merge(xw, on="cbsa")
 
     panel = regular_panel()
     zori = panel.dropna(subset=["median_rent"])[["region_id", "date", "median_rent"]]
@@ -592,14 +610,14 @@ def long_rent_series() -> pd.DataFrame:
 
     labels = panel[["region_id", "metro", "state", "size_rank"]].drop_duplicates("region_id")
     out = []
-    for region_id, grp in fmr.groupby("region_id"):
+    for region_id, grp in shaped.groupby("region_id"):
         if region_id not in anchor.index:
             continue
         splice = anchor_month.loc[region_id]
         months = pd.date_range("2006-01-31", splice, freq="ME")
-        annual = grp.set_index(pd.to_datetime(grp["year"].astype(str) + "-06-30"))["fmr_2br"]
-        annual = annual.sort_index()
-        joined = annual.reindex(annual.index.union(months)).interpolate(method="time")
+        points = grp.set_index(pd.to_datetime(grp["year"].astype(str) + "-06-30"))["shape"]
+        points = points.sort_index()
+        joined = points.reindex(points.index.union(months)).interpolate(method="time")
         path = joined.reindex(months).dropna()
         if splice not in path.index or path.loc[splice] <= 0:
             continue
@@ -613,7 +631,7 @@ def long_rent_series() -> pd.DataFrame:
                     "region_id": region_id,
                     "date": scaled.index,
                     "rent": scaled.to_numpy(float),
-                    "rent_source": "fmr_anchored",
+                    "rent_source": label,
                 }
             )
         )
@@ -673,7 +691,26 @@ _CBSA_RENUMBERED = {
     31100: 31080,  # Los Angeles-Long Beach-Santa Ana -> -Anaheim
     17460: 17410,  # Cleveland-Elyria-Mentor -> Cleveland-Elyria
     26180: 46520,  # Honolulu -> Urban Honolulu
-    42200: 42220,  # Santa Barbara-Santa Maria-Goleta -> Santa Maria-Santa Barbara
+    # Santa Barbara-Santa Maria-Goleta -> Santa Maria-Santa Barbara. This entry
+    # used to read 42200 -> 42220, which is backwards: 42200 IS the current
+    # Santa Barbara code and 42220 is Santa Rosa, so it folded Santa Barbara's
+    # permits into Santa Rosa's (2016: 842 + 919) and removed Santa Maria, CA
+    # from the crosswalk entirely. Both metros rank outside the top 100, so the
+    # coverage audit never saw it; track 12's duplicate-key guard did, because
+    # ACS carries both codes in the same year.
+    42060: 42200,
+    # Four more retired codes, found when track 12 asked why North Port (a top-
+    # 100 metro) had no 2009 ACS row. HUD keeps the old Bloomington and
+    # Lafayette codes in every FMR vintage, so the QCEW county map inherited
+    # them and both metros failed the wage join. North Port carried three codes
+    # in ten FMR vintages (42260, then 14600, then 35840), so its FMR history
+    # began in 2011 and track 8 simulated it as a 2011 purchase in the "2006"
+    # cohort. Fort Walton Beach swapped its title order and code in 2011.
+    42260: 35840,  # Sarasota-Bradenton-Venice -> North Port-Sarasota-Bradenton
+    14600: 35840,  # Bradenton-Sarasota-Venice -> North Port-Sarasota-Bradenton
+    14060: 14010,  # Bloomington-Normal, IL -> Bloomington, IL
+    29140: 29200,  # Lafayette, IN -> Lafayette-West Lafayette, IN
+    23020: 18880,  # Fort Walton Beach-Crestview-Destin -> Crestview-Fort Walton Beach-Destin
     19380: 19430,  # Dayton -> Dayton-Kettering
 }
 
@@ -776,6 +813,54 @@ def qcew_metro() -> pd.DataFrame:
     return out[["cbsa", "year", "avg_annual_wage", "employment", "n_counties"]].sort_values(
         ["cbsa", "year"]
     )
+
+
+@functools.lru_cache(maxsize=1)
+def acs_annual() -> pd.DataFrame:
+    """ACS 1-year metro median gross rent and median household income, 2009-2023.
+
+    One row per CBSA and survey year, nominal dollars of that year. This is the
+    annual counterpart of :func:`acs_metro`'s single 5-year snapshot, and it is
+    what lets track 12 do the two things the ROADMAP said could not be done:
+    test FMR's growth against a second pre-2015 rent series, and swap a median
+    household income into track 10's denominator.
+
+    WHAT IT IS AND IS NOT. ACS gross rent is contract rent plus utilities over
+    the whole occupied rental stock, sitting tenants included, so it moves more
+    slowly than an asking-rent index like ZORI. 1-year estimates exist only for
+    areas above 65,000 people and carry sampling error, which is largest for
+    small metros and in year-on-year changes. Track 12 benchmarks it against
+    ZORI where both exist before using it as a yardstick anywhere else.
+
+    2020 IS ABSENT UPSTREAM (no standard 1-year release), and is never filled
+    here; tracks that need a continuous path bridge it themselves and say so.
+    Pre-2013 vintages use the older CBSA numbering, so the same renumbering map
+    as every other CBSA-keyed source is applied before anything is joined.
+    """
+    def _one(key: str, column: str, value_name: str) -> pd.DataFrame:
+        raw = pd.read_csv(fetch(key), dtype={"GEOID": str}, encoding="latin-1")
+        frame = pd.DataFrame(
+            {
+                "cbsa": pd.to_numeric(raw["GEOID"], errors="coerce"),
+                "year": pd.to_numeric(raw["year"], errors="coerce"),
+                value_name: pd.to_numeric(raw[column], errors="coerce"),
+            }
+        ).dropna()
+        frame = frame[frame[value_name] > 0].astype({"cbsa": "int64", "year": "int64"})
+        frame["cbsa"] = frame["cbsa"].replace(_CBSA_RENUMBERED)
+        # A renumbered code can collide with its successor in no vintage here,
+        # but enforce the invariant rather than trusting it.
+        if frame.duplicated(subset=["cbsa", "year"]).any():  # pragma: no cover
+            raise ValueError(f"{key}: duplicate (cbsa, year) rows after renumbering")
+        return frame
+
+    rent = _one("acs1_gross_rent", "B25064_001", "acs1_gross_rent")
+    income = _one("acs1_household_income", "B19013_001", "acs1_household_income")
+    out = rent.merge(income, on=["cbsa", "year"], how="outer")
+    unexpected = set(out["year"]) - set(ACS1_YEARS)
+    if unexpected:
+        raise ValueError(f"acs_annual: unexpected survey years {sorted(unexpected)}")
+    return out.sort_values(["cbsa", "year"]).reset_index(drop=True)
 
 
 @functools.lru_cache(maxsize=1)

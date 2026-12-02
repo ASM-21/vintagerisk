@@ -1,0 +1,290 @@
+{
+  "sources": "ACS 1-year B25064 (median gross rent) and B19013 (median household income), CBSA, 2009-2023 (no 2020)",
+  "acs_coverage": {
+    "n_cbsa": 584,
+    "years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2021,
+      2022,
+      2023
+    ]
+  },
+  "acs_vs_zori": {
+    "window": "2015-2019",
+    "n_metros": 204,
+    "cumulative_growth_corr": 0.5928419445371708,
+    "cumulative_growth_rank_corr": 0.5977816955784471,
+    "mean_acs_growth": 0.0322724779849111,
+    "mean_zori_growth": 0.040641873154017634,
+    "annual_within_year_corr": 0.19851502026622983,
+    "n_annual_pairs": 970
+  },
+  "fmr_vs_acs": {
+    "window": "2009-2015",
+    "n_metros": 362,
+    "cumulative_growth_corr": 0.34052143751081104,
+    "cumulative_growth_rank_corr": 0.26135201726227064,
+    "mean_fmr_growth": 0.016845849680538722,
+    "mean_acs_growth": 0.0209717887573193,
+    "acs_minus_fmr_growth": {
+      "mean": 0.004125939076780579,
+      "sd": 0.01366340704553255,
+      "p10": -0.013145940170040215,
+      "p90": 0.01901391689488447,
+      "share_beyond_2pp": 0.14917127071823205
+    },
+    "annual_by_lag": [
+      {
+        "lag_years": 0,
+        "n_pairs": 2212,
+        "within_year_corr": -0.04472344360780229
+      },
+      {
+        "lag_years": 1,
+        "n_pairs": 1851,
+        "within_year_corr": 0.012365080305392353
+      },
+      {
+        "lag_years": 2,
+        "n_pairs": 1486,
+        "within_year_corr": -0.05381692243032998
+      },
+      {
+        "lag_years": 3,
+        "n_pairs": 1121,
+        "within_year_corr": 0.318346930418908
+      }
+    ],
+    "best_lag_years": 3,
+    "best_lag_corr": 0.318346930418908,
+    "contemporaneous_annual_corr": -0.04472344360780229
+  },
+  "placebo": {
+    "n_permutations": 500,
+    "cumulative": {
+      "observed": 0.34052143751081104,
+      "null_p975": 0.08947198999593187,
+      "p_value": 0.001996007984031936
+    },
+    "annual_at_best_lag": {
+      "lag_years": 3,
+      "observed": 0.318346930418908,
+      "null_p975": 0.05963855277430001,
+      "p_value": 0.001996007984031936
+    }
+  },
+  "track8_rerun": {
+    "n_common_metros": 207,
+    "rows": [
+      {
+        "cohort": "2006-06",
+        "n_metros_fmr": 164,
+        "n_metros_acs": 164,
+        "owner_win_rate_fmr": 0.042682926829268296,
+        "owner_win_rate_acs": 0.03048780487804878,
+        "rho_multiple_vs_outcome_fmr": -0.9107015085767141,
+        "rho_multiple_vs_outcome_acs": -0.903709547971107,
+        "win_rate_below_15x_fmr": 0.4666666666666667,
+        "win_rate_below_15x_acs": 0.5,
+        "win_rate_at_or_above_15x_fmr": 0.0,
+        "win_rate_at_or_above_15x_acs": 0.0,
+        "median_advantage_pct_fmr": -0.5951990578128852,
+        "median_advantage_pct_acs": -0.6068841983548469,
+        "discrimination_gap_fmr": 0.4666666666666667,
+        "discrimination_gap_acs": 0.5
+      },
+      {
+        "cohort": "2007-06",
+        "n_metros_fmr": 165,
+        "n_metros_acs": 165,
+        "owner_win_rate_fmr": 0.048484848484848485,
+        "owner_win_rate_acs": 0.03636363636363636,
+        "rho_multiple_vs_outcome_fmr": -0.8946437635241633,
+        "rho_multiple_vs_outcome_acs": -0.8776774503780089,
+        "win_rate_below_15x_fmr": 0.47058823529411764,
+        "win_rate_below_15x_acs": 0.4166666666666667,
+        "win_rate_at_or_above_15x_fmr": 0.0,
+        "win_rate_at_or_above_15x_acs": 0.006535947712418301,
+        "median_advantage_pct_fmr": -0.5436509373670371,
+        "median_advantage_pct_acs": -0.5599732503943059,
+        "discrimination_gap_fmr": 0.47058823529411764,
+        "discrimination_gap_acs": 0.4101307189542484
+      },
+      {
+        "cohort": "2008-06",
+        "n_metros_fmr": 167,
+        "n_metros_acs": 167,
+        "owner_win_rate_fmr": 0.11377245508982035,
+        "owner_win_rate_acs": 0.08982035928143713,
+        "rho_multiple_vs_outcome_fmr": -0.7795845486307936,
+        "rho_multiple_vs_outcome_acs": -0.7427520174796706,
+        "win_rate_below_15x_fmr": 0.38235294117647056,
+        "win_rate_below_15x_acs": 0.39285714285714285,
+        "win_rate_at_or_above_15x_fmr": 0.045112781954887216,
+        "win_rate_at_or_above_15x_acs": 0.02877697841726619,
+        "median_advantage_pct_fmr": -0.3374657270845186,
+        "median_advantage_pct_acs": -0.3580602928218981,
+        "discrimination_gap_fmr": 0.33724015922158335,
+        "discrimination_gap_acs": 0.3640801644398767
+      },
+      {
+        "cohort": "2009-06",
+        "n_metros_fmr": 170,
+        "n_metros_acs": 170,
+        "owner_win_rate_fmr": 0.4764705882352941,
+        "owner_win_rate_acs": 0.4764705882352941,
+        "rho_multiple_vs_outcome_fmr": -0.7249723682683911,
+        "rho_multiple_vs_outcome_acs": -0.67842892996501,
+        "win_rate_below_15x_fmr": 0.782051282051282,
+        "win_rate_below_15x_acs": 0.847457627118644,
+        "win_rate_at_or_above_15x_fmr": 0.21739130434782608,
+        "win_rate_at_or_above_15x_acs": 0.27927927927927926,
+        "median_advantage_pct_fmr": -0.02920786069840786,
+        "median_advantage_pct_acs": -0.025785762891613537,
+        "discrimination_gap_fmr": 0.564659977703456,
+        "discrimination_gap_acs": 0.5681783478393647
+      },
+      {
+        "cohort": "2010-06",
+        "n_metros_fmr": 170,
+        "n_metros_acs": 170,
+        "owner_win_rate_fmr": 0.711764705882353,
+        "owner_win_rate_acs": 0.7176470588235294,
+        "rho_multiple_vs_outcome_fmr": -0.7148625130525584,
+        "rho_multiple_vs_outcome_acs": -0.664872588711598,
+        "win_rate_below_15x_fmr": 0.9310344827586207,
+        "win_rate_below_15x_acs": 0.958904109589041,
+        "win_rate_at_or_above_15x_fmr": 0.4819277108433735,
+        "win_rate_at_or_above_15x_acs": 0.5360824742268041,
+        "median_advantage_pct_fmr": 0.172608805638296,
+        "median_advantage_pct_acs": 0.1650963601637926,
+        "discrimination_gap_fmr": 0.44910677191524717,
+        "discrimination_gap_acs": 0.42282163536223694
+      }
+    ],
+    "max_win_rate_shift": 0.023952095808383228,
+    "max_rho_shift": 0.04998992434096039,
+    "max_discrimination_gap_shift": 0.06045751633986923,
+    "any_majority_flip": false,
+    "rule_still_discriminates_everywhere": true
+  },
+  "track8_metro_specific_stress": {
+    "cohort": "2006-06",
+    "gap_sd": 0.01366340704553255,
+    "as_published": {
+      "n_metros": 164,
+      "owner_win_rate": 0.042682926829268296,
+      "rho_multiple_vs_outcome": -0.9107015085767141,
+      "win_rate_below_15x": 0.4666666666666667,
+      "win_rate_at_or_above_15x": 0.0
+    },
+    "metro_specific_correction": {
+      "n_metros": 164,
+      "owner_win_rate": 0.03048780487804878,
+      "rho_multiple_vs_outcome": -0.8929685905894195,
+      "win_rate_below_15x": 0.5,
+      "win_rate_at_or_above_15x": 0.0
+    },
+    "rho_shift": 0.017732917987294594,
+    "win_rate_shift": 0.012195121951219516,
+    "assumption": "each metro's 2009-2015 ACS-minus-FMR growth gap is extrapolated to 2006-2009"
+  },
+  "income_growth_gap": {
+    "windows": [
+      {
+        "window": "2009-2019",
+        "n_metros": 366,
+        "mean_qcew_growth": 0.022988599606803144,
+        "mean_acs_income_growth": 0.025067729625649213,
+        "growth_corr": 0.5214224055906682,
+        "qcew_minus_acs": {
+          "mean": -0.0020791300188460673,
+          "sd": 0.007264093667735697,
+          "p10": -0.011224192420234166,
+          "p90": 0.006982513674768683,
+          "share_beyond_2pp": 0.01366120218579235
+        }
+      },
+      {
+        "window": "2009-2021",
+        "n_metros": 366,
+        "mean_qcew_growth": 0.028640471433106024,
+        "mean_acs_income_growth": 0.025695539876782896,
+        "growth_corr": 0.5489326209485266,
+        "qcew_minus_acs": {
+          "mean": 0.0029449315563231273,
+          "sd": 0.006268948099276525,
+          "p10": -0.004248182766878862,
+          "p90": 0.010140222622287217,
+          "share_beyond_2pp": 0.01912568306010929
+        }
+      }
+    ],
+    "qcew_grew_faster_pre_pandemic": false,
+    "metro_gap_sd_pre_pandemic": 0.007264093667735697,
+    "track10_stress_sd": 0.011547005383792516
+  },
+  "denominator_swap": {
+    "rows": [
+      {
+        "horizon_years": 3,
+        "n_observations": 3431,
+        "n_metros": 272,
+        "beta_qcew": -0.15447321700309963,
+        "beta_acs": -0.15751389132683344,
+        "beta_acs_ci": [
+          -0.1749867455572417,
+          -0.13962479914570003
+        ],
+        "beta_price_only": -0.13415734761927955,
+        "r2_qcew": 0.1310879626714273,
+        "r2_acs": 0.12262702133520831,
+        "r2_price_only": 0.1108419763718328,
+        "r2_gain_qcew": 0.02024598629959451,
+        "r2_gain_acs": 0.011785044963375513,
+        "beta_shift": 0.0030406743237338107
+      },
+      {
+        "horizon_years": 5,
+        "n_observations": 2887,
+        "n_metros": 272,
+        "beta_qcew": -0.2179079262726597,
+        "beta_acs": -0.21722144839973764,
+        "beta_acs_ci": [
+          -0.23090355835784393,
+          -0.2013075739940527
+        ],
+        "beta_price_only": -0.20203062267904126,
+        "r2_qcew": 0.3769444576006724,
+        "r2_acs": 0.3428371783785692,
+        "r2_price_only": 0.3522123989593896,
+        "r2_gain_qcew": 0.024732058641282806,
+        "r2_gain_acs": -0.00937522058082041,
+        "beta_shift": 0.0006864778729220589
+      }
+    ],
+    "max_beta_shift": 0.0030406743237338107,
+    "max_r2_gain_acs": 0.011785044963375513,
+    "null_survives": true
+  },
+  "swap_power_check": {
+    "horizon_years": 5,
+    "baseline_beta": -0.2179079262726597,
+    "real_swap_shift": 0.0006864778729220589,
+    "scrambled_shift_median": 0.006872656708371144,
+    "scrambled_shift_p90": 0.009237406953618193,
+    "share_scrambled_moving_more": 1.0,
+    "n_permutations": 100
+  },
+  "caveat": "ACS gross rent covers sitting tenants and includes utilities, and HUD builds FMR partly from ACS data; ACS is a second series, not market rent"
+}

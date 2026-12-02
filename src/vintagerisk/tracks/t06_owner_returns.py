@@ -66,7 +66,9 @@ def metro_returns(
     rows = []
     for metro, grp in panel.groupby("metro"):
         held = grp[grp["date"] >= start_ts].sort_values("date")
-        if len(held) < min_months:
+        # Same guard as t02.simulate_cohort: a metro whose record begins after
+        # ``start`` cannot be bought at ``start`` and is not in this cohort.
+        if held.empty or held["date"].iloc[0] != start_ts or len(held) < min_months:
             continue
         price = held["median_price"].to_numpy(float)
         rent = held["median_rent"].to_numpy(float)

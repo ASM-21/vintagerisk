@@ -143,6 +143,56 @@ def track8_cohorts() -> str:
     )
 
 
+def track12_rerun() -> str:
+    data = _load("track12_second_series.json")["track8_rerun"]["rows"]
+    rows = []
+    for entry in data:
+        rows.append(
+            [
+                entry["cohort"],
+                _fmt(entry["owner_win_rate_fmr"], "pct1"),
+                _fmt(entry["owner_win_rate_acs"], "pct1"),
+                _fmt(entry["rho_multiple_vs_outcome_fmr"], "f2"),
+                _fmt(entry["rho_multiple_vs_outcome_acs"], "f2"),
+                _fmt(entry["discrimination_gap_fmr"], "pct0"),
+                _fmt(entry["discrimination_gap_acs"], "pct0"),
+            ]
+        )
+    return _table(
+        [
+            "Cohort",
+            "Owner won (FMR)",
+            "Owner won (ACS)",
+            "Rho (FMR)",
+            "Rho (ACS)",
+            "15x gap (FMR)",
+            "15x gap (ACS)",
+        ],
+        rows,
+    )
+
+
+def track12_lags() -> str:
+    payload = _load("track12_second_series.json")
+    rows = [
+        [
+            f"FMR year t vs ACS year t-{entry['lag_years']}",
+            _fmt(entry["within_year_corr"], "f2"),
+            _fmt(entry["n_pairs"], "int"),
+        ]
+        for entry in payload["fmr_vs_acs"]["annual_by_lag"]
+    ]
+    zori = payload["acs_vs_zori"]
+    rows.append(
+        [
+            "Benchmark: ZORI year t vs ACS year t",
+            _fmt(zori["annual_within_year_corr"], "f2"),
+            _fmt(zori["n_annual_pairs"], "int"),
+        ]
+    )
+    return _table(["Comparison (annual growth, within year)", "Correlation", "Metro-years"], rows)
+
+
 def composition() -> str:
     data = _load("synthesis.json")["composition_robustness"]["rows"]
     rows = []
@@ -179,6 +229,8 @@ GENERATORS = {
     "track9_ratio": track9_ratio,
     "track10_headline": track10_headline,
     "track8_cohorts": track8_cohorts,
+    "track12_rerun": track12_rerun,
+    "track12_lags": track12_lags,
     "track3_horizons": track3_horizons,
     "composition": composition,
 }

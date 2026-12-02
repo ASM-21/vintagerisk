@@ -160,6 +160,15 @@ def simulate_cohort(
     rows = []
     for metro, grp in frame.groupby("metro"):
         held = grp[grp["date"] >= start].sort_values("date")
+        # The purchase month itself must be observed. Without this check a metro
+        # whose price or rent record begins AFTER the cohort date was silently
+        # simulated from its first available month instead: North Port entered
+        # the "2006" crash cohort as a June 2011 purchase, and seven other late
+        # starters joined it. Later buyers did better, so the error inflated the
+        # 2006 owner win rate. A metro that cannot be bought at ``start`` is not
+        # in that cohort.
+        if held.empty or held["date"].iloc[0] != start:
+            continue
         if max_months is not None:
             held = held.head(max_months)
         if len(held) < min_months:
@@ -190,7 +199,26 @@ def simulate_cohort(
                 "owner_won": bool(sim["advantage"].iloc[-1] > 0),
             }
         )
+    if not rows:
+        return pd.DataFrame(columns=_COHORT_COLUMNS)
     return pd.DataFrame(rows).sort_values("price_to_rent_at_purchase").reset_index(drop=True)
+
+
+_COHORT_COLUMNS = [
+    "metro",
+    "size_rank",
+    "months_held",
+    "price_to_rent_at_purchase",
+    "price_at_purchase",
+    "price_drawdown",
+    "price_cagr",
+    "rent_cagr",
+    "breakeven_month",
+    "months_underwater",
+    "final_advantage",
+    "final_advantage_pct_of_price",
+    "owner_won",
+]
 
 
 def _metro_series(panel: pd.DataFrame) -> dict[str, pd.DataFrame]:
