@@ -1,5 +1,7 @@
 # vintagerisk
 
+**Rule tested:** In housing, picking the right metro is what matters. **Verdict: Fails.**
+
 **What survives when US housing folk wisdom is tested against public data.**
 
 Twelve tracks, each answering one falsifiable question, on a 217,800-row
