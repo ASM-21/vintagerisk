@@ -1,5 +1,7 @@
 # vintagerisk
 
+[![DOI](https://zenodo.org/badge/1422661477.svg)](https://zenodo.org/badge/latest-doi/1422661477)
+
 **Rule tested:** In housing, picking the right metro is what matters. **Verdict: Fails.**
 
 **What survives when US housing folk wisdom is tested against public data.**
