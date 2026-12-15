@@ -10,8 +10,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -27,7 +27,7 @@ jobs:
         run: pytest tests/test_schema.py tests/test_methods.py -q
 
       - name: Cache upstream sources
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: data/cache
           key: sources-${{ hashFiles('src/vintagerisk/sources.py') }}
@@ -55,7 +55,7 @@ jobs:
           python scripts/metro.py "Austin, TX" > /dev/null
           python scripts/export_data.py > /dev/null
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results
