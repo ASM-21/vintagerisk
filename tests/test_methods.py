@@ -183,3 +183,30 @@ def test_anchored_rent_history_keeps_growth_and_meets_the_anchor(monkeypatch):
     assert pre.loc["2010-06-30"] / pre.loc["2009-06-30"] == pytest.approx(1.03, rel=1e-9)
     # The month before the splice sits one month of 3%/yr growth below ZORI.
     assert pre.iloc[-1] < 1500.0 and pre.iloc[-1] > 1500.0 / 1.03
+
+
+def test_permit_text_parser_closes_its_file(tmp_path):
+    """The Census permit parser once iterated over a bare open() and left one
+    file handle per year to the garbage collector (a ResourceWarning per
+    file). Parse a two-row sample and require no ResourceWarning."""
+    import gc
+    import warnings
+
+    from vintagerisk import ingest
+
+    sample = tmp_path / "permits_sample.txt"
+    sample.write_text(
+        "CSA CBSA  Name                                   Total 1 Unit 2 Units   Units  or more  or more\n"
+        "\n"
+        "999 10180 Abilene, TX                             306     292      14       0       0       0\n"
+        "184 10420 Akron, OH                             1,690     666       0       8      16       1\n",
+        encoding="latin-1",
+    )
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", ResourceWarning)
+        df = ingest._permits_txt(sample)
+        gc.collect()
+    assert not [w for w in caught if issubclass(w.category, ResourceWarning)]
+    assert df["cbsa"].tolist() == [10180, 10420]
+    assert df["total"].tolist() == [306, 1690]
+    assert df["name"].tolist() == ["Abilene, TX", "Akron, OH"]

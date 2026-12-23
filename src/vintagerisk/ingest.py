@@ -218,13 +218,14 @@ _PERMIT_COLS = ["total", "units_1", "units_2", "units_3_4", "units_5plus", "stru
 
 def _permits_txt(path) -> pd.DataFrame:
     rows = []
-    for line in open(path, encoding="latin-1"):
-        m = _PERMIT_TXT.match(line.rstrip("\n"))
-        if not m:
-            continue
-        vals = [int(v.replace(",", "")) for v in m.groups()[3:]]
-        fields = [int(m.group(2)), m.group(3).strip(), *vals]
-        rows.append(dict(zip(["cbsa", "name", *_PERMIT_COLS], fields, strict=True)))
+    with open(path, encoding="latin-1") as fh:
+        for line in fh:
+            m = _PERMIT_TXT.match(line.rstrip("\n"))
+            if not m:
+                continue
+            vals = [int(v.replace(",", "")) for v in m.groups()[3:]]
+            fields = [int(m.group(2)), m.group(3).strip(), *vals]
+            rows.append(dict(zip(["cbsa", "name", *_PERMIT_COLS], fields, strict=True)))
     return pd.DataFrame(rows)
 
 

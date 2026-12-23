@@ -57,7 +57,7 @@ def test_regular_panel_does_not_extrapolate_past_observed_range():
     for col in ("median_price", "median_rent"):
         a = raw.dropna(subset=[col]).groupby("region_id")["date"].agg(["min", "max"])
         b = regular.dropna(subset=[col]).groupby("region_id")["date"].agg(["min", "max"])
-        joined = a.join(b, lsuffix="_raw", rsuffix="_reg")
+        joined = a.merge(b, how="left", left_index=True, right_index=True, suffixes=("_raw", "_reg"))
         assert (joined["min_raw"] == joined["min_reg"]).all()
         assert (joined["max_raw"] == joined["max_reg"]).all()
 

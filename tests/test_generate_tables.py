@@ -87,3 +87,24 @@ def test_every_generator_has_a_marker_in_findings():
     text = (ROOT / "FINDINGS.md").read_text()
     markers = set(re.findall(r"<!-- table:(\w+) -->", text))
     assert set(gt.GENERATORS) == markers
+
+
+def test_every_figure_build_all_draws_is_committed():
+    """build_all.py drew track 12's figure but it was never committed, so
+    results/figures on GitHub silently lacked it. Every savefig target must be
+    tracked."""
+    import re
+    import shutil
+    import subprocess
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    if shutil.which("git") is None or not (root / ".git").exists():
+        pytest.skip("not a git checkout")
+    drawn = set(re.findall(r'savefig\(FIGURES / "([^"]+)"', (root / "scripts" / "build_all.py").read_text()))
+    assert drawn, "found no savefig calls; the pattern needs updating"
+    tracked = subprocess.run(
+        ["git", "ls-files", "results/figures"], cwd=root, capture_output=True, text=True, check=True
+    ).stdout.split()
+    missing = sorted(drawn - {Path(p).name for p in tracked})
+    assert not missing, f"figures drawn by build_all.py but not committed: {missing}"
