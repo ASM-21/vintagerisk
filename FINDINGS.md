@@ -335,7 +335,7 @@ times larger.
 ### The 3-year momentum result is a composition artifact
 
 Zillow's metro coverage doubles across the sample, from 444 metros with a price
-in 2000 to 894 by 2016. Because track 3 requires ten years of history before it
+in 2000 to 893 by 2016. Because track 3 requires ten years of history before it
 will use an observation, a metro that entered in 2008 contributes only to later
 years, so the share of observations from late entrants climbs from **0% in 2009
 to 31% in 2021**. Sample composition and calendar era are mechanically entangled.
@@ -454,7 +454,7 @@ labels by the other one. It now matches against every title a CBSA has carried.
 **A fixed splice month excluded late-starting rent series.** The FMR-to-ZORI
 splice anchored every metro at 2015-01, but ZORI begins at different dates:
 Springfield in 2015-02, Syracuse in 2016-01. Anchoring each metro at its own
-first ZORI month recovered 12 metros; those whose rent record begins after FMR
+first ZORI month recovered 10 metros; those whose rent record begins after FMR
 ends are now excluded explicitly rather than by an unnoticed inner join.
 
 ### The audit that now prevents the next one
