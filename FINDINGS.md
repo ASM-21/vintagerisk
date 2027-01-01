@@ -81,7 +81,7 @@ from choices the author liked measures self-consistency rather than robustness.
 |---|---|---|---|
 | Track 3: 10-year reversion | 36 | **50%** | -0.069 to +0.010 |
 | Track 3, on the justified measure | 18 | **100%** | -0.069 to -0.044 |
-| Track 10: 5-year price-to-wage reversion | 36 | **100%** | -0.234 to -0.061 |
+| Track 10: 5-year price-to-wage reversion | 36 | **100%** | -0.235 to -0.061 |
 
 **One choice carries the entire track 3 failure.** The measure moves the mean
 coefficient by 0.057; every other setting moves it by at most 0.005. Using the
@@ -295,9 +295,9 @@ price-to-rent version reported as suggestive only.
 
 **The substitute does not stand in for what it replaced.** A single ACS income
 cross-section later turned out to be reachable, which made the substitution
-checkable rather than merely declared. Across 335 metros at end-2019, the
+checkable rather than merely declared. Across 337 metros at end-2019, the
 trend-stretch measure correlates with price-to-income at **rho = 0.18**
-(p = 0.0008). The p-value is small because n is large, not because the measures
+(p = 0.0007). The p-value is small because n is large, not because the measures
 agree: they rank metros nearly independently.
 
 So track 3's result is evidence about *deviation from a metro's own price
@@ -327,14 +327,6 @@ it roughly halves and its interval crosses zero once the sample is restricted to
 metros present throughout the panel. See "the momentum result is a composition
 artifact" below.
 
-<!-- table:track3_horizons -->
-| Horizon | Beta per log point | 95% CI | R² | n |
-|---|---|---|---|---|
-| 3 years | +0.0377 | [+0.020, +0.061] | 0.015 | 45,249 |
-| 5 years | +0.0056 | [-0.014, +0.026] | 0.000 | 36,246 |
-| 10 years | -0.0605 | [-0.073, -0.047] | 0.096 | 16,404 |
-<!-- endtable -->
-
 **This explains almost nothing.** R² is 1.5% at the horizon where the folk claim
 is loudest. "Priced out" is not a useless signal, it is a signal that moves
 expected returns by fractions of a percentage point against a residual dozens of
@@ -354,7 +346,7 @@ Restricting to metros present from the start:
 |---|---|---|---|
 | 3 years | +0.038 [+0.020, +0.061] | **+0.020 [-0.000, +0.042]** | no |
 | 5 years | +0.006 | -0.009 | yes (null either way) |
-| 10 years | -0.061 [-0.074, -0.048] | **-0.064 [-0.076, -0.052]** | yes |
+| 10 years | -0.061 [-0.074, -0.047] | **-0.064 [-0.076, -0.052]** | yes |
 
 Splitting further separates entry timing from metro size, which are correlated:
 
@@ -418,7 +410,7 @@ re-derived later and mistaken for evidence.
 per capita from the Census Building Permits Survey, which is the supply variable
 vacancy was proxying for.
 
-209 metros, 2015-2023, metro and year fixed effects, metro-block bootstrap.
+281 metros, 2015-2023, metro and year fixed effects, metro-block bootstrap.
 
 **A 1pp increase in last year's price growth predicts 0.71% more permits per
 capita**, across 281 metros. This one is robust to panel composition: on the 246
@@ -481,7 +473,7 @@ missing looks exactly like a frame without it.
 
 It was not innocuous. Falling back to QCEW covered employment as the denominator
 where population is missing **recovers 71 metros** and moves the elasticity from
-0.815 down to **0.718**, a 13% overstatement in the previously published figure.
+0.819 down to **0.712**, a 15% overstatement in the previously published figure.
 Because a time-invariant denominator is absorbed by the metro fixed effects
 anyway, this is purely a sample-coverage fix rather than a change of measure.
 
@@ -503,19 +495,20 @@ permits per capita, controlling for lagged price growth:
 
 | Specification | Permits coefficient | 95% CI |
 |---|---|---|
-| No demand control | -0.0028 | [-0.008, +0.005] |
-| With demand control | **-0.0032** | [-0.010, +0.004] |
+| No demand control | -0.0047 | [-0.010, +0.002] |
+| With demand control | **-0.0048** | [-0.011, +0.001] |
 
-Within-R² of 0.5%. The confounding correction is tiny (-0.0004), which is itself
-informative: at annual frequency over 2015-2020, permits and lagged price growth
-are less entangled than the standard story assumes.
+Within-R² of 0.9% (0.5% without the control). The confounding correction is
+tiny (-0.0001), which is itself informative: at annual frequency over
+2015-2020, permits and lagged price growth are less entangled than the standard
+story assumes.
 
 This is a null result on a short window, not evidence that supply does not
 matter.
 
-**And the null is not robust.** Restricted to the 175 metros observed in every
-year, the permit coefficient becomes **-0.0072 with a 95% interval of
-[-0.0130, -0.0013]**, which excludes zero. Building more does predict slower
+**And the null is not robust.** Restricted to the 176 metros observed in every
+year, the permit coefficient becomes **-0.0069 with a 95% interval of
+[-0.0123, -0.0013]**, which excludes zero. Building more does predict slower
 subsequent rent growth once the panel is balanced; the effect is small but
 detectable.
 
@@ -582,7 +575,7 @@ Track 12 ran that search with ACS median household income and the null held.
 The first version of this track used metro fixed effects estimated over the whole
 panel, which lets years after *t* decide what counted as normal at *t*. That is
 precisely the error track 3 avoided with expanding windows, and it inflated the
-3-year coefficient by **54%** and the R² from 0.129 to 0.333. The headline uses
+3-year coefficient by **55%** and the R² from 0.130 to 0.337. The headline uses
 expanding windows; the inflated version is reported beside it as the size of the
 error.
 
@@ -644,7 +637,7 @@ the period that actually matters: buying into a collapse.
 **How the rent series was extended.** FMR is an administrative 40th-percentile
 estimate, not market rent. In the single overlapping year it runs at **0.84** of
 ZORI, and the gap is metro-specific (New York 0.61, Philadelphia 0.91, p10-p90
-spread of 0.28). Splicing FMR levels directly would corrupt exactly the
+spread of 0.27). Splicing FMR levels directly would corrupt exactly the
 cross-metro ranking the rule is judged on. So each metro's pre-2015 rent is its
 own FMR *path* rescaled to match its own ZORI level at the splice month, leaving
 only FMR's growth rate load-bearing. The join is continuous to within 1.6%,
@@ -708,7 +701,7 @@ exact Shapley decomposition: average the two orderings (price first, then rate
 first), which splits the interaction evenly. A one-sided decomposition would let
 the analyst choose the answer by choosing an order.
 
-**195 metros, 20% down, 30-year fixed, median payment change per episode:**
+**174 to 195 metros by episode, 20% down, 30-year fixed, median payment change:**
 
 <!-- table:track9_episodes -->
 | Episode | Payment change | Price effect | Rate effect | Price share | Rate dominates |
@@ -783,7 +776,7 @@ agree, and the interesting question is entirely about what happened after 2021.
 ### The caveat that keeps that from being a soundbite
 
 QCEW ends in 2021, immediately before the largest payment shock in the sample.
-"2005 was less affordable than 2021" is true; the sentence a reader hears is "less
+"2006 was less affordable than 2021" is true; the sentence a reader hears is "less
 affordable than today", and 2021 is not today. Rather than assert where 2023
 lands, `post_2021_bracket()` solves for the wage growth that would put 2023 level
 with the 2006 peak: **4.8% a year over 2021-2023**. At zero wage growth the 2023
@@ -806,8 +799,8 @@ for supply elasticity, flagging that it could not separate "cannot build" from
 "nobody wants to build here." The Wharton Residential Land Use Regulatory Index
 turned out to be reachable, so that flag is now a measurement.
 
-**Spearman correlation between WRLURI and mean permits per capita: 0.042
-(p = 0.77), across 52 metros.** Tercile agreement is 26.9%, below the 33%
+**Spearman correlation between WRLURI and mean permits per capita: 0.009
+(p = 0.95), across 51 metros.** Tercile agreement is 27.5%, below the 33%
 you would get by assigning groups at random. (On the pre-fix 49-metro sample this
 was -0.008; recovering the omitted metros moved it a little and changed nothing
 about the conclusion, which is the useful thing to know about it.)
@@ -815,7 +808,7 @@ about the conclusion, which is the useful thing to know about it.)
 The proxy carries no information about regulatory restrictiveness. Track 4's
 3.6-fold elasticity contrast is a real difference between metros that build a
 lot and metros that do not, and it is **not** a finding about zoning. The
-WRLURI-based split, on 49 metros, cannot distinguish any group's elasticity from
+WRLURI-based split, on 51 metros, cannot distinguish any group's elasticity from
 zero.
 
 WRLURI's own ordering has strong face validity (San Francisco, Providence, New
@@ -917,16 +910,10 @@ Covered in full under track 3 above. Ten-year reversion survives a balanced
 panel; three-year momentum does not, and the fragility is driven by entry timing
 rather than metro size.
 
-### 6. Panel composition
-
-Covered in full under track 3 above. Ten-year reversion survives a balanced
-panel; three-year momentum does not, and the fragility is driven by entry timing
-rather than metro size.
-
 ### 4. Alternative block structure
 
 Re-clustering track 3 by metro instead of by calendar month leaves all three
-verdicts unchanged (3-year CI [+0.021, +0.055] vs [+0.017, +0.056]).
+verdicts unchanged (3-year CI [+0.021, +0.055] vs [+0.018, +0.060]).
 
 ### 5. Effective sample size
 
@@ -954,7 +941,7 @@ supplies 16 countries with rental yields from 1870 to 2015.
 
 | Blocking | Horizon | Beta | 95% CI | R² |
 |---|---|---|---|---|
-| Country | 5 years | -0.023 | [-0.064, +0.003] | 0.015 |
+| Country | 5 years | -0.023 | [-0.065, +0.003] | 0.015 |
 | Country | 10 years | **-0.021** | **[-0.047, -0.002]** | 0.027 |
 | Year | 10 years | **-0.021** | **[-0.039, -0.005]** | 0.027 |
 
@@ -966,9 +953,9 @@ attack survives internationally too.
 
 | Era | Beta | 95% CI | n |
 |---|---|---|---|
-| Pre-1950 | **-0.078** | [-0.113, -0.044] | 598 |
+| Pre-1950 | **-0.078** | [-0.112, -0.045] | 598 |
 | Post-1950 | +0.012 | [-0.023, +0.040] | 815 |
-| Post-1970 | +0.002 | [-0.026, +0.022] | 553 |
+| Post-1970 | +0.002 | [-0.025, +0.022] | 553 |
 
 **The international ten-year reversion is entirely a pre-1950 phenomenon.** In
 the post-war period there is no detectable reversion at all, and this is not a
