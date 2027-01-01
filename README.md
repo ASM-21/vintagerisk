@@ -97,8 +97,9 @@ the build instead of misinforming a reader.
 statistical machinery is verified against naive implementations (the vectorised
 expanding regression is checked against `polyfit` at multiple indices, the
 fixed-effects demeaning against a planted coefficient), and `scripts/check_claims.py`
-verifies that every number quoted in this README and FINDINGS.md still matches
-the current results files.
+checks the 109 headline numbers it registers against the current results files.
+Numbers elsewhere in the prose are not checked automatically; a January 2027
+pass against `results/` corrected about 30 of them in FINDINGS.md.
 
 **Findings are tested on three axes.** Regime (the calendar window moves),
 composition (the metro set moves), and specification (analyst choices that were
